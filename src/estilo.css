@@ -1,0 +1,178 @@
+/* Velha Era — estilo base (etapa 1) */
+:root {
+  --tinta: #efe6d2;
+  --tinta-suave: #b9ad95;
+  --ouro: #c9a45c;
+  --ouro-forte: #e2bd6e;
+  --sangue: #b4483c;
+  --fundo-cartao: rgba(18, 15, 12, 0.78);
+  --borda: rgba(201, 164, 92, 0.35);
+  --raio: 10px;
+  --serifa: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  color-scheme: dark;
+  font-family: var(--serifa);
+  color: var(--tinta);
+  background: #0b0907;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+a { color: var(--ouro-forte); }
+h1, h2 { font-weight: 600; letter-spacing: 0.02em; }
+h2 { font-size: 1.15rem; color: var(--ouro); margin: 1.5rem 0 0.75rem; }
+code { background: rgba(255, 255, 255, 0.08); padding: 0 0.3em; border-radius: 4px; }
+
+/* ---------- Fundo do mundo ---------- */
+.fundo-mundo { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.fundo-cena {
+  position: absolute; inset: -4%;
+  background-size: cover; background-position: center;
+  opacity: 0; transform: scale(1.0);
+  transition: opacity 2.5s ease;
+}
+.fundo-cena.ativa { opacity: 1; animation: deriva 14s ease-out forwards; }
+@keyframes deriva {
+  from { transform: scale(1.0) translate(0, 0); }
+  to   { transform: scale(1.08) translate(-1.5%, -1%); }
+}
+.fundo-veu {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.65) 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fundo-cena.ativa { animation: none; }
+  .fundo-cena { transition-duration: 0.5s; }
+}
+
+.botao-som {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 10;
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--tinta); background: var(--fundo-cartao);
+  border: 1px solid var(--borda); cursor: pointer;
+}
+.botao-som:hover { color: var(--ouro-forte); }
+
+/* ---------- Telas ---------- */
+.entrada, .menu {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1.25rem; padding: 2rem 1rem;
+}
+.logo {
+  font-size: clamp(2.6rem, 8vw, 4.5rem); margin: 0;
+  color: var(--ouro-forte); letter-spacing: 0.08em; text-transform: uppercase;
+  text-shadow: 0 3px 0 #2a1d0b, 0 0 30px rgba(0, 0, 0, 0.8);
+}
+.saudacao { margin: -0.5rem 0 0.5rem; color: var(--tinta-suave); text-shadow: 0 1px 4px #000; }
+
+.menu-opcoes { display: flex; flex-direction: column; gap: 0.75rem; width: min(360px, 100%); }
+
+.painel {
+  width: min(560px, calc(100% - 2rem)); margin: 3rem auto; padding: 1.75rem;
+  background: var(--fundo-cartao); border: 1px solid var(--borda); border-radius: var(--raio);
+  backdrop-filter: blur(4px);
+}
+.painel-largo { width: min(880px, calc(100% - 2rem)); }
+.painel-titulo { margin: 0.25rem 0 1.25rem; color: var(--ouro-forte); }
+.subtitulo { color: var(--tinta-suave); margin-top: -0.75rem; }
+.voltar { color: var(--tinta-suave); text-decoration: none; font-size: 0.95rem; }
+.voltar:hover { color: var(--ouro-forte); }
+.carregando { text-align: center; margin-top: 30vh; }
+
+.cartao {
+  display: flex; flex-direction: column; gap: 1rem;
+  width: min(380px, 100%); padding: 1.5rem;
+  background: var(--fundo-cartao); border: 1px solid var(--borda); border-radius: var(--raio);
+  backdrop-filter: blur(4px);
+}
+.painel .cartao { width: 100%; background: rgba(255, 255, 255, 0.03); backdrop-filter: none; }
+
+/* ---------- Formulários ---------- */
+.abas { display: flex; border-bottom: 1px solid var(--borda); }
+.aba {
+  flex: 1; padding: 0.6rem; background: none; border: none; cursor: pointer;
+  color: var(--tinta-suave); font: inherit; font-size: 1.05rem; border-bottom: 2px solid transparent;
+}
+.aba.ativa { color: var(--ouro-forte); border-bottom-color: var(--ouro); }
+
+.campo { display: flex; flex-direction: column; gap: 0.35rem; }
+.campo > span { font-size: 0.95rem; color: var(--tinta-suave); }
+.campo small, small { color: var(--tinta-suave); font-size: 0.82rem; }
+input, textarea {
+  font: inherit; font-size: 1rem; color: var(--tinta);
+  background: rgba(0, 0, 0, 0.45); border: 1px solid var(--borda); border-radius: 6px;
+  padding: 0.6rem 0.7rem; width: 100%;
+}
+textarea { resize: vertical; }
+input:focus-visible, textarea:focus-visible, .botao:focus-visible, .aba:focus-visible, .botao-som:focus-visible {
+  outline: 2px solid var(--ouro-forte); outline-offset: 2px;
+}
+input.codigo, .codigo {
+  font-family: ui-monospace, Menlo, monospace; letter-spacing: 0.3em; text-transform: uppercase;
+}
+input.codigo { font-size: 1.4rem; text-align: center; }
+
+.erro { color: #ffb4a8; background: rgba(180, 72, 60, 0.18); border-left: 3px solid var(--sangue); padding: 0.5rem 0.75rem; margin: 0; }
+.aviso { max-width: 460px; color: #ffe2a8; background: rgba(201, 164, 92, 0.15); border-left: 3px solid var(--ouro); padding: 0.6rem 0.9rem; }
+.dica { color: var(--tinta-suave); font-size: 0.9rem; margin: 0; }
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  font: inherit; font-size: 1rem; padding: 0.65rem 1.1rem; cursor: pointer;
+  color: var(--tinta); text-decoration: none;
+  background: rgba(40, 32, 22, 0.85); border: 1px solid var(--borda); border-radius: 6px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.botao:hover:not(:disabled) { border-color: var(--ouro); color: var(--ouro-forte); }
+.botao:disabled { opacity: 0.5; cursor: default; }
+.botao.principal { background: linear-gradient(#8a6a2f, #5e4519); border-color: var(--ouro); color: #fff6e0; }
+.botao.principal:hover:not(:disabled) { background: linear-gradient(#a07b37, #6e5220); color: #fff; }
+.botao.grande { font-size: 1.15rem; padding: 0.85rem 1.2rem; }
+.botao.perigo { border-color: rgba(180, 72, 60, 0.6); color: #ffb4a8; }
+.botao.discreto { background: none; border: none; color: var(--tinta-suave); text-decoration: underline; }
+.acoes { display: flex; gap: 0.75rem; justify-content: space-between; }
+
+.etiqueta {
+  margin-left: 0.5rem; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 999px;
+  border: 1px solid var(--borda); color: var(--ouro);
+}
+
+/* ---------- Personagens ---------- */
+.retrato { border-radius: 8px; object-fit: cover; border: 2px solid var(--borda); background: #1a1510; }
+.retrato-vazio { display: grid; place-items: center; font-size: 2rem; color: var(--tinta-suave); }
+
+.grade-personagens {
+  list-style: none; padding: 0; margin: 0 0 1.5rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem;
+}
+.cartao-personagem {
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1rem 0.5rem;
+  border: 1px solid var(--borda); border-radius: var(--raio); background: rgba(255, 255, 255, 0.03);
+  color: var(--tinta); text-decoration: none; text-align: center;
+}
+a.cartao-personagem:hover { border-color: var(--ouro); }
+.nome-personagem { font-weight: 600; }
+
+.form-personagem { display: grid; grid-template-columns: 200px 1fr; gap: 1.75rem; }
+.coluna-retrato { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; }
+.coluna-dados { display: flex; flex-direction: column; gap: 1rem; }
+@media (max-width: 640px) { .form-personagem { grid-template-columns: 1fr; } }
+
+.escolha-personagem { border: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.escolha-personagem legend { color: var(--tinta-suave); margin-bottom: 0.5rem; }
+.opcao {
+  display: flex; align-items: center; gap: 0.9rem; padding: 0.5rem 0.75rem; cursor: pointer;
+  border: 1px solid var(--borda); border-radius: 8px;
+}
+.opcao.ativa { border-color: var(--ouro-forte); background: rgba(201, 164, 92, 0.12); }
+.opcao input { width: auto; }
+
+/* ---------- Campanhas ---------- */
+.lista-campanhas ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.lista-campanhas h2 { margin-top: 0; }
+.convite { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.convite .codigo { font-size: 1.6rem; color: var(--ouro-forte); }
+.notas-mestre { margin-top: 1.5rem; }
+.notas-mestre h2 { margin: 0; }
