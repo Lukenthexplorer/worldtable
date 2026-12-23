@@ -1,0 +1,158 @@
+/* Velha Era — tema visual: ouro envelhecido sobre quase-preto, letras entalhadas.
+   Vem do projeto do Gabriel (velha-era, look.css). Carregado depois de estilo.css
+   e só muda a aparência. Fontes com licença SIL OFL 1.1 em src/fontes/. */
+@font-face { font-family: 'Cinzel'; font-weight: 600; font-display: swap; src: url('./fontes/cinzel-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel'; font-weight: 700; font-display: swap; src: url('./fontes/cinzel-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Alegreya'; font-weight: 500; font-display: swap; src: url('./fontes/alegreya-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Alegreya'; font-weight: 500; font-style: italic; font-display: swap; src: url('./fontes/alegreya-latin-500-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 400; font-display: swap; src: url('./fontes/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 700; font-display: swap; src: url('./fontes/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); }
+
+:root {
+  --tinta: #f6ead2;
+  --tinta-suave: #c0ad8a;
+  --ouro: #dcb263;
+  --ouro-forte: #ffe7ae;
+  --ouro-escuro: #8a6b38;
+  --linha: #6f5732;
+  --sangue: #b8392a;
+  --gelo: #8fe3ee;
+  --fundo-cartao: linear-gradient(170deg, #292019 0%, #1a1512 45%, #14100e 100%);
+  --borda: #57452a;
+  --raio: 2px;
+  --titulo: 'Cinzel', Georgia, serif;
+  --texto: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --prosa: 'Alegreya', Georgia, serif;
+  --serifa: var(--prosa);
+  --quinas: linear-gradient(var(--ouro) 0 0) 0 0 / 11px 2px, linear-gradient(var(--ouro) 0 0) 0 0 / 2px 11px,
+    linear-gradient(var(--ouro) 0 0) 100% 0 / 11px 2px, linear-gradient(var(--ouro) 0 0) 100% 0 / 2px 11px,
+    linear-gradient(var(--ouro) 0 0) 0 100% / 11px 2px, linear-gradient(var(--ouro) 0 0) 0 100% / 2px 11px,
+    linear-gradient(var(--ouro) 0 0) 100% 100% / 11px 2px, linear-gradient(var(--ouro) 0 0) 100% 100% / 2px 11px;
+  font-family: var(--texto);
+  background: #100d0c;
+}
+::selection { background: #dcb26366; }
+* { scrollbar-color: #6f5732 #14100d; scrollbar-width: thin; }
+
+h1, h2, h3, .logo, .painel-titulo, .topo-nome, .passo-titulo, .livro-titulo {
+  font-family: var(--titulo); letter-spacing: 0.02em; color: var(--ouro-forte); text-shadow: 0 2px 0 #0008;
+}
+h2 { color: var(--ouro-forte); font-weight: 600; }
+.lado-secao h2, .painel h2 { font-size: 1.05rem; }
+.lado-secao h2::after, .painel h2::after {
+  content: ''; display: block; height: 1px; margin-top: 6px; background: linear-gradient(90deg, #a88444, #a8844400);
+}
+.dica, .subtitulo, .saudacao { color: var(--tinta-suave); }
+
+/* ---------- Botões ---------- */
+.botao, .mini, select, .aba {
+  font-family: var(--texto);
+}
+.botao, select {
+  border-radius: 2px; color: var(--tinta);
+  background: linear-gradient(#372b21, #211a15); border: 1px solid var(--linha);
+  box-shadow: inset 0 1px 0 #ffe7ae1f, 0 2px 5px #0007;
+  transition: filter 0.12s, border-color 0.12s, transform 0.08s;
+}
+.botao:hover:not(:disabled) { background: linear-gradient(#4a3a2a, #2c221a); border-color: var(--ouro); color: var(--ouro-forte); }
+.botao:active:not(:disabled) { transform: translateY(1px); }
+.botao.principal, .mini.ativo {
+  color: #22160a; background: linear-gradient(#f0cd83, #c4923f); border-color: #ffe3a1; text-shadow: 0 1px 0 #ffeec455; font-weight: 700;
+}
+.botao.principal:hover:not(:disabled) { color: #22160a; background: linear-gradient(#ffe3a4, #d9a850); }
+.botao.perigo { color: #ffd9cf; background: linear-gradient(#5a1f16, #2e100b); border-color: #b4472f; }
+.botao.perigo:hover:not(:disabled) { color: #fff; background: linear-gradient(#cf4a37, #8e2618); border-color: #ef8a74; }
+.botao.discreto, .botao.discreto:hover { background: none; box-shadow: none; border-color: transparent; }
+.botao.grande { font-family: var(--titulo); font-weight: 600; font-size: 1.15rem; letter-spacing: 0.03em; min-height: 52px; }
+.mini { border-radius: 2px; border-color: var(--linha); background: #1b1511; }
+.mini:hover { background: #2c221a; }
+select { padding: 0.45rem 0.5rem; font-size: 0.95rem; }
+
+input, textarea {
+  font-family: var(--texto); border-radius: 2px;
+  background: #0b0908d9; border: 1px solid var(--linha); box-shadow: inset 0 2px 6px #000a;
+}
+::placeholder { color: #9d8c6e; }
+:focus-visible { outline: 2px solid var(--ouro-forte); outline-offset: 2px; }
+input[type='checkbox'], input[type='radio'] { accent-color: #dcb263; }
+
+.etiqueta { border-radius: 2px; background: #2c231c; border: 1px solid var(--borda); color: var(--tinta-suave); }
+.erro { border-radius: 0; }
+
+/* ---------- Painéis com quinas douradas ---------- */
+.painel, .cartao, .janela, .loja-modal, .dica-regra, .rolagem-destaque, .meu-turno, .topo-jogador, .mochila,
+.pedido-secreto, .aviso-pagina {
+  background: var(--quinas), var(--fundo-cartao); background-repeat: no-repeat;
+  border: 1px solid var(--borda); border-radius: 2px;
+  box-shadow: inset 0 0 0 3px #0c0a08, inset 0 0 0 4px #33281a, 0 6px 18px #0008;
+  backdrop-filter: none;
+}
+.painel .cartao { background: linear-gradient(160deg, #2a211a, #1c1613); box-shadow: none; border-color: #4a3a24; }
+.cartao-jogador, .cartao-personagem, .opcao, .carta-escolha, .lista-mapas li, .bestiario-linha {
+  border-radius: 2px; background: linear-gradient(160deg, #2a211a, #1c1613); border: 1px solid #4a3a24;
+}
+.cartao-jogador.escolhido, .opcao.ativa, .carta-escolha[aria-pressed="true"], .carta-escolha.ativa {
+  background: linear-gradient(160deg, #5a431f, #2e2214); border-color: var(--ouro-forte);
+  box-shadow: 0 0 22px #dcb26333, inset 0 0 0 1px var(--ouro);
+}
+.cartao-personagem { transition: transform 0.12s, border-color 0.12s; }
+.cartao-personagem:hover { border-color: var(--ouro); transform: translateY(-2px); }
+
+/* ---------- Mesa ---------- */
+.mesa-lado {
+  background: linear-gradient(170deg, #292019 0%, #1a1512 45%, #14100e 100%);
+  border-left: 1px solid var(--ouro-escuro); box-shadow: 0 0 30px #000c;
+}
+.lado-secao { border-top-color: #3d3020; }
+.lado-topo h1 { font-size: 1.5rem; }
+.mapa-titulo {
+  font-family: var(--titulo); font-weight: 600; font-size: 1.15rem; letter-spacing: 0.03em; border-radius: 0;
+  background: linear-gradient(90deg, #14100df2, #14100db0); border: 1px solid var(--linha); color: var(--ouro-forte);
+}
+.mapa-controles .botao { background: #14100dd9; color: var(--ouro-forte); font-family: var(--titulo); }
+.barra { border-radius: 0; background: #0b0807; border: 1px solid var(--ouro-escuro); box-shadow: inset 0 1px 3px #000; }
+.barra-cheia { border-radius: 0; background-image: linear-gradient(#ffffff55, #ffffff00 45%, #00000040); }
+.rolagem-total { font-family: var(--titulo); }
+.mapa-toast { border-radius: 0; background: var(--fundo-cartao); border: 1px solid var(--ouro); }
+
+/* ---------- Prosa: páginas, histórias e cenas ---------- */
+.pagina-livro, .livro-historia, .cutscene-texto, .tutorial, .passo-intro {
+  font-family: var(--prosa); font-size: 1.1rem; line-height: 1.5;
+}
+.cutscene-texto h2 { font-family: var(--titulo); }
+
+/* ---------- Abertura e menu ---------- */
+.entrada, .menu { gap: 0.4rem; }
+.logo {
+  font: 700 clamp(46px, 11vw, 128px) / 1.05 var(--titulo); letter-spacing: 0.07em; text-transform: none;
+  color: transparent; background: linear-gradient(#fff6dc 18%, #e9c06c 52%, #8f6426 82%);
+  background-clip: text; -webkit-background-clip: text; text-shadow: none;
+  filter: drop-shadow(0 3px 0 #1a1008) drop-shadow(0 0 34px #dcb26366);
+  animation: subir-logo 1.5s both;
+}
+.saudacao {
+  font: 600 clamp(13px, 2vw, 16px) / 1.5 var(--titulo); letter-spacing: 0.24em; text-transform: uppercase;
+  color: #e9d6ac; margin: 0 1rem 1.6rem; animation: subir-logo 1.5s 0.2s both;
+}
+.menu-opcoes { gap: 2px; width: min(380px, 86vw); animation: subir-logo 1.3s 0.45s both; }
+.menu-opcoes .botao, .menu-opcoes .botao.principal {
+  display: block; width: 100%; min-height: 52px; padding: 14px; text-align: center;
+  font: 600 1.25rem / 1.2 var(--titulo); letter-spacing: 0.05em;
+  color: #e9d9b6; background: none; border: 0; box-shadow: none; text-shadow: 0 2px 6px #000;
+}
+.menu-opcoes .botao:hover, .menu-opcoes .botao:focus-visible {
+  color: #fff6dc; outline: 0; background: linear-gradient(90deg, transparent, #dcb26340, transparent); text-shadow: 0 0 18px #dcb263;
+}
+.menu-opcoes .botao:is(:hover, :focus-visible)::before { content: '◆ '; }
+.menu-opcoes .botao:is(:hover, :focus-visible)::after { content: ' ◆'; }
+@keyframes subir-logo { from { opacity: 0; transform: translateY(18px); } }
+.fundo-veu {
+  background: radial-gradient(75% 60% at 50% 46%, #07050466, #070504e0), linear-gradient(#07050466, transparent 30% 60%, #070504e6);
+}
+.botao-som { border-radius: 2px; background: #14100dd9; border-color: var(--linha); }
+
+@media (prefers-reduced-motion: reduce) {
+  .logo, .saudacao, .menu-opcoes { animation: none; }
+}
+.mochila { padding: 0.6rem 0.7rem; }
+.topo-jogador { padding: 0.6rem 0.9rem 0.6rem 0.6rem; }

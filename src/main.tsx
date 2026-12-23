@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router'
 import App from './App'
 import { AuthProvider } from './lib/auth'
 import './estilo.css'
+import './tema.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
