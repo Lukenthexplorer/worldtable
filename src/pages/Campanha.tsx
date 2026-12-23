@@ -1,15 +1,18 @@
-import { useEffect, useState } from 'react'
-import { useParams } from 'react-router'
-import { Painel } from '../components/Painel'
+import { useCallback, useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router'
+import { Dados, RolagemAnimada } from '../components/Dados'
+import { PainelMapas, Salto } from '../components/PainelMestre'
 import { Retrato } from '../components/Retrato'
+import { VistaMapa } from '../components/VistaMapa'
 import { useAuth } from '../lib/auth'
 import { mensagemDeErro } from '../lib/erros'
 import { supabase } from '../lib/supabase'
-import type { Campanha as TipoCampanha, MembroDoGrupo } from '../lib/tipos'
+import { useCanal } from '../lib/tempoReal'
+import type { Campanha as TipoCampanha, Mapa, MembroDoGrupo, Rolagem } from '../lib/tipos'
 
 /**
- * Sala da campanha (versão mínima desta etapa): grupo, código de convite
- * e, só para o mestre, as notas secretas.
+ * Mesa da campanha: mapa ao vivo no centro e, ao lado, grupo, dados e,
+ * só para o mestre, mapas, salto direto e notas secretas.
  */
 export function Campanha() {
   const { id } = useParams()
@@ -17,91 +20,246 @@ export function Campanha() {
   const [campanha, setCampanha] = useState<TipoCampanha | null>(null)
   const [mestre, setMestre] = useState<string | null>(null)
   const [grupo, setGrupo] = useState<MembroDoGrupo[]>([])
+  const [meuMapa, setMeuMapa] = useState<string | null>(null)
+  const [mapas, setMapas] = useState<Mapa[]>([])
+  // Mapa que o mestre escolheu olhar (se sumir, volta para o inicial).
+  const [mapaEscolhido, setMapaVisto] = useState<string | null>(null)
+  const [rolagens, setRolagens] = useState<Rolagem[]>([])
+  const [destaque, setDestaque] = useState<Rolagem | null>(null)
   const [erro, setErro] = useState<string | null>(null)
   const [carregando, setCarregando] = useState(true)
 
-  useEffect(() => {
+  const souMestre = !!campanha && campanha.mestre_id === usuarioId
+
+  // Campanha e nome do mestre.
+  const carregarCampanha = useCallback(async () => {
     if (!id) return
-    let ativo = true
-    async function carregar() {
-      const { data, error } = await supabase.from('campanhas').select('*').eq('id', id).maybeSingle()
-      if (!ativo) return
-      if (error || !data) {
-        setErro(error ? mensagemDeErro(error) : 'Campanha não encontrada ou você não participa dela.')
-        setCarregando(false)
-        return
-      }
-      setCampanha(data)
-      const [perfil, membros] = await Promise.all([
-        supabase.from('perfis').select('usuario').eq('id', data.mestre_id).maybeSingle(),
-        supabase.rpc('grupo_da_campanha', { p_campanha: id }),
-      ])
-      if (!ativo) return
-      setMestre(perfil.data?.usuario ?? null)
-      if (membros.error) setErro(mensagemDeErro(membros.error))
-      else setGrupo(membros.data as MembroDoGrupo[])
+    const { data, error } = await supabase.from('campanhas').select('*').eq('id', id).maybeSingle()
+    if (error || !data) {
+      setErro(error ? mensagemDeErro(error) : 'Campanha não encontrada ou você não participa dela.')
       setCarregando(false)
+      return
     }
-    carregar()
-    return () => {
-      ativo = false
-    }
+    setCampanha(data)
+    const perfil = await supabase.from('perfis').select('usuario').eq('id', data.mestre_id).maybeSingle()
+    setMestre(perfil.data?.usuario ?? null)
+    setCarregando(false)
   }, [id])
 
-  if (carregando) return <Painel titulo="Campanha" voltarPara="/menu"><p>Carregando…</p></Painel>
-  if (!campanha)
+  // Grupo e, para jogadores, o mapa em que o próprio personagem está.
+  const carregarGrupo = useCallback(async () => {
+    if (!id || !usuarioId) return
+    const [membros, meuToken] = await Promise.all([
+      supabase.rpc('grupo_da_campanha', { p_campanha: id }),
+      supabase.from('tokens').select('mapa_id').eq('campanha_id', id).eq('usuario_id', usuarioId).maybeSingle(),
+    ])
+    if (membros.error) setErro(mensagemDeErro(membros.error))
+    else setGrupo(membros.data as MembroDoGrupo[])
+    setMeuMapa(meuToken.data?.mapa_id ?? null)
+  }, [id, usuarioId])
+
+  const carregarMapas = useCallback(async () => {
+    if (!id) return
+    const { data } = await supabase.from('mapas').select('*').eq('campanha_id', id).order('criado_em')
+    setMapas(data ?? [])
+  }, [id])
+
+  const carregarRolagens = useCallback(async () => {
+    if (!id) return
+    const { data } = await supabase
+      .from('rolagens')
+      .select('*')
+      .eq('campanha_id', id)
+      .order('criado_em', { ascending: false })
+      .limit(30)
+    setRolagens(data ?? [])
+  }, [id])
+
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- busca inicial de dados
+    void carregarCampanha()
+  }, [carregarCampanha])
+
+  // O mestre vê a lista de mapas; abre no mapa inicial.
+  useEffect(() => {
+    if (!souMestre) return
+    // oxlint-disable-next-line react/set-state-in-effect -- busca inicial de dados
+    void carregarMapas()
+  }, [souMestre, carregarMapas])
+
+  const mapaVisto =
+    mapaEscolhido && mapas.some((m) => m.id === mapaEscolhido)
+      ? mapaEscolhido
+      : (campanha?.mapa_inicial_id ?? mapas[0]?.id ?? null)
+
+  // Canal da campanha: grupo mudou de lugar e rolagens de dados.
+  useCanal(
+    campanha ? `campanha:${campanha.id}` : null,
+    {
+      grupo: () => {
+        void carregarGrupo()
+        if (souMestre) void carregarMapas()
+      },
+      rolagem: (r: Rolagem) => {
+        setRolagens((lista) => (lista.some((x) => x.id === r.id) ? lista : [r, ...lista].slice(0, 30)))
+        setDestaque(r)
+      },
+    },
+    () => {
+      void carregarGrupo()
+      void carregarRolagens()
+    },
+  )
+
+  async function aposMudarMapas() {
+    await Promise.all([carregarMapas(), carregarCampanha(), carregarGrupo()])
+  }
+
+  if (carregando) return <p className="carregando">Carregando…</p>
+  if (!campanha || !usuarioId)
     return (
-      <Painel titulo="Campanha" voltarPara="/menu">
+      <main className="painel">
+        <Link className="voltar" to="/menu">
+          ← Voltar
+        </Link>
         <p className="erro">{erro}</p>
-      </Painel>
+      </main>
     )
 
-  const souMestre = campanha.mestre_id === usuarioId
+  const mapaAberto = souMestre ? mapaVisto : meuMapa
+  const nomeDoMapa = (mapaId: string | null) => mapas.find((m) => m.id === mapaId)?.nome
 
   return (
-    <Painel titulo={campanha.nome} voltarPara="/menu" largo>
-      <p className="subtitulo">
-        Mestre: <strong>{mestre ?? '…'}</strong>
-        {souMestre && <span className="etiqueta">você</span>}
-      </p>
-
-      {souMestre && (
-        <div className="cartao convite">
-          <span>Código de convite</span>
-          <strong className="codigo">{campanha.codigo}</strong>
-          <button
-            className="botao"
-            type="button"
-            onClick={() => navigator.clipboard.writeText(campanha.codigo)}
-          >
-            Copiar
-          </button>
-        </div>
-      )}
-
-      <section>
-        <h2>Grupo</h2>
-        {erro && <p className="erro">{erro}</p>}
-        {grupo.length === 0 ? (
-          <p>Ninguém entrou ainda.</p>
+    <div className="mesa">
+      <main className="mesa-mapa">
+        {mapaAberto ? (
+          <VistaMapa
+            key={mapaAberto}
+            campanhaId={campanha.id}
+            mapaId={mapaAberto}
+            grupo={grupo}
+            usuarioId={usuarioId}
+            souMestre={souMestre}
+            onDesconhecido={carregarGrupo}
+          />
         ) : (
-          <ul className="grade-personagens">
-            {grupo.map((m) => (
-              <li key={m.usuario_id} className="cartao-personagem">
-                <Retrato caminho={m.retrato_caminho} nome={m.personagem_nome} tamanho={110} />
-                <span className="nome-personagem">{m.personagem_nome}</span>
-                <small>
-                  {m.usuario}
-                  {m.usuario_id === usuarioId ? ' (você)' : ''}
-                </small>
-              </li>
-            ))}
-          </ul>
+          <div className="mapa-vazio">
+            {souMestre ? (
+              <p>Envie um mapa no painel ao lado para começar.</p>
+            ) : (
+              <p>
+                Seu personagem ainda não está em nenhum lugar.
+                <br />
+                Aguarde o mestre.
+              </p>
+            )}
+          </div>
         )}
-      </section>
+        <RolagemAnimada rolagem={destaque} />
+      </main>
 
-      {souMestre && <NotasDoMestre campanhaId={campanha.id} />}
-    </Painel>
+      <aside className="mesa-lado">
+        <header className="lado-topo">
+          <Link className="voltar" to="/menu">
+            ← Menu
+          </Link>
+          <h1>{campanha.nome}</h1>
+          <p className="subtitulo">
+            Mestre: <strong>{mestre ?? '…'}</strong>
+            {souMestre && <span className="etiqueta">você</span>}
+          </p>
+          {souMestre && <Convite campanha={campanha} onAberta={carregarCampanha} />}
+        </header>
+
+        <section className="lado-secao">
+          <h2>Grupo</h2>
+          {grupo.length === 0 ? (
+            <p className="dica">Ninguém entrou ainda.</p>
+          ) : (
+            <ul className="lista-grupo">
+              {grupo.map((m) => {
+                const lugar = souMestre
+                  ? (nomeDoMapa(m.mapa_id) ?? 'lugar nenhum')
+                  : m.usuario_id === usuarioId
+                    ? meuMapa
+                      ? 'você'
+                      : 'você · lugar nenhum'
+                    : m.mesmo_lugar
+                      ? 'aqui'
+                      : 'em outro lugar'
+                const longe = !souMestre && m.usuario_id !== usuarioId && !m.mesmo_lugar
+                return (
+                  <li key={m.usuario_id} className={longe ? 'longe' : undefined}>
+                    <Retrato caminho={m.retrato_caminho} nome={m.personagem_nome} tamanho={44} />
+                    <div>
+                      <strong>{m.personagem_nome}</strong>
+                      <small>
+                        {m.usuario} · {lugar}
+                      </small>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </section>
+
+        <Dados campanhaId={campanha.id} rolagens={rolagens} />
+
+        {souMestre && (
+          <>
+            <PainelMapas
+              campanha={campanha}
+              mapas={mapas}
+              mapaVisto={mapaVisto}
+              onVer={setMapaVisto}
+              onMudou={aposMudarMapas}
+            />
+            <Salto campanhaId={campanha.id} grupo={grupo} mapas={mapas} />
+            <NotasDoMestre campanhaId={campanha.id} />
+          </>
+        )}
+      </aside>
+    </div>
+  )
+}
+
+/** Código de convite. Sem código, a campanha está em preparação e ninguém entra. */
+function Convite({ campanha, onAberta }: { campanha: TipoCampanha; onAberta: () => void }) {
+  const [abrindo, setAbrindo] = useState(false)
+  const [erro, setErro] = useState<string | null>(null)
+  const codigo = campanha.codigo
+
+  async function abrir() {
+    if (!window.confirm('A campanha está pronta? O código será gerado e os jogadores poderão entrar.')) return
+    setErro(null)
+    setAbrindo(true)
+    const { error } = await supabase.rpc('abrir_campanha', { p_campanha: campanha.id })
+    setAbrindo(false)
+    if (error) return setErro(mensagemDeErro(error))
+    onAberta()
+  }
+
+  if (codigo)
+    return (
+      <div className="convite-mini">
+        Código: <strong className="codigo">{codigo}</strong>
+        <button type="button" className="mini" onClick={() => navigator.clipboard.writeText(codigo)}>
+          copiar
+        </button>
+      </div>
+    )
+
+  return (
+    <div className="preparacao">
+      <p>
+        <span className="etiqueta preparando">em preparação</span> Os jogadores ainda não podem entrar.
+      </p>
+      <button type="button" className="botao principal" onClick={abrir} disabled={abrindo}>
+        {abrindo ? 'Gerando…' : 'Campanha pronta: gerar código'}
+      </button>
+      {erro && <p className="erro">{erro}</p>}
+    </div>
   )
 }
 
@@ -129,23 +287,20 @@ function NotasDoMestre({ campanhaId }: { campanhaId: string }) {
   async function salvar() {
     setErro(null)
     setEstado('salvando')
-    const { error } = await supabase
-      .from('campanha_segredos')
-      .update({ notas })
-      .eq('campanha_id', campanhaId)
+    const { error } = await supabase.from('campanha_segredos').update({ notas }).eq('campanha_id', campanhaId)
     if (error) setErro(mensagemDeErro(error))
     else setSalvas(notas)
     setEstado('pronto')
   }
 
   return (
-    <section className="cartao notas-mestre">
-      <h2>Notas secretas do mestre</h2>
-      <p className="dica">Só você vê isto. Os jogadores não recebem este texto em nenhum momento.</p>
+    <section className="lado-secao">
+      <h2>Notas secretas</h2>
+      <p className="dica">Só você vê isto.</p>
       <textarea
         value={notas}
         onChange={(e) => setNotas(e.target.value)}
-        rows={8}
+        rows={6}
         disabled={estado === 'carregando'}
         placeholder="O que os jogadores ainda não sabem…"
       />

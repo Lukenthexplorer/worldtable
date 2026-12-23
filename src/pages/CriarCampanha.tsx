@@ -16,7 +16,7 @@ export function CriarCampanha() {
     evento.preventDefault()
     setErro(null)
     setSalvando(true)
-    // O banco preenche o mestre (quem está logado) e gera o código de convite.
+    // O banco preenche o mestre (quem está logado). O código vem depois, quando estiver pronta.
     const { data, error } = await supabase
       .from('campanhas')
       .insert({ nome: nome.trim() })
@@ -39,7 +39,10 @@ export function CriarCampanha() {
   return (
     <Painel titulo="Criar campanha" voltarPara="/menu">
       <form className="cartao" onSubmit={criar}>
-        <p>Você será o mestre. Depois de criar, passe o código de convite para os jogadores.</p>
+        <p>
+          A campanha nasce <strong>em preparação</strong>: monte os mapas e as notas com calma. O código de
+          convite só é gerado quando você disser que ela está pronta.
+        </p>
         <label className="campo">
           <span>Nome da campanha</span>
           <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={80} required />

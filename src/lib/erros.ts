@@ -19,7 +19,7 @@ export function mensagemDeErro(erro: unknown): string {
   if (/violates foreign key constraint.*campanha_membros/i.test(msg))
     return 'Este personagem está numa campanha e não pode ser apagado.'
   if (/payload too large|exceeded the maximum allowed size/i.test(msg))
-    return 'A imagem passa de 2 MB.'
+    return 'A imagem passa de 10 MB.'
   if (/row-level security.*campanhas/i.test(msg)) return 'Só o mestre da Velha Era pode criar campanhas.'
   return msg
 }

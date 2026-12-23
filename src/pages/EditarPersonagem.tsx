@@ -54,7 +54,7 @@ export function EditarPersonagem() {
     setErro(null)
     if (!escolhido) return
     if (!RETRATO_TIPOS.includes(escolhido.type)) return setErro('Use uma imagem PNG, JPG ou WEBP.')
-    if (escolhido.size > RETRATO_MAX_BYTES) return setErro('A imagem passa de 2 MB.')
+    if (escolhido.size > RETRATO_MAX_BYTES) return setErro('A imagem passa de 10 MB.')
     setArquivo(escolhido)
     setPrevia(URL.createObjectURL(escolhido))
   }
@@ -123,7 +123,7 @@ export function EditarPersonagem() {
               hidden
             />
           </label>
-          <small>PNG, JPG ou WEBP, até 2 MB.</small>
+          <small>PNG, JPG ou WEBP, até 10 MB.</small>
         </div>
 
         <div className="coluna-dados">

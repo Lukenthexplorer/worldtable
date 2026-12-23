@@ -1,7 +1,7 @@
 import { supabase } from './supabase'
 
 const BUCKET = 'retratos'
-export const RETRATO_MAX_BYTES = 2 * 1024 * 1024
+export const RETRATO_MAX_BYTES = 10 * 1024 * 1024
 export const RETRATO_TIPOS = ['image/png', 'image/jpeg', 'image/webp']
 
 export function urlDoRetrato(caminho: string | null | undefined): string | null {
@@ -12,7 +12,7 @@ export function urlDoRetrato(caminho: string | null | undefined): string | null 
 /** Envia a imagem para a pasta da própria conta e devolve o caminho salvo. */
 export async function enviarRetrato(usuarioId: string, arquivo: File): Promise<string> {
   if (!RETRATO_TIPOS.includes(arquivo.type)) throw new Error('Use uma imagem PNG, JPG ou WEBP.')
-  if (arquivo.size > RETRATO_MAX_BYTES) throw new Error('A imagem passa de 2 MB.')
+  if (arquivo.size > RETRATO_MAX_BYTES) throw new Error('A imagem passa de 10 MB.')
   const extensao = arquivo.type.split('/')[1].replace('jpeg', 'jpg')
   const caminho = `${usuarioId}/${crypto.randomUUID()}.${extensao}`
   const { error } = await supabase.storage

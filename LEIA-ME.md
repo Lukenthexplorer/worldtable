@@ -49,6 +49,14 @@ Para apagar tudo e recomeçar do zero (cuidado, apaga contas e personagens): `np
 6. Reinicie o `npm run dev`.
 7. **Crie a conta `lukenthemaster` antes de passar o link para alguém.** Só essa conta pode criar campanhas, e o primeiro a registrar o nome fica com ele.
 
+## A mesa (etapa 2)
+
+- **Mestre:** no painel ao lado do mapa, envie as imagens dos mapas (até 10 MB). O primeiro vira o **mapa inicial**: quem entra na campanha chega nele. A estrela (★) troca o mapa inicial.
+- **Salto direto:** marque os jogadores, escolha o destino e clique em **Levar**. Eles chegam juntos no centro do mapa.
+- **Andar:** cada jogador arrasta o próprio token; o mestre arrasta qualquer um. Roda do mouse aproxima e afasta; arrastar o fundo move a vista; ⤢ mostra o mapa inteiro.
+- **Dados:** escolha quantos e o bônus e clique no dado. O resultado é sorteado no servidor e aparece para todos.
+- Cada jogador só recebe a imagem e as posições do mapa em que está. Colegas em outro mapa aparecem apagados, como "em outro lugar".
+
 ## Imagens e música do menu
 
 Veja [src/mundo/LEIA-ME.md](src/mundo/LEIA-ME.md).

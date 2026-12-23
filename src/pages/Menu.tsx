@@ -53,6 +53,7 @@ export function Menu() {
               <li key={c.id}>
                 <Link to={`/campanhas/${c.id}`}>{c.nome}</Link>
                 <span className="etiqueta">{c.mestre_id === usuarioId ? 'Mestre' : 'Jogador'}</span>
+                {!c.codigo && <span className="etiqueta preparando">em preparação</span>}
               </li>
             ))}
           </ul>

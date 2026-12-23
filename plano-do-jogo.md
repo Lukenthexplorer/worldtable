@@ -24,6 +24,7 @@ Atualizado em 22/12/2026. Este arquivo não traz segredos da lore.
    - entrar na campanha pelo código.
 4. Ao entrar numa campanha, a pessoa escolhe qual personagem leva.
 5. Só a conta **lukenthemaster** pode criar campanhas e ser mestre. Os outros entram como jogadores.
+6. A campanha nasce **em preparação**, sem código. O mestre monta tudo e só gera o código de convite quando ela estiver pronta para jogo.
 
 A criação de personagem é guiada pelas regras de 2024, com as espécies e origens da Velha Era.
 
