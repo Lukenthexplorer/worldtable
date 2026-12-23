@@ -1,3 +1,4 @@
+import { Boneco, EscolherBoneco } from './Boneco'
 import { useMemo, useState, type FormEvent } from 'react'
 import { BESTIARIO, CATEGORIAS, type Categoria, type Criatura } from '../lib/bestiario'
 import { EFEITOS, lerDano, textoDoDano, type Combate, type Npc } from '../lib/combate'
@@ -57,6 +58,7 @@ export function Bestiario({ campanhaId, setFerramenta }: PropsBestiario) {
           deslocamento: c.deslocamento,
           ataques: c.ataques,
           notas: c.notas,
+          boneco: c.boneco,
           escondido: true,
         })
         if (error) setErro(mensagemDeErro(error))
@@ -144,6 +146,7 @@ function NpcRapido({ onPronto }: { onPronto: (c: Omit<Criatura, 'id' | 'nd'>) =>
     onPronto({
       nome: nome.trim(),
       categoria: 'Humanoides',
+      boneco: 'villager-m',
       ca,
       pv,
       iniciativa: 0,
@@ -196,6 +199,7 @@ export function EditarNpc({ npc, campanhaId, combate, setFerramenta, onFechar }:
   const [nome, setNome] = useState(npc.nome)
   const [apelido, setApelido] = useState(npc.apelido)
   const [quanto, setQuanto] = useState(1)
+  const [trocarBoneco, setTrocarBoneco] = useState(false)
   const [erro, setErro] = useState<string | null>(null)
   const noCombate = combate?.combatentes.some((c) => c.npc_id === npc.id)
 
@@ -256,6 +260,19 @@ export function EditarNpc({ npc, campanhaId, combate, setFerramenta, onFechar }:
           ×
         </button>
       </header>
+      <div className="npc-boneco">
+        <Boneco id={npc.boneco} tamanho={56} />
+        <button type="button" className="mini" onClick={() => setTrocarBoneco(!trocarBoneco)} aria-expanded={trocarBoneco}>
+          {trocarBoneco ? 'pronto' : 'trocar boneco'}
+        </button>
+      </div>
+      {trocarBoneco && (
+        <EscolherBoneco
+          valor={npc.boneco}
+          onEscolher={(b) => mudar({ boneco: b })}
+          grupoInicial={npc.categoria === 'Humanoides' ? 'Vilões e inimigos' : 'Monstros'}
+        />
+      )}
 
       <button
         type="button"

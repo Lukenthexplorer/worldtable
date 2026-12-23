@@ -40,7 +40,7 @@ export function Biblioteca() {
         {personagens?.map((p) => (
           <li key={p.id}>
             <Link className="cartao-personagem" to={`/personagens/${p.id}`}>
-              <Retrato caminho={p.retrato_caminho} nome={p.nome} tamanho={120} />
+              <Retrato caminho={p.retrato_caminho} boneco={p.boneco} nome={p.nome} tamanho={120} />
               <span className="nome-personagem">{p.nome}</span>
               <small>{resumoDaFicha(p.criacao as CriacaoSalva | null) ?? 'Sem ficha'}</small>
             </Link>

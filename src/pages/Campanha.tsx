@@ -424,6 +424,7 @@ export function Campanha() {
             ficha={minhaFicha}
             nome={eu.personagem_nome}
             retrato={eu.retrato_caminho}
+            boneco={eu.boneco}
             onLivro={() => {
               setAvisoPagina(null)
               setLivroAberto(true)
@@ -548,7 +549,7 @@ export function Campanha() {
                   const longe = !souMestre && m.usuario_id !== usuarioId && !m.mesmo_lugar
                   return (
                     <li key={m.usuario_id} className={longe ? 'longe' : undefined}>
-                      <Retrato caminho={m.retrato_caminho} nome={m.personagem_nome} tamanho={44} />
+                      <Retrato caminho={m.retrato_caminho} boneco={m.boneco} nome={m.personagem_nome} tamanho={44} />
                       <div>
                         <strong>{m.personagem_nome}</strong>
                         <small>
@@ -640,6 +641,7 @@ export function Campanha() {
           personagemId={eu.personagem_id}
           nome={eu.personagem_nome}
           retrato={eu.retrato_caminho}
+          boneco={eu.boneco}
           jogador={eu.usuario}
           ficha={minhaFicha}
           inventario={inventario}

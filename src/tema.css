@@ -156,3 +156,37 @@ input[type='checkbox'], input[type='radio'] { accent-color: #dcb263; }
 }
 .mochila { padding: 0.6rem 0.7rem; }
 .topo-jogador { padding: 0.6rem 0.9rem 0.6rem 0.6rem; }
+
+/* ---------- Bonecos em pixel art ---------- */
+.boneco {
+  display: inline-block; flex: none; background-repeat: no-repeat; image-rendering: pixelated;
+  background-color: transparent;
+}
+.retrato-boneco {
+  display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #5a4731, #1d1611 80%);
+  border: 1px solid var(--ouro-escuro); box-shadow: inset 0 0 8px #000a;
+}
+.escolher-boneco { display: flex; flex-direction: column; gap: 0.6rem; }
+.grade-bonecos {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px;
+  max-height: 340px; overflow-y: auto; padding: 2px;
+}
+.opcao-boneco {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; cursor: pointer;
+  color: var(--tinta); font: inherit; background: linear-gradient(160deg, #2a211a, #1c1613);
+  border: 1px solid #4a3a24; border-radius: 2px; transition: transform 0.12s, border-color 0.12s;
+}
+.opcao-boneco .boneco { background-color: transparent; }
+.opcao-boneco small { font-size: 0.75rem; text-align: center; line-height: 1.15; color: var(--tinta-suave); }
+.opcao-boneco:hover { border-color: var(--ouro); transform: translateY(-2px); }
+.opcao-boneco.ativo {
+  background: linear-gradient(160deg, #5a431f, #2e2214); border-color: var(--ouro-forte);
+  box-shadow: 0 0 18px #dcb26344, inset 0 0 0 1px var(--ouro);
+}
+.opcao-boneco.ativo small { color: var(--ouro-forte); }
+.chip.ativo { color: #22160a; background: linear-gradient(#f0cd83, #c4923f); border-color: #ffe3a1; }
+.npc-boneco { display: flex; align-items: center; gap: 0.6rem; }
+.npc-boneco .boneco { background: radial-gradient(circle at 50% 35%, #5a4731, #1d1611 80%); border: 1px solid var(--ouro-escuro); }
+.iniciativa-rosto { background: radial-gradient(circle at 50% 35%, #5a4731, #1d1611 80%); }
+.retrato-vazio { font-family: var(--titulo); }

@@ -1,6 +1,18 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
-import { Application, extend } from '@pixi/react'
-import { BlurFilter, Container, Graphics, Sprite, Text, Texture, type Graphics as PixiGraphics } from 'pixi.js'
+import { Application, extend, useTick } from '@pixi/react'
+import {
+  BlurFilter,
+  Container,
+  Graphics,
+  Rectangle,
+  Sprite,
+  Text,
+  Texture,
+  type Container as PixiContainer,
+  type Graphics as PixiGraphics,
+  type Sprite as PixiSprite,
+} from 'pixi.js'
+import { carregarBonecos, urlDaFolha, type Boneco } from '../lib/bonecos'
 import type { Grade } from '../lib/nevoa'
 
 extend({ Container, Graphics, Sprite, Text })
@@ -9,6 +21,8 @@ export interface TokenNoMapa {
   id: string
   nome: string
   retratoUrl: string | null
+  /** Boneco em pixel art (lib/bonecos). Tem prioridade sobre o retrato no mapa. */
+  boneco?: string | null
   x: number
   y: number
   /** É o personagem de quem está olhando. */
@@ -90,6 +104,56 @@ function carregarImagem(url: string): Promise<HTMLImageElement> {
 
 const cacheRetratos = new Map<string, Promise<Texture>>()
 
+// Folhas de bonecos: uma textura por folha, nítida (pixel art), e um recorte por boneco.
+const cacheFolhas = new Map<string, Promise<Texture>>()
+export interface TexturaDeBoneco {
+  folha: Texture
+  b: Boneco
+  /** Quadros já recortados: "coluna,linha". */
+  quadros: Map<string, Texture>
+}
+const cacheBonecos = new Map<string, Promise<TexturaDeBoneco | null>>()
+
+function texturaDeBoneco(id: string): Promise<TexturaDeBoneco | null> {
+  let promessa = cacheBonecos.get(id)
+  if (!promessa) {
+    promessa = carregarBonecos().then(async (lista) => {
+      const b = lista.get(id)
+      if (!b) return null
+      let folha = cacheFolhas.get(b.folha)
+      if (!folha) {
+        folha = carregarImagem(urlDaFolha(b)).then((img) => {
+          const t = Texture.from(img)
+          t.source.scaleMode = 'nearest'
+          return t
+        })
+        folha.catch(() => cacheFolhas.delete(b.folha))
+        cacheFolhas.set(b.folha, folha)
+      }
+      return { folha: await folha, b, quadros: new Map() }
+    })
+    promessa.catch(() => cacheBonecos.delete(id))
+    cacheBonecos.set(id, promessa)
+  }
+  return promessa
+}
+
+/**
+ * Um quadro da animação. Nas folhas, cada boneco ocupa 8 colunas × 4 linhas:
+ * linhas = direção (0 frente, 1 esquerda, 2 direita, 3 costas);
+ * colunas = 0–3 andando, 4–6 atacando, 7 caído.
+ */
+function quadro(tb: TexturaDeBoneco, coluna: number, linha: number): Texture {
+  const k = `${coluna},${linha}`
+  let t = tb.quadros.get(k)
+  if (!t) {
+    const { b } = tb
+    t = new Texture({ source: tb.folha.source, frame: new Rectangle(b.x + coluna * b.w, b.y + linha * b.h, b.w, b.h) })
+    tb.quadros.set(k, t)
+  }
+  return t
+}
+
 function texturaDeRetrato(url: string): Promise<Texture> {
   let promessa = cacheRetratos.get(url)
   if (!promessa) {
@@ -154,6 +218,24 @@ export function MapaPixi(props: Props) {
       ativo = false
     }
   }, [imagemUrl])
+
+  // Bonecos dos tokens.
+  const [bonecos, setBonecos] = useState<Record<string, TexturaDeBoneco>>({})
+  const chaveBonecos = [...new Set(tokens.map((t) => t.boneco).filter((b): b is string => !!b))].sort().join('|')
+  useEffect(() => {
+    if (!chaveBonecos) return
+    let ativo = true
+    for (const id of chaveBonecos.split('|')) {
+      texturaDeBoneco(id)
+        .then((tb) => {
+          if (ativo && tb) setBonecos((r) => (r[id] ? r : { ...r, [id]: tb }))
+        })
+        .catch(() => {})
+    }
+    return () => {
+      ativo = false
+    }
+  }, [chaveBonecos])
 
   // Retratos dos tokens.
   const urlsRetratos = tokens.map((t) => t.retratoUrl).filter((u): u is string => !!u)
@@ -323,6 +405,7 @@ export function MapaPixi(props: Props) {
                   y={emArraste ? arraste.y : t.y}
                   raio={raio}
                   retrato={t.retratoUrl ? retratos[t.retratoUrl] : undefined}
+                  boneco={t.boneco ? bonecos[t.boneco] : undefined}
                   destacado={emArraste}
                 />
               )
@@ -360,10 +443,119 @@ interface PropsToken {
   y: number
   raio: number
   retrato?: Texture
+  boneco?: TexturaDeBoneco
   destacado: boolean
 }
 
-function TokenPixi({ token, x, y, raio, retrato, destacado }: PropsToken) {
+function TokenPixi(props: PropsToken) {
+  return props.boneco ? <TokenDeBoneco {...props} boneco={props.boneco} /> : <TokenRedondo {...props} />
+}
+
+// Altura de um corpo de gente na folha (px). Todos os bonecos usam a mesma escala,
+// então um urso continua maior que uma pessoa, como na arte.
+const ALTURA_DE_GENTE = 62
+// Velocidade de caminhada, em raios de token por segundo.
+const PASSO = 9
+
+function TokenDeBoneco({ token, x, y, raio, boneco, destacado }: PropsToken & { boneco: TexturaDeBoneco }) {
+  const { b } = boneco
+  const escala = (raio * 2.5) / ALTURA_DE_GENTE
+  const [, topo, , pes] = b.bb ?? [0, 0, b.w, b.h]
+  const pe = raio * 0.75 // os pés ficam um pouco abaixo do ponto do token
+  const alturaCorpo = (pes - topo) * escala
+  const largChao = Math.max(raio * 0.85, ((b.bb ? b.bb[2] - b.bb[0] : b.w) * escala) / 2)
+  const corAnel = token.npc ? 0xd9513c : token.meu ? 0xffe7ae : 0xdcb263
+
+  // Onde o boneco está desenhado agora (anda até x, y) e para onde olha.
+  const caixa = useRef<PixiContainer>(null)
+  const sprite = useRef<PixiSprite>(null)
+  const [inicio] = useState({ x, y })
+  const pos = useRef({ x, y, dir: 0, tempo: 0, andando: false })
+  useTick((ticker) => {
+    const p = pos.current
+    const dx = x - p.x
+    const dy = y - p.y
+    const dist = Math.hypot(dx, dy)
+    if (destacado || dist > raio * 40) {
+      // Arrastando (ou salto longo): segue a mão, mas vira e mexe as pernas.
+      if (dist > 0.5) p.dir = Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? 1 : 2) : dy < 0 ? 3 : 0
+      p.andando = dist > 0.5
+      p.x = x
+      p.y = y
+    } else if (dist > 0.5) {
+      const passo = Math.min(dist, (PASSO * raio * ticker.deltaMS) / 1000)
+      p.x += (dx / dist) * passo
+      p.y += (dy / dist) * passo
+      p.dir = Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? 1 : 2) : dy < 0 ? 3 : 0
+      p.andando = true
+    } else {
+      p.andando = false
+    }
+    p.tempo += ticker.deltaMS
+    if (caixa.current) {
+      caixa.current.x = p.x
+      caixa.current.y = p.y
+    }
+    if (sprite.current) {
+      const coluna = token.caido ? 7 : p.andando ? Math.floor(p.tempo / 120) % 4 : 0
+      const t = quadro(boneco, coluna, token.caido ? 0 : p.dir)
+      if (sprite.current.texture !== t) sprite.current.texture = t
+    }
+  })
+
+  const desenhar = useCallback(
+    (g: PixiGraphics) => {
+      g.clear()
+      if (token.tocha) {
+        g.circle(0, pe - alturaCorpo / 2, raio * 2.4).fill({ color: 0xffa040, alpha: 0.14 })
+        g.circle(0, pe - alturaCorpo / 2, raio * 1.5).fill({ color: 0xffb060, alpha: 0.18 })
+      }
+      if (token.vez || destacado || token.meu || token.npc) {
+        g.ellipse(0, pe, largChao + 3, largChao * 0.38 + 2).stroke({
+          color: token.vez ? 0xffd36b : destacado ? 0xffffff : corAnel,
+          width: token.vez ? Math.max(3, raio * 0.14) : 2,
+          alpha: token.vez || destacado ? 1 : 0.7,
+        })
+      }
+    },
+    [raio, pe, alturaCorpo, largChao, corAnel, destacado, token.tocha, token.vez, token.meu, token.npc],
+  )
+  return (
+    <pixiContainer ref={caixa} x={inicio.x} y={inicio.y} alpha={token.escondido ? 0.5 : 1}>
+      <pixiGraphics draw={desenhar} />
+      <pixiSprite
+        ref={sprite}
+        texture={quadro(boneco, token.caido ? 7 : 0, 0)}
+        anchor={{ x: (b.ax ?? b.w / 2) / b.w, y: pes / b.h }}
+        y={pe}
+        scale={escala * (destacado ? 1.06 : 1)}
+        alpha={token.caido ? 0.85 : 1}
+      />
+      <pixiText
+        text={token.nome}
+        anchor={{ x: 0.5, y: 0 }}
+        y={pe + largChao * 0.38 + 3}
+        style={{
+          fill: token.npc ? 0xffc9bd : 0xfff1cf,
+          fontSize: Math.max(12, raio * 0.5),
+          fontFamily: 'Cinzel, Georgia, serif',
+          fontWeight: '700',
+          stroke: { color: 0x000000, width: 4 },
+        }}
+      />
+      {token.icones && (
+        <pixiText
+          text={token.icones}
+          anchor={{ x: 0.5, y: 1 }}
+          y={(token.caido ? pe - raio * 0.6 : pe - alturaCorpo) - 4}
+          style={{ fontSize: Math.max(12, raio * 0.55) }}
+        />
+      )}
+    </pixiContainer>
+  )
+}
+
+function TokenRedondo({ token, x, y, raio, retrato, destacado }: PropsToken) {
   const corBorda = token.npc ? 0xb0412e : token.meu ? 0xe2bd6e : 0xefe6d2
   const desenhar = useCallback(
     (g: PixiGraphics) => {

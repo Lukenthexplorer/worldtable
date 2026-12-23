@@ -140,6 +140,7 @@ export function PainelJogadores({ campanhaId, grupo, fichas, inventario, catalog
                 <input type="checkbox" checked={escolhido} onChange={() => alternar(m.usuario_id)} />
                 <RetratoComMoldura
                   caminho={m.retrato_caminho}
+                  boneco={m.boneco}
                   nome={m.personagem_nome}
                   nivel={f?.nivel ?? 1}
                   tamanho={44}

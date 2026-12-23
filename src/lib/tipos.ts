@@ -4,6 +4,8 @@ export interface Personagem {
   nome: string
   historia: string
   retrato_caminho: string | null
+  /** Boneco em pixel art (lib/bonecos). */
+  boneco: string | null
   /** Ficha da criação (personagens.criacao). Nula até o jogador criar. */
   criacao: unknown
   aparencia: Record<string, string> | null
@@ -31,6 +33,8 @@ export interface MembroDoGrupo {
   mesmo_lugar: boolean
   /** Em que mapa está. Só o mestre recebe; para jogadores vem nulo. */
   mapa_id: string | null
+  /** Boneco em pixel art (lib/bonecos). */
+  boneco: string | null
 }
 
 export interface Mapa {

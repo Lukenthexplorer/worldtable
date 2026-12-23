@@ -2,7 +2,9 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { FichaCompleta } from '../components/FichaCompleta'
 import { Painel } from '../components/Painel'
+import { EscolherBoneco } from '../components/Boneco'
 import { Retrato } from '../components/Retrato'
+import { BONECO_DA_CLASSE, GRUPOS_DE_GENTE } from '../lib/bonecos'
 import { useAuth } from '../lib/auth'
 import {
   CAMPOS_DA_ALMA,
@@ -27,6 +29,7 @@ export function EditarPersonagem() {
   const [original, setOriginal] = useState<Personagem | null>(null)
   const [nome, setNome] = useState('')
   const [historia, setHistoria] = useState('')
+  const [boneco, setBoneco] = useState<string | null>(null)
   const [aparencia, setAparencia] = useState<Aparencia>({})
   const [verFicha, setVerFicha] = useState(false)
   // Um capítulo por campanha; guardamos o texto salvo para saber o que mudou.
@@ -51,6 +54,7 @@ export function EditarPersonagem() {
           setOriginal(data)
           setNome(data.nome)
           setHistoria(data.historia)
+          setBoneco(data.boneco ?? BONECO_DA_CLASSE[(data.criacao as CriacaoSalva | null)?.escolhas.classe ?? ''] ?? null)
           setAparencia(data.aparencia ?? {})
         }
         setCarregando(false)
@@ -95,6 +99,7 @@ export function EditarPersonagem() {
         nome: nome.trim(),
         historia,
         aparencia,
+        boneco,
         ...(novoCaminho ? { retrato_caminho: novoCaminho } : {}),
       }
       const { error } = novo
@@ -141,6 +146,7 @@ export function EditarPersonagem() {
           <Retrato
             caminho={original?.retrato_caminho}
             previa={previa}
+            boneco={boneco}
             nome={nome || '?'}
             tamanho={180}
           />
@@ -171,6 +177,12 @@ export function EditarPersonagem() {
               placeholder="De onde vem, o que busca, o que esconde…"
             />
           </label>
+
+          <details className="aparencia-editar" open={!boneco}>
+            <summary>Boneco no mapa{boneco ? '' : ' (escolha um)'}</summary>
+            <p className="dica">É assim que o personagem aparece andando no mapa. Sem retrato, ele também vira o retrato.</p>
+            <EscolherBoneco valor={boneco} onEscolher={setBoneco} grupos={GRUPOS_DE_GENTE.slice(0, 7)} />
+          </details>
 
           <details className="aparencia-editar">
             <summary>Aparência e personalidade</summary>

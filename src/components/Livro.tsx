@@ -23,6 +23,7 @@ interface Props {
   personagemId: string
   nome: string
   retrato: string | null
+  boneco?: string | null
   jogador: string | null
   ficha: Ficha
   inventario: ItemNaMochila[]
@@ -45,7 +46,7 @@ interface Dados {
  * vira a página ao trocar de marcador.
  */
 export function Livro(props: Props) {
-  const { campanhaId, personagemId, nome, retrato, jogador, ficha, inventario, paginas, onFechar, onLidas } = props
+  const { campanhaId, personagemId, nome, retrato, boneco, jogador, ficha, inventario, paginas, onFechar, onLidas } = props
   const [aba, setAba] = useState<Aba>(props.abaInicial ?? 'ficha')
   // Muda a cada troca de marcador para tocar a animação da folha.
   const [virada, setVirada] = useState(0)
@@ -137,7 +138,7 @@ export function Livro(props: Props) {
         <div className="livro-paginas">
           {virada > 0 && <div key={virada} className="folha-virando" aria-hidden="true" />}
           <section className="livro-esquerda">
-            <RetratoComMoldura caminho={retrato} nome={nome} nivel={ficha.nivel} tamanho={120} />
+            <RetratoComMoldura caminho={retrato} boneco={boneco} nome={nome} nivel={ficha.nivel} tamanho={120} />
             <h2>{nome}</h2>
             {calculada && dados?.criacao && <p className="livro-sub">{resumo(dados.criacao, ficha.nivel)}</p>}
             <dl className="livro-numeros">

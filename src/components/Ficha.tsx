@@ -76,6 +76,7 @@ export function BarraDeXp({ ficha, fina }: { ficha: Ficha; fina?: boolean }) {
 /** Retrato com a moldura da faixa de nível. */
 export function RetratoComMoldura(props: {
   caminho: string | null
+  boneco?: string | null
   nome: string
   nivel: number
   tamanho: number
@@ -88,7 +89,7 @@ export function RetratoComMoldura(props: {
       className={`moldura moldura-${m.classe}${props.pulsando ? ' pulsando' : ''}`}
       title={props.pulsando ? 'XP completo: pode subir de nível' : `Moldura: ${m.nome}`}
     >
-      <Retrato caminho={props.caminho} nome={props.nome} tamanho={props.tamanho} />
+      <Retrato caminho={props.caminho} boneco={props.boneco} nome={props.nome} tamanho={props.tamanho} />
       <span className="moldura-nivel">{props.nivel}</span>
     </div>
   )
@@ -101,13 +102,14 @@ interface PropsTopo {
   ficha: Ficha
   nome: string
   retrato: string | null
+  boneco?: string | null
   /** Abre o livro do personagem. */
   onLivro?: () => void
   /** Páginas novas no livro. */
   novas?: number
 }
 
-export function TopoJogador({ ficha, nome, retrato, onLivro, novas = 0 }: PropsTopo) {
+export function TopoJogador({ ficha, nome, retrato, boneco, onLivro, novas = 0 }: PropsTopo) {
   const subir = podeSubir(ficha)
   return (
     <div className="topo-jogador">
@@ -117,7 +119,7 @@ export function TopoJogador({ ficha, nome, retrato, onLivro, novas = 0 }: PropsT
         onClick={onLivro}
         aria-label={`Abrir o livro de ${nome}${novas ? ` (${novas} página nova)` : ''}`}
       >
-        <RetratoComMoldura caminho={retrato} nome={nome} nivel={ficha.nivel} tamanho={84} pulsando={subir} />
+        <RetratoComMoldura caminho={retrato} boneco={boneco} nome={nome} nivel={ficha.nivel} tamanho={84} pulsando={subir} />
       </button>
       <div className="topo-barras">
         <strong className="topo-nome">{nome}</strong>

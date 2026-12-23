@@ -1,3 +1,4 @@
+import { Boneco } from './Boneco'
 import { useState, type ReactNode } from 'react'
 import { lerDano, type Combate, type Combatente } from '../lib/combate'
 import { comSinal, type FichaCalculada } from '../lib/criacao'
@@ -29,7 +30,7 @@ export function BarraDeIniciativa({ combate, usuarioId }: { combate: Combate; us
           return (
             <li key={c.id} className={classes.filter(Boolean).join(' ')} title={c.nome}>
               <span className="iniciativa-rosto">
-                {retrato ? <img src={retrato} alt="" /> : c.nome.charAt(0).toUpperCase()}
+                {retrato ? <img src={retrato} alt="" /> : c.boneco ? <Boneco id={c.boneco} tamanho={34} /> : c.nome.charAt(0).toUpperCase()}
               </span>
               <span className="iniciativa-nome">{c.nome}</span>
               <span className="iniciativa-valor">{c.iniciativa ?? '–'}</span>

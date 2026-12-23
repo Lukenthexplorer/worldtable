@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { Dica } from '../components/Dica'
 import { FichaCompleta } from '../components/FichaCompleta'
 import { ID_CENA_CRIACAO, PassoAtributos, type Rolagem } from '../components/PassoAtributos'
+import { EscolherBoneco } from '../components/Boneco'
+import { BONECO_DA_CLASSE, GRUPOS_DE_GENTE } from '../lib/bonecos'
 import { Retrato } from '../components/Retrato'
 import { useAuth } from '../lib/auth'
 import {
@@ -56,6 +58,7 @@ interface Rascunho {
   escolhas: Escolhas
   aparencia: Aparencia
   historia: string
+  boneco?: string | null
 }
 
 const chaveDoRascunho = (id: string | undefined) => `velhaera:criacao:${id ?? 'novo'}`
@@ -85,6 +88,7 @@ export function CriarFicha() {
   const [passo, setPasso] = useState(0)
   const [e, setE] = useState<Escolhas>(ESCOLHAS_VAZIAS)
   const [aparencia, setAparencia] = useState<Aparencia>({})
+  const [boneco, setBoneco] = useState<string | null>(null)
   const [historia, setHistoria] = useState('')
   const [retrato, setRetrato] = useState<string | null>(null)
   const [rolagem, setRolagem] = useState<Rolagem | null>(null)
@@ -99,7 +103,7 @@ export function CriarFicha() {
       if (id) {
         const { data, error } = await supabase
           .from('personagens')
-          .select('nome, historia, aparencia, criacao, retrato_caminho, dono_id')
+          .select('nome, historia, aparencia, criacao, retrato_caminho, dono_id, boneco')
           .eq('id', id)
           .maybeSingle()
         if (cancelado) return
@@ -112,6 +116,7 @@ export function CriarFicha() {
           nome: data.nome,
           historia: data.historia,
           aparencia: data.aparencia ?? {},
+          boneco: data.boneco,
           ...(criacao ? { escolhas: criacao.escolhas } : {}),
         }
         setRetrato(data.retrato_caminho)
@@ -129,6 +134,7 @@ export function CriarFicha() {
       setE({ ...ESCOLHAS_VAZIAS, ...(rascunho.escolhas ?? {}) })
       setAparencia(rascunho.aparencia ?? {})
       setHistoria(rascunho.historia ?? '')
+      setBoneco(rascunho.boneco ?? null)
       setCarregando(false)
     }
     carregar()
@@ -140,9 +146,9 @@ export function CriarFicha() {
   // Guarda o rascunho a cada mudança.
   useEffect(() => {
     if (carregando || travada) return
-    const rascunho: Rascunho = { nome, passo, escolhas: e, aparencia, historia }
+    const rascunho: Rascunho = { nome, passo, escolhas: e, aparencia, historia, boneco }
     localStorage.setItem(chaveDoRascunho(id), JSON.stringify(rascunho))
-  }, [carregando, travada, id, nome, passo, e, aparencia, historia])
+  }, [carregando, travada, id, nome, passo, e, aparencia, historia, boneco])
 
   const mudar = (parcial: Partial<Escolhas>) => setE((antes) => limparDependencias(antes, { ...antes, ...parcial }))
 
@@ -187,7 +193,7 @@ export function CriarFicha() {
     setOcupado(true)
     const textos = await supabase
       .from('personagens')
-      .update({ nome: nome.trim(), historia, aparencia })
+      .update({ nome: nome.trim(), historia, aparencia, boneco: boneco ?? BONECO_DA_CLASSE[e.classe ?? ''] ?? null })
       .eq('id', id)
     const { error } = textos.error ? textos : await supabase.rpc('salvar_criacao', {
       p_personagem: id,
@@ -280,6 +286,8 @@ export function CriarFicha() {
         <PassoAparencia
           nome={nome}
           retrato={retrato}
+          boneco={boneco ?? BONECO_DA_CLASSE[e.classe ?? ''] ?? null}
+          setBoneco={setBoneco}
           escolherRetrato={escolherRetrato}
           aparencia={aparencia}
           setAparencia={setAparencia}
@@ -911,6 +919,8 @@ function PassoCombate({ e, rolados }: { e: Escolhas; rolados: number[] | null })
 function PassoAparencia({
   nome,
   retrato,
+  boneco,
+  setBoneco,
   escolherRetrato,
   aparencia,
   setAparencia,
@@ -920,6 +930,8 @@ function PassoAparencia({
 }: {
   nome: string
   retrato: string | null
+  boneco: string | null
+  setBoneco: (b: string) => void
   escolherRetrato: (e: ChangeEvent<HTMLInputElement>) => void
   aparencia: Aparencia
   setAparencia: (a: Aparencia) => void
@@ -933,7 +945,7 @@ function PassoAparencia({
       <p className="passo-intro">Tudo aqui é texto: dá para mudar quando quiser, mesmo depois de entrar em campanhas.</p>
       <div className="form-personagem">
         <div className="coluna-retrato">
-          <Retrato caminho={retrato} nome={nome || '?'} tamanho={160} />
+          <Retrato caminho={retrato} boneco={boneco} nome={nome || '?'} tamanho={160} />
           <label className="botao">
             {ocupado ? 'Enviando…' : retrato ? 'Trocar retrato' : 'Escolher retrato'}
             <input type="file" accept={RETRATO_TIPOS.join(',')} onChange={escolherRetrato} hidden disabled={ocupado} />
@@ -941,6 +953,11 @@ function PassoAparencia({
           <small>PNG, JPG ou WEBP, até 10 MB.</small>
         </div>
         <div className="coluna-dados">
+          <details className="aparencia-editar" open>
+            <summary>Boneco no mapa</summary>
+            <p className="dica">É assim que o personagem aparece andando no mapa. Sem retrato, ele também vira o retrato.</p>
+            <EscolherBoneco valor={boneco} onEscolher={setBoneco} grupos={GRUPOS_DE_GENTE.slice(0, 7)} />
+          </details>
           <div className="grade-corpo">
             {CAMPOS_DO_CORPO.map((k) => (
               <label key={k.id} className="campo">

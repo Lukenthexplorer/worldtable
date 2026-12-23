@@ -2,6 +2,7 @@
 
 export interface Combatente {
   id: string
+  boneco?: string | null
   usuario_id: string | null
   npc_id: string | null
   nome: string
@@ -41,6 +42,7 @@ export interface AtaqueDeNpc {
 /** Criatura completa (só o mestre lê). */
 export interface Npc {
   id: string
+  boneco: string | null
   campanha_id: string
   mapa_id: string | null
   x: number
@@ -63,6 +65,7 @@ export interface Npc {
 /** O que um jogador recebe de uma criatura revelada. */
 export interface NpcPublico {
   id: string
+  boneco?: string | null
   x: number
   y: number
   nome: string

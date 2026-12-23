@@ -82,7 +82,7 @@ export function EntrarCampanha() {
                   checked={escolhido === p.id}
                   onChange={() => setEscolhido(p.id)}
                 />
-                <Retrato caminho={p.retrato_caminho} nome={p.nome} tamanho={72} />
+                <Retrato caminho={p.retrato_caminho} boneco={p.boneco} nome={p.nome} tamanho={72} />
                 <span>{p.nome}</span>
               </label>
             ))}
