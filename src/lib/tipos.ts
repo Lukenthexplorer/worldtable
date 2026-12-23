@@ -59,3 +59,11 @@ export interface Rolagem {
   total: number
   criado_em: string
 }
+
+/** Um capítulo da história do personagem: o que viveu numa campanha. */
+export interface Capitulo {
+  id: string
+  campanha_nome: string
+  texto: string
+  criado_em: string
+}

@@ -28,13 +28,22 @@ Atualizado em 22/12/2026. Este arquivo não traz segredos da lore.
 
 A criação de personagem é guiada pelas regras de 2024, com as espécies e origens da Velha Era.
 
+### Personagem e campanha
+
+- O personagem da biblioteca guarda nome, retrato e história. Vida, mana, nível, XP, inventário e ouro são **por campanha**: cada campanha tem a sua ficha.
+- A história é marcada pelas campanhas: um trecho de **antes** e um capítulo para cada campanha de que o personagem participou.
+- O jogador sempre pode editar nome, retrato, história e anotações. Os números (vida, mana, XP, itens, ouro) só mudam pelo mestre ou pelas regras.
+- Todo personagem começa com a **mochila básica**.
+- Atributos: o jogador digita os valores ou deixa os dados rolarem no servidor. Mais tarde, a criação vira um questionário interativo.
+- As espécies do SRD são jogáveis. As origens ainda não foram definidas.
+
 ## 3. Tela do jogador
 
 ### Topo: retrato e barras
 
 No estilo God of War: rosto do personagem, vida, mana, nível e XP. A moldura muda de cor conforme o personagem evolui.
 
-**[sugestão]** Uma cor por faixa de nível:
+Uma cor por faixa de nível:
 
 | Níveis | Moldura |
 | --- | --- |
@@ -83,7 +92,7 @@ O mestre pode mandar uma página nova para o livro quando o personagem conhece a
 - Itens grandes, como armadura ou arma de duas mãos, ocupam 2 ou 3 espaços.
 - Um lado da bolsa é sempre do dinheiro: um espaço que mostra a quantidade.
 - Por enquanto só existem moedas de ouro.
-- **[sugestão]** O espaço do dinheiro é fixo e não desconta dos espaços da tabela.
+- O espaço do dinheiro é fixo e não desconta dos espaços da tabela.
 - Lojas de NPC entram depois. **[sugestão]** O mestre abre a loja para quem está no mapa; comprar desconta o ouro e ocupa um espaço na hora.
 
 ## 5. Regras de jogo
@@ -102,9 +111,9 @@ O mestre pode mandar uma página nova para o livro quando o personagem conhece a
 - Descansar recupera. Comida também.
 - Há descanso curto e longo.
 
-O D&D 2024 não tem mana; ela é uma regra nossa. **[sugestão]** Enquanto a magia estiver escondida, mana é o fôlego do personagem e paga as habilidades especiais das classes.
+O D&D 2024 não tem mana; ela é uma regra nossa. Enquanto a magia estiver escondida, mana é o fôlego do personagem e paga as habilidades especiais das classes.
 
-Números para o primeiro teste **[sugestão]**:
+Números para o primeiro teste:
 
 | Situação | Efeito na mana |
 | --- | --- |
@@ -148,7 +157,7 @@ Obrigatório: escuridão, tochas e visão no escuro afetam a névoa.
 
 ### Classes sem magia
 
-Várias classes do D&D 2024 dependem de magias. **[sugestão]** Começar com as quatro que não dependem: Bárbaro, Guerreiro, Ladino e Monge. As outras chegam quando a magia for revelada, ou ganham uma versão baseada na tecnologia de Isteros.
+Várias classes do D&D 2024 dependem de magias. Começar com as quatro que não dependem: Bárbaro, Guerreiro, Ladino e Monge. As outras chegam quando a magia for revelada, ou ganham uma versão baseada na tecnologia de Isteros.
 
 ## 6. Painel do mestre
 
@@ -252,13 +261,14 @@ A primeira sessão de verdade pode acontecer depois da etapa 4, com descanso con
 ### Sobre o jogo
 
 - [ ] Mapa amplo: pontos e rotas, hexágonos ou só ilustração?
-- [ ] Mana como fôlego, enquanto a magia não existe, serve?
-- [ ] As quatro classes sem magia bastam para começar?
-- [ ] Os jogadores podem abrir o personagem fora da sessão?
+- [x] Mana como fôlego, enquanto a magia não existe, serve? Sim.
+- [x] As quatro classes sem magia bastam para começar? Sim.
+- [x] Os jogadores podem abrir o personagem fora da sessão? Sim, e sempre podem editar os textos.
 
 ### Sobre o mundo
 
-- [ ] Quais espécies são jogáveis? O que são os jublin?
+- [ ] Quais espécies são jogáveis? As do SRD sim. Os Arhto-Keim e os jublin também? O que são os jublin?
+- [ ] Quais são as origens dos personagens?
 - [ ] Quais criaturas existem em Farlands?
 - [ ] Quem são os guardas, o comandante e os prisioneiros de Helland?
 

@@ -271,3 +271,107 @@ select {
 .preparacao { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .preparacao p { margin: 0; font-size: 0.92rem; color: var(--tinta-suave); }
 .preparacao .etiqueta { margin-left: 0; margin-right: 0.3rem; }
+
+/* =====================================================================
+   Personagem (2a) — barras, moldura, mochila e painel de jogadores
+   ===================================================================== */
+.barra {
+  position: relative; height: 18px; border-radius: 4px; overflow: hidden;
+  background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.barra.fina { height: 6px; }
+.barra-cheia { height: 100%; transition: width 0.45s ease; }
+.barra-vida .barra-cheia { background: linear-gradient(#c2453a, #7c211a); }
+.barra-mana .barra-cheia { background: linear-gradient(#4f8ed8, #23508f); }
+.barra-xp { height: 12px; }
+.barra-xp .barra-cheia { background: linear-gradient(#d9b866, #8a6a2f); }
+.barra-texto {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 0.75rem; line-height: 1; color: #fff; text-shadow: 0 1px 2px #000; font-variant-numeric: tabular-nums;
+}
+.barra-xp .barra-texto { font-size: 0.65rem; }
+.barra.caiu { animation: barra-caiu 0.6s ease; }
+.barra.subiu { animation: barra-subiu 0.6s ease; }
+@keyframes barra-caiu { 0%, 100% { box-shadow: none; transform: none; } 20% { box-shadow: 0 0 12px #ff3b2a; transform: translateX(-3px); } 40% { transform: translateX(3px); } 60% { transform: translateX(-2px); } }
+@keyframes barra-subiu { 0%, 100% { box-shadow: none; } 30% { box-shadow: 0 0 12px #8fe08a; } }
+
+/* Moldura por faixa de nível */
+.moldura { position: relative; display: inline-block; border-radius: 10px; padding: 3px; flex: none; }
+.moldura .retrato { display: block; border: none; border-radius: 7px; }
+.moldura-ferro { background: linear-gradient(135deg, #9aa0a8, #4b4f55 60%, #8a9098); }
+.moldura-gelo { background: linear-gradient(135deg, #d8f3ff, #5fb6dd 55%, #2f6f96); box-shadow: 0 0 10px rgba(120, 200, 240, 0.45); }
+.moldura-dourado { background: linear-gradient(135deg, #fff0b8, #d4a640 55%, #7d5a17); box-shadow: 0 0 12px rgba(226, 189, 110, 0.5); }
+.moldura-brasa { background: linear-gradient(135deg, #ffc27a, #d2401f 55%, #5e1008); box-shadow: 0 0 14px rgba(230, 80, 40, 0.6); }
+.moldura-nivel {
+  position: absolute; right: -6px; bottom: -6px; min-width: 22px; height: 22px; padding: 0 4px;
+  display: grid; place-items: center; border-radius: 11px; font-size: 0.75rem; font-weight: 700;
+  background: #120e0a; color: var(--ouro-forte); border: 1px solid var(--ouro);
+}
+
+/* Topo do jogador, por cima do mapa */
+.topo-jogador {
+  position: absolute; top: 12px; left: 12px; z-index: 5; display: flex; gap: 0.8rem; align-items: center;
+  padding: 0.6rem 0.9rem 0.6rem 0.6rem; border-radius: var(--raio);
+  background: rgba(12, 10, 8, 0.82); border: 1px solid var(--borda); backdrop-filter: blur(3px);
+}
+.topo-barras { display: flex; flex-direction: column; gap: 0.3rem; width: 220px; }
+.topo-nome { color: var(--ouro-forte); font-size: 1rem; line-height: 1.1; }
+
+/* Mochila */
+.mochila { display: flex; flex-direction: column; gap: 0.5rem; }
+.mochila-cabeca { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.9rem; }
+.mochila-cabeca small { color: var(--tinta-suave); }
+.mochila-corpo { display: flex; gap: 0.5rem; align-items: flex-start; }
+.espaco-ouro {
+  flex: none; width: 58px; min-height: 58px; border-radius: 6px; padding: 0.3rem 0.2rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1;
+  background: rgba(201, 164, 92, 0.14); border: 1px solid var(--ouro);
+}
+.espaco-ouro strong { font-size: 0.85rem; color: var(--ouro-forte); }
+.espaco-ouro small { font-size: 0.65rem; color: var(--tinta-suave); }
+.moeda { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe9a6, #c9a45c 60%, #7d5a17); margin-bottom: 2px; }
+.mochila-espacos { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-flow: row dense; gap: 4px; }
+.espaco { min-height: 36px; border-radius: 5px; }
+.espaco.livre { border: 1px dashed rgba(201, 164, 92, 0.25); }
+.espaco.item {
+  font: inherit; font-size: 0.72rem; line-height: 1.1; color: var(--tinta); cursor: pointer;
+  padding: 0.2rem; overflow: hidden; text-overflow: ellipsis;
+  background: linear-gradient(#3a2e1f, #241c12); border: 1px solid rgba(201, 164, 92, 0.5);
+}
+.espaco.item:hover, .espaco.item.aberto { border-color: var(--ouro-forte); color: var(--ouro-forte); }
+.item-detalhe { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.5rem 0.6rem; border-radius: 6px; background: rgba(255, 255, 255, 0.05); }
+.item-detalhe small { color: var(--tinta-suave); }
+.item-detalhe p { margin: 0.2rem 0; font-size: 0.9rem; white-space: pre-wrap; }
+.item-detalhe .mini { align-self: flex-start; }
+
+/* Painel de jogadores do mestre */
+.cartoes-jogadores { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.cartao-jogador {
+  display: flex; flex-direction: column; gap: 0.3rem; padding: 0.55rem; border-radius: 8px;
+  border: 1px solid rgba(201, 164, 92, 0.2); background: rgba(255, 255, 255, 0.03);
+}
+.cartao-jogador.escolhido { border-color: var(--ouro); background: rgba(201, 164, 92, 0.1); }
+.cartao-topo { display: flex; align-items: center; gap: 0.55rem; cursor: pointer; margin-bottom: 0.2rem; }
+.cartao-nome { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.cartao-nome small { color: var(--tinta-suave); }
+.cartao-rodape { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--tinta-suave); }
+.cartao-rodape .mini { margin-left: auto; }
+.etiqueta.subir { color: #bff0b0; border-color: rgba(150, 220, 130, 0.5); margin-left: 0; }
+.cartao-ficha { display: flex; flex-direction: column; gap: 0.6rem; border-top: 1px solid var(--borda); padding-top: 0.5rem; margin-top: 0.2rem; }
+.editar-ficha { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; font-size: 0.85rem; }
+.editar-ficha label { display: flex; flex-direction: column; gap: 0.15rem; }
+.editar-ficha .largo { grid-column: 1 / -1; }
+.acoes-mestre { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.6rem; border-radius: 8px; background: rgba(0, 0, 0, 0.25); }
+.acoes-quem { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+.acoes-valor { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+.acoes-valor input { width: 6rem; }
+.acoes-botoes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; }
+.acoes-botoes .botao { padding: 0.4rem 0.2rem; font-size: 0.85rem; }
+.acoes-item { display: flex; gap: 0.4rem; }
+.acoes-item select { flex: 1; min-width: 0; }
+.form-item { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-item .linha { display: flex; gap: 0.4rem; }
+.form-item .linha input { flex: 1; min-width: 0; }
+.moldura .retrato-vazio { display: grid; }
+.cartao-topo input[type='checkbox'] { width: auto; flex: none; margin: 0; }
+.cartao-topo .cartao-nome { flex: 1; }

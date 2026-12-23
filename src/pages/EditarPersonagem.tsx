@@ -6,7 +6,7 @@ import { useAuth } from '../lib/auth'
 import { mensagemDeErro } from '../lib/erros'
 import { RETRATO_MAX_BYTES, RETRATO_TIPOS, apagarRetrato, enviarRetrato } from '../lib/retratos'
 import { supabase } from '../lib/supabase'
-import type { Personagem } from '../lib/tipos'
+import type { Capitulo, Personagem } from '../lib/tipos'
 
 /** Criar (rota /personagens/novo) ou editar (rota /personagens/:id) um personagem. */
 export function EditarPersonagem() {
@@ -18,6 +18,8 @@ export function EditarPersonagem() {
   const [original, setOriginal] = useState<Personagem | null>(null)
   const [nome, setNome] = useState('')
   const [historia, setHistoria] = useState('')
+  // Um capítulo por campanha; guardamos o texto salvo para saber o que mudou.
+  const [capitulos, setCapitulos] = useState<(Capitulo & { salvo: string })[]>([])
   const [arquivo, setArquivo] = useState<File | null>(null)
   const [previa, setPrevia] = useState<string | null>(null)
   const [erro, setErro] = useState<string | null>(null)
@@ -41,7 +43,17 @@ export function EditarPersonagem() {
         }
         setCarregando(false)
       })
+    supabase
+      .from('capitulos')
+      .select('id, campanha_nome, texto, criado_em')
+      .eq('personagem_id', id)
+      .order('criado_em')
+      .then(({ data }) => setCapitulos((data ?? []).map((c) => ({ ...c, salvo: c.texto }))))
   }, [id, novo, usuarioId])
+
+  function escreverCapitulo(capituloId: string, texto: string) {
+    setCapitulos((lista) => lista.map((c) => (c.id === capituloId ? { ...c, texto } : c)))
+  }
 
   // Libera a prévia da memória quando ela muda.
   useEffect(() => {
@@ -76,6 +88,10 @@ export function EditarPersonagem() {
         ? await supabase.from('personagens').insert(dados)
         : await supabase.from('personagens').update(dados).eq('id', id)
       if (error) throw error
+      for (const c of capitulos.filter((c) => c.texto !== c.salvo)) {
+        const r = await supabase.from('capitulos').update({ texto: c.texto }).eq('id', c.id)
+        if (r.error) throw r.error
+      }
       if (novoCaminho && original?.retrato_caminho) await apagarRetrato(original.retrato_caminho)
       navegar('/personagens')
     } catch (e) {
@@ -132,7 +148,7 @@ export function EditarPersonagem() {
             <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={60} required />
           </label>
           <label className="campo">
-            <span>História</span>
+            <span>{capitulos.length > 0 ? 'História: antes das campanhas' : 'História'}</span>
             <textarea
               value={historia}
               onChange={(e) => setHistoria(e.target.value)}
@@ -141,6 +157,19 @@ export function EditarPersonagem() {
               placeholder="De onde vem, o que busca, o que esconde…"
             />
           </label>
+
+          {capitulos.map((c) => (
+            <label key={c.id} className="campo">
+              <span>Em {c.campanha_nome}</span>
+              <textarea
+                value={c.texto}
+                onChange={(e) => escreverCapitulo(c.id, e.target.value)}
+                rows={5}
+                maxLength={10000}
+                placeholder="O que aconteceu com o personagem nesta campanha…"
+              />
+            </label>
+          ))}
 
           {erro && (
             <p className="erro" role="alert">

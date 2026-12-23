@@ -57,6 +57,15 @@ Para apagar tudo e recomeçar do zero (cuidado, apaga contas e personagens): `np
 - **Dados:** escolha quantos e o bônus e clique no dado. O resultado é sorteado no servidor e aparece para todos.
 - Cada jogador só recebe a imagem e as posições do mapa em que está. Colegas em outro mapa aparecem apagados, como "em outro lugar".
 
+## Ficha, itens e ouro
+
+- Cada personagem tem uma **ficha por campanha**: vida, mana (4 + 2 por nível), nível, XP, mochila e ouro. Começa no nível 1, com 10 de vida e a mochila básica.
+- **Jogador:** vê no topo do mapa o retrato com a moldura do nível e as barras; ao lado, a mochila e o ouro. Clicar num item mostra a descrição e o botão **largar**.
+- **Mestre:** em **Jogadores**, marque uma pessoa ou o **grupo todo**, digite o valor e clique em **Dano**, **Cura**, **Mana**, **XP** ou **Ouro**. Para dar um item, crie-o em **Itens** e use **Dar**. Se não couber na mochila, o site avisa.
+- O botão **ficha** do cartão muda o nível, a vida máxima e a mochila, e mostra a mochila do jogador para tirar itens.
+- Os números só mudam pelo mestre. Os jogadores só veem a própria ficha e os itens que receberam.
+- A história do personagem tem a parte de **antes das campanhas** e um capítulo para cada campanha, editáveis na biblioteca.
+
 ## Imagens e música do menu
 
 Veja [src/mundo/LEIA-ME.md](src/mundo/LEIA-ME.md).

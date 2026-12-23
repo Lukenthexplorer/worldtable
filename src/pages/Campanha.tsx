@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { Dados, RolagemAnimada } from '../components/Dados'
+import { Mochila, TopoJogador } from '../components/Ficha'
+import { CatalogoDeItens, PainelJogadores } from '../components/PainelJogadores'
 import { PainelMapas, Salto } from '../components/PainelMestre'
 import { Retrato } from '../components/Retrato'
 import { VistaMapa } from '../components/VistaMapa'
 import { useAuth } from '../lib/auth'
 import { mensagemDeErro } from '../lib/erros'
+import type { Ficha, Item, ItemNaMochila } from '../lib/ficha'
 import { supabase } from '../lib/supabase'
 import { useCanal } from '../lib/tempoReal'
 import type { Campanha as TipoCampanha, Mapa, MembroDoGrupo, Rolagem } from '../lib/tipos'
@@ -24,6 +27,9 @@ export function Campanha() {
   const [mapas, setMapas] = useState<Mapa[]>([])
   // Mapa que o mestre escolheu olhar (se sumir, volta para o inicial).
   const [mapaEscolhido, setMapaVisto] = useState<string | null>(null)
+  const [fichas, setFichas] = useState<Ficha[]>([])
+  const [inventario, setInventario] = useState<ItemNaMochila[]>([])
+  const [catalogo, setCatalogo] = useState<Item[]>([])
   const [rolagens, setRolagens] = useState<Rolagem[]>([])
   const [destaque, setDestaque] = useState<Rolagem | null>(null)
   const [erro, setErro] = useState<string | null>(null)
@@ -64,6 +70,28 @@ export function Campanha() {
     setMapas(data ?? [])
   }, [id])
 
+  // Fichas e mochilas: o jogador recebe só a própria; o mestre, todas.
+  const carregarFichas = useCallback(async () => {
+    if (!id) return
+    const [f, inv] = await Promise.all([
+      supabase.from('fichas').select('*').eq('campanha_id', id),
+      supabase
+        .from('inventario')
+        .select('id, usuario_id, item:itens(id, campanha_id, nome, descricao, espacos)')
+        .eq('campanha_id', id)
+        .order('recebido_em'),
+    ])
+    if (f.error) setErro(mensagemDeErro(f.error))
+    setFichas((f.data as Ficha[] | null) ?? [])
+    setInventario(((inv.data as unknown as ItemNaMochila[] | null) ?? []).filter((i) => i.item))
+  }, [id])
+
+  const carregarCatalogo = useCallback(async () => {
+    if (!id) return
+    const { data } = await supabase.from('itens').select('*').eq('campanha_id', id).order('nome')
+    setCatalogo(data ?? [])
+  }, [id])
+
   const carregarRolagens = useCallback(async () => {
     if (!id) return
     const { data } = await supabase
@@ -85,7 +113,8 @@ export function Campanha() {
     if (!souMestre) return
     // oxlint-disable-next-line react/set-state-in-effect -- busca inicial de dados
     void carregarMapas()
-  }, [souMestre, carregarMapas])
+    void carregarCatalogo()
+  }, [souMestre, carregarMapas, carregarCatalogo])
 
   const mapaVisto =
     mapaEscolhido && mapas.some((m) => m.id === mapaEscolhido)
@@ -100,6 +129,9 @@ export function Campanha() {
         void carregarGrupo()
         if (souMestre) void carregarMapas()
       },
+      ficha: (p: { usuario_id: string }) => {
+        if (souMestre || p.usuario_id === usuarioId) void carregarFichas()
+      },
       rolagem: (r: Rolagem) => {
         setRolagens((lista) => (lista.some((x) => x.id === r.id) ? lista : [r, ...lista].slice(0, 30)))
         setDestaque(r)
@@ -107,6 +139,7 @@ export function Campanha() {
     },
     () => {
       void carregarGrupo()
+      void carregarFichas()
       void carregarRolagens()
     },
   )
@@ -128,6 +161,8 @@ export function Campanha() {
 
   const mapaAberto = souMestre ? mapaVisto : meuMapa
   const nomeDoMapa = (mapaId: string | null) => mapas.find((m) => m.id === mapaId)?.nome
+  const minhaFicha = souMestre ? undefined : fichas.find((f) => f.usuario_id === usuarioId)
+  const eu = grupo.find((m) => m.usuario_id === usuarioId)
 
   return (
     <div className="mesa">
@@ -155,6 +190,7 @@ export function Campanha() {
             )}
           </div>
         )}
+        {minhaFicha && eu && <TopoJogador ficha={minhaFicha} nome={eu.personagem_nome} retrato={eu.retrato_caminho} />}
         <RolagemAnimada rolagem={destaque} />
       </main>
 
@@ -171,43 +207,62 @@ export function Campanha() {
           {souMestre && <Convite campanha={campanha} onAberta={carregarCampanha} />}
         </header>
 
-        <section className="lado-secao">
-          <h2>Grupo</h2>
-          {grupo.length === 0 ? (
-            <p className="dica">Ninguém entrou ainda.</p>
-          ) : (
-            <ul className="lista-grupo">
-              {grupo.map((m) => {
-                const lugar = souMestre
-                  ? (nomeDoMapa(m.mapa_id) ?? 'lugar nenhum')
-                  : m.usuario_id === usuarioId
-                    ? meuMapa
-                      ? 'você'
-                      : 'você · lugar nenhum'
-                    : m.mesmo_lugar
-                      ? 'aqui'
-                      : 'em outro lugar'
-                const longe = !souMestre && m.usuario_id !== usuarioId && !m.mesmo_lugar
-                return (
-                  <li key={m.usuario_id} className={longe ? 'longe' : undefined}>
-                    <Retrato caminho={m.retrato_caminho} nome={m.personagem_nome} tamanho={44} />
-                    <div>
-                      <strong>{m.personagem_nome}</strong>
-                      <small>
-                        {m.usuario} · {lugar}
-                      </small>
-                    </div>
-                  </li>
-                )
-              })}
-            </ul>
-          )}
-        </section>
+        {souMestre ? (
+          <PainelJogadores
+            campanhaId={campanha.id}
+            grupo={grupo}
+            fichas={fichas}
+            inventario={inventario}
+            catalogo={catalogo}
+            nomeDoMapa={nomeDoMapa}
+          />
+        ) : (
+          <section className="lado-secao">
+            <h2>Grupo</h2>
+            {grupo.length === 0 ? (
+              <p className="dica">Ninguém entrou ainda.</p>
+            ) : (
+              <ul className="lista-grupo">
+                {grupo.map((m) => {
+                  const lugar = souMestre
+                    ? (nomeDoMapa(m.mapa_id) ?? 'lugar nenhum')
+                    : m.usuario_id === usuarioId
+                      ? meuMapa
+                        ? 'você'
+                        : 'você · lugar nenhum'
+                      : m.mesmo_lugar
+                        ? 'aqui'
+                        : 'em outro lugar'
+                  const longe = !souMestre && m.usuario_id !== usuarioId && !m.mesmo_lugar
+                  return (
+                    <li key={m.usuario_id} className={longe ? 'longe' : undefined}>
+                      <Retrato caminho={m.retrato_caminho} nome={m.personagem_nome} tamanho={44} />
+                      <div>
+                        <strong>{m.personagem_nome}</strong>
+                        <small>
+                          {m.usuario} · {lugar}
+                        </small>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+          </section>
+        )}
+
+        {minhaFicha && (
+          <section className="lado-secao">
+            <h2>Mochila</h2>
+            <Mochila ficha={minhaFicha} itens={inventario} souMestre={false} />
+          </section>
+        )}
 
         <Dados campanhaId={campanha.id} rolagens={rolagens} />
 
         {souMestre && (
           <>
+            <CatalogoDeItens campanhaId={campanha.id} catalogo={catalogo} onMudou={carregarCatalogo} />
             <PainelMapas
               campanha={campanha}
               mapas={mapas}
@@ -234,7 +289,9 @@ function Convite({ campanha, onAberta }: { campanha: TipoCampanha; onAberta: () 
     if (!window.confirm('A campanha está pronta? O código será gerado e os jogadores poderão entrar.')) return
     setErro(null)
     setAbrindo(true)
-    const { error } = await supabase.rpc('abrir_campanha', { p_campanha: campanha.id })
+    const { error } = await supabase.rpc('abrir_campanha', {
+      p_campanha: campanha.id,
+    })
     setAbrindo(false)
     if (error) return setErro(mensagemDeErro(error))
     onAberta()
