@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { criarTrilhaGerada } from '../lib/trilhaGerada'
 
 /**
  * Fundo do menu: imagens do mundo passando devagar e trilha bem baixinha.
  *
  * Para trocar as imagens, coloque arquivos .jpg, .png ou .webp em src/mundo/imagens/.
  * Para a trilha, coloque um arquivo chamado trilha.mp3 (ou .ogg / .m4a) em src/mundo/.
- * Enquanto as pastas estiverem vazias, aparecem fundos provisórios e não há música.
+ * Sem imagens, aparecem fundos provisórios; sem trilha, o navegador toca acordes suaves gerados na hora.
  */
 const imagens = Object.values(
   import.meta.glob<string>('../mundo/imagens/*.{jpg,jpeg,png,webp,avif}', {
@@ -40,6 +41,7 @@ export function FundoMundo() {
   const [atual, setAtual] = useState(0)
   const [mudo, setMudo] = useState(() => localStorage.getItem(CHAVE_MUDO) === '1')
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const geradaRef = useRef<ReturnType<typeof criarTrilhaGerada> | null>(null)
 
   // Troca de imagem.
   useEffect(() => {
@@ -48,11 +50,35 @@ export function FundoMundo() {
     return () => window.clearInterval(id)
   }, [cenas.length])
 
+  // Saiu do menu: a trilha gerada para.
+  useEffect(
+    () => () => {
+      geradaRef.current?.parar()
+      geradaRef.current = null
+    },
+    [],
+  )
+
   // Música: o navegador só deixa tocar depois do primeiro clique ou tecla.
   useEffect(() => {
     localStorage.setItem(CHAVE_MUDO, mudo ? '1' : '0')
     const audio = audioRef.current
-    if (!audio) return
+    if (!audio) {
+      // Sem arquivo de trilha: acordes gerados no navegador.
+      if (mudo) {
+        geradaRef.current?.parar()
+        geradaRef.current = null
+        return
+      }
+      const tocarGerada = () => {
+        geradaRef.current ??= criarTrilhaGerada()
+        void geradaRef.current.tocar().catch(() => {})
+      }
+      if (navigator.userActivation?.hasBeenActive) tocarGerada()
+      const eventos = ['pointerdown', 'keydown'] as const
+      eventos.forEach((e) => window.addEventListener(e, tocarGerada, { once: true }))
+      return () => eventos.forEach((e) => window.removeEventListener(e, tocarGerada))
+    }
     if (mudo) {
       audio.pause()
       return
@@ -88,13 +114,7 @@ export function FundoMundo() {
         onClick={() => setMudo((m) => !m)}
         aria-pressed={mudo}
         aria-label={mudo ? 'Ligar a música' : 'Silenciar a música'}
-        title={
-          trilha
-            ? mudo
-              ? 'Ligar a música'
-              : 'Silenciar a música'
-            : 'Sem trilha ainda: coloque trilha.mp3 em src/mundo/'
-        }
+        title={mudo ? 'Ligar a música' : 'Silenciar a música'}
       >
         {mudo ? <IconeMudo /> : <IconeSom />}
       </button>

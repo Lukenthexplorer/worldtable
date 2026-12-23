@@ -1,11 +1,20 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
+import { FichaCompleta } from '../components/FichaCompleta'
 import { Painel } from '../components/Painel'
 import { Retrato } from '../components/Retrato'
 import { useAuth } from '../lib/auth'
+import {
+  CAMPOS_DA_ALMA,
+  CAMPOS_DO_CORPO,
+  fichaDaCriacao,
+  type Aparencia,
+  type CriacaoSalva,
+} from '../lib/criacao'
 import { mensagemDeErro } from '../lib/erros'
 import { RETRATO_MAX_BYTES, RETRATO_TIPOS, apagarRetrato, enviarRetrato } from '../lib/retratos'
 import { supabase } from '../lib/supabase'
+import { resumoDaFicha } from '../lib/criacao'
 import type { Capitulo, Personagem } from '../lib/tipos'
 
 /** Criar (rota /personagens/novo) ou editar (rota /personagens/:id) um personagem. */
@@ -18,6 +27,8 @@ export function EditarPersonagem() {
   const [original, setOriginal] = useState<Personagem | null>(null)
   const [nome, setNome] = useState('')
   const [historia, setHistoria] = useState('')
+  const [aparencia, setAparencia] = useState<Aparencia>({})
+  const [verFicha, setVerFicha] = useState(false)
   // Um capítulo por campanha; guardamos o texto salvo para saber o que mudou.
   const [capitulos, setCapitulos] = useState<(Capitulo & { salvo: string })[]>([])
   const [arquivo, setArquivo] = useState<File | null>(null)
@@ -40,6 +51,7 @@ export function EditarPersonagem() {
           setOriginal(data)
           setNome(data.nome)
           setHistoria(data.historia)
+          setAparencia(data.aparencia ?? {})
         }
         setCarregando(false)
       })
@@ -82,6 +94,7 @@ export function EditarPersonagem() {
       const dados = {
         nome: nome.trim(),
         historia,
+        aparencia,
         ...(novoCaminho ? { retrato_caminho: novoCaminho } : {}),
       }
       const { error } = novo
@@ -122,6 +135,7 @@ export function EditarPersonagem() {
 
   return (
     <Painel titulo={novo ? 'Novo personagem' : 'Editar personagem'} voltarPara="/personagens" largo>
+      {original && <BlocoDaFicha personagem={original} emCampanha={capitulos.length > 0} aberta={verFicha} abrir={setVerFicha} aparencia={aparencia} />}
       <form className="form-personagem" onSubmit={salvar}>
         <div className="coluna-retrato">
           <Retrato
@@ -158,6 +172,34 @@ export function EditarPersonagem() {
             />
           </label>
 
+          <details className="aparencia-editar">
+            <summary>Aparência e personalidade</summary>
+            <div className="grade-corpo">
+              {CAMPOS_DO_CORPO.map((k) => (
+                <label key={k.id} className="campo">
+                  <span>{k.nome}</span>
+                  <input
+                    value={aparencia[k.id] ?? ''}
+                    onChange={(e) => setAparencia({ ...aparencia, [k.id]: e.target.value })}
+                    maxLength={40}
+                  />
+                </label>
+              ))}
+            </div>
+            {CAMPOS_DA_ALMA.map((k) => (
+              <label key={k.id} className="campo">
+                <span>{k.nome}</span>
+                <textarea
+                  rows={2}
+                  value={aparencia[k.id] ?? ''}
+                  onChange={(e) => setAparencia({ ...aparencia, [k.id]: e.target.value })}
+                  maxLength={1000}
+                  placeholder={k.exemplo}
+                />
+              </label>
+            ))}
+          </details>
+
           {capitulos.map((c) => (
             <label key={c.id} className="campo">
               <span>Em {c.campanha_nome}</span>
@@ -190,5 +232,59 @@ export function EditarPersonagem() {
         </div>
       </form>
     </Painel>
+  )
+}
+
+/** Resumo da ficha no topo da página do personagem. */
+function BlocoDaFicha({
+  personagem,
+  emCampanha,
+  aberta,
+  abrir,
+  aparencia,
+}: {
+  personagem: Personagem
+  emCampanha: boolean
+  aberta: boolean
+  abrir: (v: boolean) => void
+  aparencia: Aparencia
+}) {
+  const { usuario } = useAuth()
+  const criacao = personagem.criacao as CriacaoSalva | null
+  if (!criacao)
+    return (
+      <div className="bloco-ficha aviso-ficha">
+        <p>Este personagem ainda não tem ficha: classe, atributos, perícias e equipamento.</p>
+        <Link className="botao principal" to={`/personagens/${personagem.id}/ficha`}>
+          Criar a ficha
+        </Link>
+      </div>
+    )
+  const f = fichaDaCriacao(criacao)
+  return (
+    <div className="bloco-ficha">
+      <p className="resumo-ficha">
+        <strong>{resumoDaFicha(criacao)}</strong> · Vida {f.pv} · CA {f.ca}
+      </p>
+      <div className="acoes-ficha">
+        <button type="button" className="botao" onClick={() => abrir(!aberta)}>
+          {aberta ? 'Fechar ficha' : 'Ver ficha completa'}
+        </button>
+        {!emCampanha && (
+          <Link className="botao discreto" to={`/personagens/${personagem.id}/ficha`}>
+            Refazer a ficha
+          </Link>
+        )}
+      </div>
+      {aberta && (
+        <FichaCompleta
+          nome={personagem.nome}
+          jogador={usuario}
+          escolhas={criacao.escolhas}
+          ficha={f}
+          aparencia={aparencia}
+        />
+      )}
+    </div>
   )
 }

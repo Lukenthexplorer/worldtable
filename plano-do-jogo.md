@@ -35,7 +35,12 @@ A criação de personagem é guiada pelas regras de 2024, com as espécies e ori
 - O jogador sempre pode editar nome, retrato, história e anotações. Os números (vida, mana, XP, itens, ouro) só mudam pelo mestre ou pelas regras.
 - Todo personagem começa com a **mochila básica**.
 - Atributos: o jogador digita os valores ou deixa os dados rolarem no servidor. Mais tarde, a criação vira um questionário interativo.
-- As espécies do SRD são jogáveis. As origens ainda não foram definidas.
+- As espécies do SRD são jogáveis, e os **Arhto-Keim** também: usam as regras do Golias do gigante do gelo.
+- **Origem** e **antecedente** são coisas separadas. A origem vem da lore e diz de onde o personagem vem (Farlands, Isteros, Valiros, Zul Vahra, Veld-Thar, Cordilheira dos Pássaros ou terras livres). O antecedente vem do SRD (acólito, criminoso, sábio, soldado) e dá as regras.
+- Enquanto a magia estiver escondida, o talento **Iniciado em Magia** vira **Habilidoso**.
+- O equipamento inicial entra sozinho na mochila quando o personagem entra numa campanha, e a vida máxima vem da ficha.
+- O mestre vê se os atributos foram **rolados**, **padrão** ou **digitados**.
+- A criação é guiada, tela por tela, com explicações curtas em cada regra.
 
 ## 3. Tela do jogador
 
@@ -267,8 +272,9 @@ A primeira sessão de verdade pode acontecer depois da etapa 4, com descanso con
 
 ### Sobre o mundo
 
-- [ ] Quais espécies são jogáveis? As do SRD sim. Os Arhto-Keim e os jublin também? O que são os jublin?
-- [ ] Quais são as origens dos personagens?
+- [x] Espécies jogáveis: as do SRD e os Arhto-Keim (regras do Golias do gelo).
+- [ ] Os jublin: o que são? São jogáveis? (não aparecem na lore)
+- [x] Origens: as regiões da lore, separadas do antecedente do SRD.
 - [ ] Quais criaturas existem em Farlands?
 - [ ] Quem são os guardas, o comandante e os prisioneiros de Helland?
 
@@ -278,3 +284,33 @@ A primeira sessão de verdade pode acontecer depois da etapa 4, com descanso con
 - Gerar mapas por IA dentro do próprio site.
 - "Propor ação ao mestre" por texto: com todos no Discord, a voz já resolve.
 - Revelar a magia no mundo.
+
+## 13. Estado da construção
+
+As etapas 1 a 6 estão prontas, exceto o mapa amplo e a viagem entre lugares (a decisão sobre o mapa amplo continua aberta). As migrações do banco vão até `0013_mundo.sql`.
+
+### Escolhas feitas sem perguntar
+
+Escolhi o caminho mais simples onde o plano não decidia. Tudo pode mudar.
+
+- O ataque é montado no navegador do jogador (arma, bônus e dano da ficha). O servidor confere os limites e rola os dados.
+- O alcance das armas não é conferido. O mestre arbitra.
+- O limite de movimento no turno é conferido no navegador. O servidor só garante que ninguém anda fora da vez.
+- A reação serve para qualquer ataque fora da vez, como o ataque de oportunidade. O site não detecta quando ela é permitida.
+- Os números do bestiário são aproximados do SRD 5.2.1.
+- A exaustão é um número na ficha, com o efeito "Exausto" no token ligado sozinho.
+- Sem `trilha.mp3`, o menu toca uma trilha gerada pelo próprio navegador.
+- A cutscene mostrada só num mapa vale para quem estava lá naquele momento.
+- O histórico é só do mestre e fica agrupado por dia.
+- As lojas seguem a [sugestão] da seção 4: só comprar, sem vender.
+- O descanso longo não tem o intervalo de 16 horas. O mestre decide quando.
+- O descanso longo cura quem está com 0 de vida e não morreu.
+- Cada dica de regra aparece uma vez por sessão.
+
+### Ainda não feito
+
+- Botão de desfazer do mestre [sugestão].
+- Tela escurecendo nos testes contra a morte [sugestão]. Hoje há um painel com as marcas.
+- Tocha como item que ocupa espaço e acaba [sugestão].
+- Escolhas de subida de nível pelo livro [sugestão]. Hoje o mestre muda o nível.
+- Mapa amplo e viagem entre lugares (seção 8).

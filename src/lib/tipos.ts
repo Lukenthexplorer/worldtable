@@ -4,6 +4,9 @@ export interface Personagem {
   nome: string
   historia: string
   retrato_caminho: string | null
+  /** Ficha da criação (personagens.criacao). Nula até o jogador criar. */
+  criacao: unknown
+  aparencia: Record<string, string> | null
   criado_em: string
   atualizado_em: string
 }
@@ -37,7 +40,33 @@ export interface Mapa {
   imagem_caminho: string
   largura: number
   altura: number
+  /** Lado de um quadrado da grade, em pixels da imagem. */
+  quadrado: number
+  luz: 'claro' | 'penumbra' | 'escuro'
+  /** Alcance da visão em quadrados. */
+  alcance: number
+  /** Quadrados revelados pelo mestre ('1'). */
+  revelado: string
+  /** Música do mapa (caminho na pasta "sons"). */
+  musica: string | null
+  clima: 'nenhum' | 'neve' | 'chuva' | 'nevoeiro' | 'brasas' | 'cinzas'
   criado_em: string
+}
+
+export interface Ligacao {
+  id: string
+  campanha_id: string
+  tipo: 'porta' | 'corredor' | 'alcapao'
+  nome: string
+  origem_mapa: string
+  ox: number
+  oy: number
+  destino_mapa: string
+  dx: number
+  dy: number
+  trancada: boolean
+  escondida: boolean
+  mao_unica: boolean
 }
 
 export interface Token {
@@ -46,6 +75,8 @@ export interface Token {
   mapa_id: string | null
   x: number
   y: number
+  tocha: boolean
+  efeitos: string[]
 }
 
 export interface Rolagem {
@@ -58,6 +89,11 @@ export interface Rolagem {
   bonus: number
   total: number
   criado_em: string
+  /** Rolagem secreta: todos veem o dado, ninguém vê o número (só o mestre, no painel). */
+  secreta?: boolean
+  /** Rolagem de combate: faces do dado e o resultado (acertou, dano…). */
+  faces?: number
+  detalhe?: string
 }
 
 /** Um capítulo da história do personagem: o que viveu numa campanha. */

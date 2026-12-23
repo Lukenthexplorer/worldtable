@@ -5,6 +5,7 @@ import { Retrato } from '../components/Retrato'
 import { useAuth } from '../lib/auth'
 import { mensagemDeErro } from '../lib/erros'
 import { supabase } from '../lib/supabase'
+import { resumoDaFicha, type CriacaoSalva } from '../lib/criacao'
 import type { Personagem } from '../lib/tipos'
 
 export function Biblioteca() {
@@ -41,6 +42,7 @@ export function Biblioteca() {
             <Link className="cartao-personagem" to={`/personagens/${p.id}`}>
               <Retrato caminho={p.retrato_caminho} nome={p.nome} tamanho={120} />
               <span className="nome-personagem">{p.nome}</span>
+              <small>{resumoDaFicha(p.criacao as CriacaoSalva | null) ?? 'Sem ficha'}</small>
             </Link>
           </li>
         ))}

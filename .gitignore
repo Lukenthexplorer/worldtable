@@ -30,3 +30,6 @@ dist-ssr
 
 # Lore do mundo (tem segredos; repositório próprio, fora do jogo)
 lore/
+
+# Ficha de D&D em PDF: só modelo, uso pessoal
+dd-5e-ficha-*.pdf

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { caixaDeDados, notacao } from '../lib/dados3d'
 import { mensagemDeErro } from '../lib/erros'
 import { supabase } from '../lib/supabase'
 import type { Rolagem } from '../lib/tipos'
@@ -68,11 +69,15 @@ export function Dados({ campanhaId, rolagens }: Props) {
       <ol className="dados-historico" aria-label="Últimas rolagens">
         {rolagens.slice(0, 15).map((r) => (
           <li key={r.id}>
-            <strong>{r.autor}</strong> {r.expressao}: <span className="total">{r.total}</span>
-            <small>
-              {' '}
-              [{r.dados.join(', ')}]{r.bonus ? (r.bonus > 0 ? ` +${r.bonus}` : ` ${r.bonus}`) : ''}
-            </small>
+            <strong>{r.autor}</strong> {r.expressao}: <span className="total">{r.secreta ? '?' : r.total}</span>
+            {r.secreta ? (
+              <small> (em segredo)</small>
+            ) : (
+              <small>
+                {' '}
+                [{r.dados.join(', ')}]{r.bonus ? (r.bonus > 0 ? ` +${r.bonus}` : ` ${r.bonus}`) : ''}
+              </small>
+            )}
           </li>
         ))}
       </ol>
@@ -80,54 +85,75 @@ export function Dados({ campanhaId, rolagens }: Props) {
   )
 }
 
-/** Rolagem em destaque no meio da tela, com os números girando antes do resultado. */
+/**
+ * Rolagem em destaque: os dados 3D rolam por cima do mapa e caem no resultado
+ * que o servidor sorteou; depois aparece o total.
+ * Com "reduzir movimento" ligado no sistema, mostra só o total.
+ */
 export function RolagemAnimada({ rolagem }: { rolagem: Rolagem | null }) {
   const [visivel, setVisivel] = useState<Rolagem | null>(null)
-  const [girando, setGirando] = useState<number | null>(null)
 
   useEffect(() => {
     if (!rolagem) return
-    const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const faces = Number(rolagem.expressao.split('d')[1]?.split(/[+-]/)[0]) || 20
-    const maximo = rolagem.dados.length * faces + rolagem.bonus
-    const minimo = rolagem.dados.length + rolagem.bonus
+    let cancelado = false
+    const timers: number[] = []
+    const depois = (ms: number, f: () => void) => timers.push(window.setTimeout(f, ms))
 
-    let giro: number | undefined
-    const inicio = window.setTimeout(() => {
+    const mostrarTotal = () => {
+      if (cancelado) return
       setVisivel(rolagem)
-      if (!semMovimento) {
-        setGirando(minimo)
-        giro = window.setInterval(() => {
-          setGirando(minimo + Math.floor(Math.random() * (maximo - minimo + 1)))
-        }, 60)
-      }
-    }, 0)
-    const parar = window.setTimeout(() => {
-      window.clearInterval(giro)
-      setGirando(null)
-    }, semMovimento ? 0 : 800)
-    const sumir = window.setTimeout(() => setVisivel(null), 3200)
+      depois(3000, () => setVisivel((v) => (v === rolagem ? null : v)))
+    }
+
+    const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const faces = rolagem.faces ?? (Number(rolagem.expressao.split('d')[1]?.split(/[+-]/)[0]) || 20)
+
+    depois(0, () => setVisivel(null))
+    if (semMovimento) {
+      depois(0, mostrarTotal)
+    } else {
+      caixaDeDados(ID_DA_CENA)
+        .then(async (caixa) => {
+          if (cancelado) return
+          // Secreta: os dados caem em qualquer número; o resultado de verdade fica com o mestre.
+          await caixa.roll(rolagem.secreta ? `${rolagem.dados.length}d${faces}` : notacao(faces, rolagem.dados))
+          if (cancelado) return
+          mostrarTotal()
+          depois(3200, () => caixa.clearDice())
+        })
+        .catch((e) => {
+          console.warn('Dados 3D indisponíveis:', e)
+          mostrarTotal()
+        })
+    }
 
     return () => {
-      window.clearTimeout(inicio)
-      window.clearInterval(giro)
-      window.clearTimeout(parar)
-      window.clearTimeout(sumir)
+      cancelado = true
+      timers.forEach((t) => window.clearTimeout(t))
     }
   }, [rolagem])
 
-  if (!visivel) return null
   return (
-    <div className="rolagem-destaque" role="status" aria-live="polite">
-      <span className="rolagem-autor">{visivel.autor}</span>
-      <span className="rolagem-expressao">{visivel.expressao}</span>
-      <span className={`rolagem-total${girando !== null ? ' girando' : ''}`}>{girando ?? visivel.total}</span>
-      {girando === null && (
-        <small>
-          [{visivel.dados.join(', ')}]
-          {visivel.bonus ? (visivel.bonus > 0 ? ` +${visivel.bonus}` : ` ${visivel.bonus}`) : ''}
-        </small>
+    <>
+      <div id={ID_DA_CENA} className="cena-dados" aria-hidden="true" />
+      {visivel && (
+        <div className="rolagem-destaque" role="status" aria-live="polite">
+          <span className="rolagem-autor">{visivel.autor}</span>
+          <span className="rolagem-expressao">{visivel.expressao}</span>
+          <span className="rolagem-total">{visivel.secreta ? '?' : visivel.total}</span>
+          {visivel.detalhe && <strong className="rolagem-detalhe">{visivel.detalhe}</strong>}
+          {visivel.secreta ? (
+            <small>rolagem secreta</small>
+          ) : (
+            <small>
+              [{visivel.dados.join(', ')}]
+              {visivel.bonus ? (visivel.bonus > 0 ? ` +${visivel.bonus}` : ` ${visivel.bonus}`) : ''}
+            </small>
+          )}
+        </div>
       )}
-    </div>
+    </>
   )
 }
+
+const ID_DA_CENA = 'cena-dos-dados'

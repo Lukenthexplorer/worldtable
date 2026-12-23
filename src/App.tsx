@@ -4,6 +4,7 @@ import { RotaProtegida } from './components/RotaProtegida'
 import { Biblioteca } from './pages/Biblioteca'
 import { Campanha } from './pages/Campanha'
 import { CriarCampanha } from './pages/CriarCampanha'
+import { CriarFicha } from './pages/CriarFicha'
 import { EditarPersonagem } from './pages/EditarPersonagem'
 import { Entrada } from './pages/Entrada'
 import { EntrarCampanha } from './pages/EntrarCampanha'
@@ -22,7 +23,8 @@ export default function App() {
         <Route element={<RotaProtegida />}>
           <Route path="/menu" element={<Menu />} />
           <Route path="/personagens" element={<Biblioteca />} />
-          <Route path="/personagens/novo" element={<EditarPersonagem />} />
+          <Route path="/personagens/novo" element={<CriarFicha />} />
+          <Route path="/personagens/:id/ficha" element={<CriarFicha key="ficha" />} />
           <Route path="/personagens/:id" element={<EditarPersonagem />} />
           <Route path="/campanhas/nova" element={<CriarCampanha />} />
           <Route path="/campanhas/entrar" element={<EntrarCampanha />} />

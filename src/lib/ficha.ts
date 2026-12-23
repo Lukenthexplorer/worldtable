@@ -10,6 +10,17 @@ export interface Ficha {
   mana_max: number
   mochila: TipoMochila
   ouro: number
+  morte_sucessos: number
+  morte_falhas: number
+  estavel: boolean
+  morto: boolean
+  /** Níveis de exaustão (0 a 6). */
+  exaustao: number
+  /** Refeições feitas hoje (até 2). */
+  refeicoes: number
+  dados_de_vida_usados: number
+  /** Em descanso curto: pode gastar dados de vida. */
+  descansando: boolean
 }
 
 export interface Item {
@@ -18,6 +29,8 @@ export interface Item {
   nome: string
   descricao: string
   espacos: number
+  /** Comer recupera mana. */
+  comida: boolean
 }
 
 /** Um item na mochila de alguém. */

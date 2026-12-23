@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { Application, extend } from '@pixi/react'
-import { Container, Graphics, Sprite, Text, Texture, type Graphics as PixiGraphics } from 'pixi.js'
+import { BlurFilter, Container, Graphics, Sprite, Text, Texture, type Graphics as PixiGraphics } from 'pixi.js'
+import type { Grade } from '../lib/nevoa'
 
 extend({ Container, Graphics, Sprite, Text })
 
@@ -14,6 +15,29 @@ export interface TokenNoMapa {
   meu: boolean
   /** Quem está olhando pode arrastar este token. */
   podeMover: boolean
+  /** Está com a tocha acesa. */
+  tocha?: boolean
+  /** Ícones dos efeitos (envenenado, com medo…). */
+  icones?: string
+  /** Criatura do mestre (borda vermelha). */
+  npc?: boolean
+  /** Só o mestre vê: meio apagado. */
+  escondido?: boolean
+  /** É a vez dele no combate. */
+  vez?: boolean
+  /** Caiu (0 de vida). */
+  caido?: boolean
+}
+
+export interface MarcadorDeLigacao {
+  id: string
+  x: number
+  y: number
+  tipo: 'porta' | 'corredor' | 'alcapao'
+  nome: string
+  trancada: boolean
+  /** Só o mestre vê as escondidas (meio apagadas). */
+  escondida: boolean
 }
 
 interface Props {
@@ -23,6 +47,26 @@ interface Props {
   tokens: TokenNoMapa[]
   /** Chamado durante o arraste (final = false) e ao soltar (final = true). */
   onMover: (id: string, x: number, y: number, final: boolean) => void
+  /** Grade do mapa (para névoa, linhas e pincel). */
+  grade?: Grade
+  /** Estado de cada quadrado (ver lib/nevoa). Sem isso, não há névoa. */
+  nevoa?: Uint8Array
+  /** O mestre vê a névoa bem clara, só para saber o que está revelado. */
+  nevoaDoMestre?: boolean
+  mostrarGrade?: boolean
+  ligacoes?: MarcadorDeLigacao[]
+  /** Modo de escolher um ponto (ou um alvo): clique no mapa, com o token que estiver embaixo. */
+  onClique?: (x: number, y: number, tokenId?: string) => void
+  /** Clique (sem arrastar) num token. */
+  onClicarToken?: (id: string) => void
+  /** Raio dos tokens (no combate, cabe num quadrado). */
+  raioToken?: number
+  onClicarLigacao?: (id: string) => void
+  /** Pincel de névoa: arrastar pinta em vez de mover a câmera. */
+  pincel?: boolean
+  onPintar?: (x: number, y: number, final: boolean) => void
+  /** Texto de ajuda por cima do mapa (ex.: "clique onde fica a porta"). */
+  instrucao?: string | null
 }
 
 interface Camera {
@@ -73,17 +117,28 @@ function texturaDeRetrato(url: string): Promise<Texture> {
 // ---------------------------------------------------------------------
 // Mapa
 // ---------------------------------------------------------------------
-export function MapaPixi({ imagemUrl, largura, altura, tokens, onMover }: Props) {
+export function MapaPixi(props: Props) {
+  const { imagemUrl, largura, altura, tokens, onMover, grade, nevoa, nevoaDoMestre, mostrarGrade } = props
+  const { ligacoes = [], onClique, onClicarLigacao, onClicarToken, pincel, onPintar, instrucao, raioToken } = props
   const caixaRef = useRef<HTMLDivElement>(null)
   const [texturaMapa, setTexturaMapa] = useState<Texture | null>(null)
   const [erroImagem, setErroImagem] = useState(false)
   const [retratos, setRetratos] = useState<Record<string, Texture>>({})
   const [camera, setCamera] = useState<Camera | null>(null)
-  const [arraste, setArraste] = useState<{ id: string; x: number; y: number; dx: number; dy: number } | null>(null)
+  const [arraste, setArrasteEstado] = useState<{ id: string; x: number; y: number; dx: number; dy: number } | null>(null)
+  // O soltar lê a ref: o estado pode estar um movimento atrasado.
+  const arrasteRef = useRef<typeof arraste>(null)
+  const setArraste = (v: typeof arraste) => {
+    arrasteRef.current = v
+    setArrasteEstado(v)
+  }
   const panRef = useRef<{ px: number; py: number; cx: number; cy: number } | null>(null)
+  // Onde o botão foi apertado, para saber se foi um clique (sem arrastar).
+  const inicioRef = useRef<{ sx: number; sy: number; x: number; y: number; moveu: boolean } | null>(null)
+  const pintandoRef = useRef(false)
 
   // Sem escala de grade ainda (vem com o combate): o token ocupa cerca de 1/8 do lado menor do mapa.
-  const raio = Math.max(20, Math.min(largura, altura) / 16)
+  const raio = raioToken ?? Math.max(20, Math.min(largura, altura) / 16)
 
   // Imagem do mapa.
   useEffect(() => {
@@ -176,8 +231,16 @@ export function MapaPixi({ imagemUrl, largura, altura, tokens, onMover }: Props)
     if (!camera || evento.button !== 0) return
     evento.currentTarget.setPointerCapture(evento.pointerId)
     const p = paraMundo(evento)
-    // Procura de cima para baixo um token que dê para pegar.
-    const alvo = [...tokens]
+    inicioRef.current = { sx: evento.clientX, sy: evento.clientY, x: p.x, y: p.y, moveu: false }
+    if (pincel && onPintar) {
+      pintandoRef.current = true
+      onPintar(p.x, p.y, false)
+      return
+    }
+    // Procura de cima para baixo um token que dê para pegar (não no modo de escolher um ponto).
+    const alvo = onClique
+      ? undefined
+      : [...tokens]
       .reverse()
       .find((t) => t.podeMover && Math.hypot(t.x - p.x, t.y - p.y) <= raio + 4)
     if (alvo) {
@@ -188,12 +251,20 @@ export function MapaPixi({ imagemUrl, largura, altura, tokens, onMover }: Props)
   }
 
   function aoMover(evento: ReactPointerEvent<HTMLDivElement>) {
-    if (arraste) {
+    const ini = inicioRef.current
+    if (ini && Math.hypot(evento.clientX - ini.sx, evento.clientY - ini.sy) > 5) ini.moveu = true
+    if (pintandoRef.current) {
       const p = paraMundo(evento)
-      const x = limitar(p.x - arraste.dx, largura)
-      const y = limitar(p.y - arraste.dy, altura)
-      setArraste({ ...arraste, x, y })
-      onMover(arraste.id, x, y, false)
+      onPintar?.(p.x, p.y, false)
+      return
+    }
+    const a = arrasteRef.current
+    if (a) {
+      const p = paraMundo(evento)
+      const x = limitar(p.x - a.dx, largura)
+      const y = limitar(p.y - a.dy, altura)
+      setArraste({ ...a, x, y })
+      onMover(a.id, x, y, false)
     } else if (panRef.current) {
       const pan = panRef.current
       setCamera((c) => (c ? { ...c, x: pan.cx + evento.clientX - pan.px, y: pan.cy + evento.clientY - pan.py } : c))
@@ -201,7 +272,26 @@ export function MapaPixi({ imagemUrl, largura, altura, tokens, onMover }: Props)
   }
 
   function aoSoltar() {
-    if (arraste) onMover(arraste.id, arraste.x, arraste.y, true)
+    const ini = inicioRef.current
+    inicioRef.current = null
+    if (pintandoRef.current) {
+      pintandoRef.current = false
+      if (ini) onPintar?.(ini.x, ini.y, true)
+      return
+    }
+    if (ini && !ini.moveu) {
+      // Clique (sem arrastar): escolher um ponto/alvo, numa ligação ou num token.
+      const tokenSob = [...tokens].reverse().find((t) => Math.hypot(t.x - ini.x, t.y - ini.y) <= raio + 4)
+      if (onClique) onClique(ini.x, ini.y, tokenSob?.id)
+      else {
+        const ligacao = ligacoes.find((l) => Math.hypot(l.x - ini.x, l.y - ini.y) <= raio * 0.9)
+        if (ligacao && onClicarLigacao) onClicarLigacao(ligacao.id)
+        else if (tokenSob && onClicarToken) onClicarToken(tokenSob.id)
+      }
+    } else if (arrasteRef.current) {
+      const a = arrasteRef.current
+      onMover(a.id, a.x, a.y, true)
+    }
     setArraste(null)
     panRef.current = null
   }
@@ -209,7 +299,7 @@ export function MapaPixi({ imagemUrl, largura, altura, tokens, onMover }: Props)
   return (
     <div
       ref={caixaRef}
-      className={`mapa-caixa${arraste ? ' arrastando' : ''}`}
+      className={`mapa-caixa${arraste ? ' arrastando' : ''}${pincel ? ' pincel' : ''}${onClique && !pincel ? ' mirando' : ''}`}
       onPointerDown={aoApertar}
       onPointerMove={aoMover}
       onPointerUp={aoSoltar}
@@ -219,6 +309,10 @@ export function MapaPixi({ imagemUrl, largura, altura, tokens, onMover }: Props)
         {camera && (
           <pixiContainer x={camera.x} y={camera.y} scale={camera.escala}>
             {texturaMapa && <pixiSprite texture={texturaMapa} width={largura} height={altura} />}
+            {grade && mostrarGrade && <LinhasDaGrade grade={grade} largura={largura} altura={altura} />}
+            {ligacoes.map((l) => (
+              <LigacaoPixi key={l.id} ligacao={l} raio={raio * 0.75} />
+            ))}
             {tokens.map((t) => {
               const emArraste = arraste?.id === t.id
               return (
@@ -233,9 +327,11 @@ export function MapaPixi({ imagemUrl, largura, altura, tokens, onMover }: Props)
                 />
               )
             })}
+            {grade && nevoa && <Nevoa grade={grade} estados={nevoa} doMestre={!!nevoaDoMestre} />}
           </pixiContainer>
         )}
       </Application>
+      {instrucao && <p className="mapa-instrucao">{instrucao}</p>}
 
       <div className="mapa-controles" onPointerDown={(e) => e.stopPropagation()}>
         <button type="button" className="botao" onClick={() => zoomBotao(1.25)} aria-label="Aproximar">
@@ -268,19 +364,32 @@ interface PropsToken {
 }
 
 function TokenPixi({ token, x, y, raio, retrato, destacado }: PropsToken) {
-  const corBorda = token.meu ? 0xe2bd6e : 0xefe6d2
+  const corBorda = token.npc ? 0xb0412e : token.meu ? 0xe2bd6e : 0xefe6d2
   const desenhar = useCallback(
     (g: PixiGraphics) => {
       g.clear()
+      if (token.tocha) {
+        g.circle(0, 0, raio * 2.2).fill({ color: 0xffa040, alpha: 0.18 })
+        g.circle(0, 0, raio * 1.5).fill({ color: 0xffb060, alpha: 0.22 })
+      }
+      if (token.vez) {
+        g.circle(0, 0, raio * 1.45).fill({ color: 0xffd36b, alpha: 0.16 })
+        g.circle(0, 0, raio + 8).stroke({ color: 0xffd36b, width: Math.max(2, raio * 0.12), alpha: 0.95 })
+      }
       g.circle(0, 3, raio + 4).fill({ color: 0x000000, alpha: 0.45 })
       g.circle(0, 0, raio + 3).fill(destacado ? 0xffffff : corBorda)
-      g.circle(0, 0, raio).fill(0x2a2118)
+      g.circle(0, 0, raio).fill(token.npc ? 0x3a1712 : 0x2a2118)
     },
-    [raio, corBorda, destacado],
+    [raio, corBorda, destacado, token.tocha, token.vez, token.npc],
   )
 
   return (
-    <pixiContainer x={x} y={y} scale={destacado ? 1.08 : 1}>
+    <pixiContainer
+      x={x}
+      y={y}
+      scale={destacado ? 1.08 : 1}
+      alpha={token.escondido ? 0.5 : token.caido ? 0.65 : 1}
+    >
       <pixiGraphics draw={desenhar} />
       {retrato ? (
         <pixiSprite texture={retrato} anchor={0.5} width={raio * 2} height={raio * 2} />
@@ -302,6 +411,102 @@ function TokenPixi({ token, x, y, raio, retrato, destacado }: PropsToken) {
           stroke: { color: 0x000000, width: 4 },
         }}
       />
+      {token.caido && (
+        <pixiText text="✝" anchor={0.5} style={{ fill: 0xff6b55, fontSize: raio * 1.3, fontFamily: 'Georgia, serif', stroke: { color: 0x000000, width: 4 } }} />
+      )}
+      {token.icones && (
+        <pixiText
+          text={token.icones}
+          anchor={{ x: 0.5, y: 1 }}
+          y={-raio - 4}
+          style={{ fontSize: Math.max(12, raio * 0.6) }}
+        />
+      )}
+    </pixiContainer>
+  )
+}
+
+// ---------------------------------------------------------------------
+// Névoa: um retângulo por sequência de quadrados iguais, com desfoque
+// ---------------------------------------------------------------------
+const ALFA_DO_ESTADO = [1, 0.72, 0.4, 0]
+const ALFA_DO_MESTRE = [0.35, 0.35, 0.2, 0]
+const desfoque = new BlurFilter({ strength: 10, quality: 3 })
+
+function Nevoa({ grade, estados, doMestre }: { grade: Grade; estados: Uint8Array; doMestre: boolean }) {
+  const desenhar = useCallback(
+    (g: PixiGraphics) => {
+      g.clear()
+      const alfas = doMestre ? ALFA_DO_MESTRE : ALFA_DO_ESTADO
+      // Borda extra fora do mapa, para o desfoque não deixar vazar a imagem.
+      const m = grade.q * 2
+      if (!doMestre) {
+        g.rect(-m, -m, grade.cols * grade.q + 2 * m, m).fill({ color: 0x050403, alpha: 1 })
+        g.rect(-m, grade.rows * grade.q, grade.cols * grade.q + 2 * m, m).fill({ color: 0x050403, alpha: 1 })
+        g.rect(-m, 0, m, grade.rows * grade.q).fill({ color: 0x050403, alpha: 1 })
+        g.rect(grade.cols * grade.q, 0, m, grade.rows * grade.q).fill({ color: 0x050403, alpha: 1 })
+      }
+      for (let r = 0; r < grade.rows; r++) {
+        let c = 0
+        while (c < grade.cols) {
+          const estado = estados[r * grade.cols + c]
+          let fim = c + 1
+          while (fim < grade.cols && estados[r * grade.cols + fim] === estado) fim++
+          const alfa = alfas[estado] ?? 1
+          if (alfa > 0) {
+            // Visão no escuro e penumbra puxam para o azul-acinzentado.
+            const cor = estado === 2 ? 0x101622 : 0x050403
+            g.rect(c * grade.q, r * grade.q, (fim - c) * grade.q, grade.q).fill({ color: cor, alpha: alfa })
+          }
+          c = fim
+        }
+      }
+    },
+    [grade, estados, doMestre],
+  )
+  return <pixiGraphics draw={desenhar} filters={doMestre ? [] : [desfoque]} eventMode="none" />
+}
+
+function LinhasDaGrade({ grade, largura, altura }: { grade: Grade; largura: number; altura: number }) {
+  const desenhar = useCallback(
+    (g: PixiGraphics) => {
+      g.clear()
+      for (let c = 0; c <= grade.cols; c++) g.moveTo(c * grade.q, 0).lineTo(c * grade.q, altura)
+      for (let r = 0; r <= grade.rows; r++) g.moveTo(0, r * grade.q).lineTo(largura, r * grade.q)
+      g.stroke({ color: 0x000000, alpha: 0.35, width: Math.max(1, grade.q / 40) })
+    },
+    [grade, largura, altura],
+  )
+  return <pixiGraphics draw={desenhar} eventMode="none" />
+}
+
+const ICONE_DA_LIGACAO = { porta: '🚪', corredor: '➜', alcapao: '⬇' }
+
+function LigacaoPixi({ ligacao, raio }: { ligacao: MarcadorDeLigacao; raio: number }) {
+  const desenhar = useCallback(
+    (g: PixiGraphics) => {
+      g.clear()
+      g.circle(0, 0, raio + 3).fill({ color: ligacao.trancada ? 0x8c2f12 : 0xc9a45c })
+      g.circle(0, 0, raio).fill({ color: 0x1c140b })
+    },
+    [raio, ligacao.trancada],
+  )
+  return (
+    <pixiContainer x={ligacao.x} y={ligacao.y} alpha={ligacao.escondida ? 0.45 : 1}>
+      <pixiGraphics draw={desenhar} />
+      <pixiText
+        text={ligacao.trancada ? '🔒' : ICONE_DA_LIGACAO[ligacao.tipo]}
+        anchor={0.5}
+        style={{ fontSize: raio * 1.1, fill: 0xffe6a8 }}
+      />
+      {ligacao.nome && (
+        <pixiText
+          text={ligacao.nome}
+          anchor={{ x: 0.5, y: 0 }}
+          y={raio + 6}
+          style={{ fill: 0xffe6a8, fontSize: Math.max(11, raio * 0.6), fontFamily: 'Georgia, serif', stroke: { color: 0x000000, width: 4 } }}
+        />
+      )}
     </pixiContainer>
   )
 }

@@ -66,6 +66,52 @@ Para apagar tudo e recomeçar do zero (cuidado, apaga contas e personagens): `np
 - Os números só mudam pelo mestre. Os jogadores só veem a própria ficha e os itens que receberam.
 - A história do personagem tem a parte de **antes das campanhas** e um capítulo para cada campanha, editáveis na biblioteca.
 
+## Criar a ficha do personagem
+
+- Em **Biblioteca → Novo personagem**, a criação vai em 7 telas: quem é, atributos, perícias, equipamento, combate, aparência e pronto. O **i** ao lado das palavras explica a regra.
+- **Atributos:** rolar os dados (4d6 seis vezes, descartando o menor; o servidor rola, uma vez só por personagem), usar os valores padrão ou digitar. O mestre vê no cartão do jogador se foi **rolado**, **padrão** ou **digitado**.
+- O site calcula o resto: vida, CA, iniciativa, perícias, salvaguardas e ataques.
+- O rascunho fica guardado no navegador. Dá para parar e voltar depois.
+- Ao entrar numa campanha, a vida máxima vem da ficha e o equipamento inicial entra sozinho na mochila.
+- Depois que o personagem entra numa campanha, a ficha fica travada. Aparência, personalidade e história continuam editáveis.
+- Personagens antigos, sem ficha, mostram o botão **Criar a ficha** na página deles.
+- Regras: D&D 2024 (SRD 5.2.1, CC-BY-4.0), só com as classes sem magia. A ficha em PDF da raiz serve só de modelo e não vai para o Git.
+
+## Livro do personagem
+
+- O botão **Livro** abre a ficha completa, a história e as páginas que o mestre escreveu para aquele personagem.
+- **Mestre:** em **Páginas do livro**, escreva uma página e escolha para quem vai. O jogador recebe um aviso na hora.
+
+## Segredos (etapa 3)
+
+- **Névoa e luz:** o jogador só vê o que o personagem enxerga. Visão no escuro vem da espécie.
+- **Ligações:** o mestre liga um ponto de um mapa a outro. Quem chega no ponto pede passagem, e o mestre aceita ou recusa.
+- **Sussurros:** conversa particular entre um jogador e o mestre. Ninguém mais lê.
+- **Rolagem secreta:** o mestre rola escondido ou pede a um jogador uma rolagem que só o mestre vê.
+
+## Combate (etapa 4)
+
+- **Mestre:** em **Bestiário**, escolha uma criatura (ou faça uma rápida) e clique no mapa para pôr. Clicar no token abre a ficha dela: dano, ataques, efeitos e o nome que os jogadores veem.
+- **Começar combate aqui** (painel **Combate**) liga a grade. As criaturas rolam iniciativa em segredo; cada jogador rola a sua.
+- Na sua vez, o jogador anda até o deslocamento dele e usa os botões de ação, ação bônus e disparada. Para atacar, escolhe a arma e clica no alvo. O servidor rola e aplica o dano.
+- Fora da vez, só se mexe com a reação. Com 0 de vida, o jogador cai e faz os testes contra a morte na própria vez.
+- **Dicas de regras** aparecem para os jogadores no primeiro combate. Dá para desligar no painel.
+
+## Clima (etapa 5)
+
+- **Mestre:** em **Música, clima e cutscenes**, envie músicas e escolha a música e o clima (neve, chuva, névoa, brasas, cinzas) de cada mapa.
+- **Cutscenes:** título, texto, imagem e música. Mostre para todos ou só para quem está num mapa. A música do mapa pausa durante a cena.
+- **Histórico:** tudo o que aconteceu na campanha, por dia e por tipo. Só o mestre vê.
+
+## Mundo (etapa 6)
+
+- **Viagem:** no cartão dos jogadores, **Dia de viagem** gasta 2 de mana (4 no **Dia extremo**). Quem chega a zero ganha 1 nível de exaustão.
+- **Exaustão:** cada nível dá −2 nos testes de d20 e −1,5 m de deslocamento. Seis níveis matam.
+- **Comida:** marque **É comida** ao criar o item. O jogador come pela mochila: +2 de mana, até duas vezes por dia.
+- **Descanso curto:** metade da mana de volta; cada jogador pode gastar dados de vida para se curar. O mestre termina o descanso.
+- **Descanso longo:** vida e mana cheias, dados de vida de volta e um nível de exaustão a menos.
+- **Lojas:** o mestre cria a loja num mapa, põe itens com preço e estoque (vazio = nunca acaba) e abre. Quem está naquele mapa vê o botão da loja e compra na hora.
+
 ## Imagens e música do menu
 
 Veja [src/mundo/LEIA-ME.md](src/mundo/LEIA-ME.md).
@@ -81,6 +127,6 @@ O usuário aparece lá como `nome@velhaera.local`.
 | --- | --- |
 | `src/pages/` | Telas: entrada, menu, personagens, campanhas |
 | `src/components/` | Peças reaproveitadas, como o fundo animado e o retrato |
-| `src/lib/` | Conexão com o Supabase, login, retratos |
+| `src/lib/` | Conexão com o Supabase, login, retratos, regras, combate, sons |
 | `src/mundo/` | Imagens e trilha do menu |
 | `supabase/migrations/` | Tabelas e regras de acesso, em ordem |

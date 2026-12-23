@@ -6,6 +6,7 @@ import {
   formatarOuro,
   mochila,
   moldura,
+  podeSubir,
   type Ficha,
   type ItemNaMochila,
 } from '../lib/ficha'
@@ -78,10 +79,15 @@ export function RetratoComMoldura(props: {
   nome: string
   nivel: number
   tamanho: number
+  /** XP completo: a moldura pulsa. */
+  pulsando?: boolean
 }) {
   const m = moldura(props.nivel)
   return (
-    <div className={`moldura moldura-${m.classe}`} title={`Moldura: ${m.nome}`}>
+    <div
+      className={`moldura moldura-${m.classe}${props.pulsando ? ' pulsando' : ''}`}
+      title={props.pulsando ? 'XP completo: pode subir de nível' : `Moldura: ${m.nome}`}
+    >
       <Retrato caminho={props.caminho} nome={props.nome} tamanho={props.tamanho} />
       <span className="moldura-nivel">{props.nivel}</span>
     </div>
@@ -95,17 +101,40 @@ interface PropsTopo {
   ficha: Ficha
   nome: string
   retrato: string | null
+  /** Abre o livro do personagem. */
+  onLivro?: () => void
+  /** Páginas novas no livro. */
+  novas?: number
 }
 
-export function TopoJogador({ ficha, nome, retrato }: PropsTopo) {
+export function TopoJogador({ ficha, nome, retrato, onLivro, novas = 0 }: PropsTopo) {
+  const subir = podeSubir(ficha)
   return (
     <div className="topo-jogador">
-      <RetratoComMoldura caminho={retrato} nome={nome} nivel={ficha.nivel} tamanho={84} />
+      <button
+        type="button"
+        className="topo-retrato"
+        onClick={onLivro}
+        aria-label={`Abrir o livro de ${nome}${novas ? ` (${novas} página nova)` : ''}`}
+      >
+        <RetratoComMoldura caminho={retrato} nome={nome} nivel={ficha.nivel} tamanho={84} pulsando={subir} />
+      </button>
       <div className="topo-barras">
         <strong className="topo-nome">{nome}</strong>
         <Barra tipo="vida" atual={ficha.vida} max={ficha.vida_max} />
         <Barra tipo="mana" atual={ficha.mana} max={ficha.mana_max} />
         <BarraDeXp ficha={ficha} />
+        {onLivro && (
+          <button type="button" className={`botao-livro${novas ? ' tem-novas' : ''}`} onClick={onLivro}>
+            Livro{novas > 0 && <span className="marcador-novas">{novas}</span>}
+          </button>
+        )}
+        {subir && <span className="topo-subir">XP completo: o mestre sobe o seu nível</span>}
+        {ficha.exaustao > 0 && (
+          <span className="topo-exaustao" title="−2 por nível nos testes de d20 e −1,5 m de deslocamento por nível. Seis níveis matam.">
+            😓 Exaustão {ficha.exaustao}
+          </span>
+        )}
       </div>
     </div>
   )
@@ -135,6 +164,13 @@ export function Mochila({ ficha, itens, souMestre }: PropsMochila) {
     if (!window.confirm(pergunta)) return
     setErro(null)
     const { error } = await supabase.from('inventario').delete().eq('id', i.id)
+    if (error) setErro(mensagemDeErro(error))
+    else setAberto(null)
+  }
+
+  async function comer(i: ItemNaMochila) {
+    setErro(null)
+    const { error } = await supabase.rpc('comer', { p_inventario: i.id })
     if (error) setErro(mensagemDeErro(error))
     else setAberto(null)
   }
@@ -178,6 +214,11 @@ export function Mochila({ ficha, itens, souMestre }: PropsMochila) {
             {selecionado.item.espacos} {selecionado.item.espacos === 1 ? 'espaço' : 'espaços'}
           </small>
           {selecionado.item.descricao && <p>{selecionado.item.descricao}</p>}
+          {!souMestre && selecionado.item.comida && (
+            <button type="button" className="mini" onClick={() => comer(selecionado)} disabled={ficha.refeicoes >= 2}>
+              {ficha.refeicoes >= 2 ? 'já comeu duas vezes hoje' : `comer (+2 mana · ${ficha.refeicoes}/2 hoje)`}
+            </button>
+          )}
           <button type="button" className="mini perigo" onClick={() => tirar(selecionado)}>
             {souMestre ? 'tirar do personagem' : 'largar'}
           </button>
