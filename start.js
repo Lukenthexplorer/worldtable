@@ -24,13 +24,20 @@ function example() {
     w.on('error', no); w.on('message', b => { const m = JSON.parse(b); if (m.t == 'hello') next(); else if (m.n == i + 1) m.t == 'ok' ? next() : no(Error(keys[i] + ': ' + m.code)); });
   });
 }
+// a new world on this computer starts with the master's login: lukenthemaster / admin123 (only here, never on the real site)
+async function login(user = 'lukenthemaster', password = 'admin123') {
+  const key = crypto.pbkdf2Sync(password.normalize('NFC'), 'rpg-world/' + user, 600000, 32, 'sha256').toString('hex');
+  const r = await fetch(`http://localhost:${PORT}/api/password`, {method: 'POST', headers: {'content-type': 'application/json', cookie: 'seat=' + MASTER}, body: JSON.stringify({user, key})});
+  if (!r.ok) throw Error('master login: ' + r.status);
+}
 (async () => {
   console.log('Building the site...'); build();
   const server = spawn(process.execPath, [wrangler, 'dev', '--local', '--port', PORT, '--inspector-port', PORT + 1000, '--persist-to', DATA, '--var', 'MASTER_HASH:' + crypto.createHash('sha256').update(MASTER).digest('hex'), '--log-level', 'warn'], {cwd: cloud, env, stdio: ['ignore', 'inherit', 'inherit']});
   const stop = () => { server.kill(); process.exit(); }; process.on('SIGINT', stop); process.on('SIGTERM', stop); server.on('exit', c => process.exit(c ?? 0));
   for (let n = 0; ; n++) { try { await fetch(`http://localhost:${PORT}/`); break; } catch { if (n > 120) { console.error('The server did not start.'); stop(); } await new Promise(r => setTimeout(r, 500)); } }
   if (fresh && !has('empty')) await example();
-  console.log(`\nReady. Open this as the master:\n  http://localhost:${PORT}/#join=${MASTER}\n`);
+  if (fresh) await login();
+  console.log(`\nReady. Open http://localhost:${PORT}/ and sign in as the master: lukenthemaster / admin123\n(or use the master link: http://localhost:${PORT}/#join=${MASTER})\n`);
   if (has('once')) return;
   console.log('Save a file, then reload the page to see the change. Ctrl+C stops it.');
   let t; const later = () => { clearTimeout(t); t = setTimeout(() => { try { const n = build(); if (n) console.log(new Date().toLocaleTimeString(), n == 1 ? '1 file updated' : n + ' files updated'); } catch (e) { console.error('Not updated:', e.message); } }, 300); };
