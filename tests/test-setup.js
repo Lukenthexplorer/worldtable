@@ -1,0 +1,3 @@
+// For the other browser tests: node -r ./test-setup.js test-play.js PORT. The master has already said "Later" to making an account.
+const M = require('module'), load = M._load;
+M._load = function (id, ...a) { const m = load.call(this, id, ...a); if (/playwright$/.test(id) && !m._later) { m._later = true; const go = m.chromium.launch.bind(m.chromium); m.chromium.launch = async (...o) => { const b = await go(...o), nc = b.newContext.bind(b); b.newContext = async (...x) => { const c = await nc(...x); await c.addInitScript(fx => { try { if (fx) localStorage.setItem('effects', 'off'); sessionStorage.setItem('later', 1); } catch { } }, !!process.env.NOFX); return c; }; return b; }; } return m; };

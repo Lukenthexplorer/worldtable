@@ -1,0 +1,828 @@
+0|Força
+1|Destreza
+2|Constituição
+3|Inteligência
+4|Sabedoria
+5|Carisma
+6|Acrobacia
+7|Lidar com Animais
+8|Arcanismo
+9|Atletismo
+10|Enganação
+11|História
+12|Intuição
+13|Intimidação
+14|Investigação
+15|Medicina
+16|Natureza
+17|Percepção
+18|Atuação
+19|Persuasão
+20|Religião
+21|Prestidigitação
+22|Furtividade
+23|Sobrevivência
+24|Bárbaro
+25|Bardo
+26|Clérigo
+27|Druida
+28|Guerreiro
+29|Monge
+30|Paladino
+31|Patrulheiro
+32|Ladino
+33|Feiticeiro
+34|Bruxo
+35|Mago
+36|Humano
+37|Draconato
+38|Anão
+39|Elfo
+40|Gnomo
+41|Golias
+42|Halfling
+43|Orc
+44|Tiferino
+45|Sem armadura
+46|Acolchoada
+47|Couro
+48|Couro batido
+49|Esconder-se
+50|Camisão de malha
+51|Cota de escamas
+52|Peitoral
+53|Meia armadura
+54|Cota de anéis
+55|Cota de malha
+56|Cota de talas
+57|Placas
+58|Armadura Arcana
+59|Não enxerga. Ataques contra você têm Vantagem; os seus têm Desvantagem.
+60|Cego
+61|Não pode ferir quem o enfeitiçou, e essa pessoa tem Vantagem ao falar com você.
+62|Enfeitiçado
+63|Não ouve, e falha nos testes que dependem da audição.
+64|Surdo
+65|Desvantagem em testes e ataques enquanto a origem do medo estiver à vista. Não pode se aproximar dela.
+66|Amedrontado
+67|Deslocamento 0. Desvantagem em ataques contra qualquer um que não seja quem o agarrou.
+68|Agarrado
+69|Sem ações, Ações Bônus ou Reações. A Concentração acaba. Não consegue falar.
+70|Incapacitado
+71|Ninguém o vê. Vantagem nos seus ataques e Desvantagem nos ataques contra você.
+72|Invisível
+73|Incapacitado, Deslocamento 0, falha nas salvaguardas de Força e Destreza. Acertos a até 1,5 metro são críticos.
+74|Paralisado
+75|Virou pedra: Incapacitado, Deslocamento 0, Resistência a todo dano.
+76|Petrificado
+77|Desvantagem em ataques e testes de atributo.
+78|Envenenado
+79|Rasteje, ou gaste metade do Deslocamento para se levantar. Desvantagem nos seus ataques; quem ataca de perto tem Vantagem.
+80|Caído
+81|Deslocamento 0. Seus ataques e salvaguardas de Destreza têm Desvantagem; ataques contra você têm Vantagem.
+82|Contido
+83|Incapacitado, falha nas salvaguardas de Força e Destreza. Ataques contra você têm Vantagem.
+84|Atordoado
+85|Incapacitado e Caído. Acertos a até 1,5 metro são críticos.
+86|Inconsciente
+87|Machado de batalha
+88|Cortante
+89|Versátil
+90|Derrubar
+91|Zarabatana
+92|Perfurante
+94|Afligir
+95|Clava
+96|Contundente
+97|Leve
+98|Lentidão
+99|Adaga
+101|Incisão
+102|Dardo
+104|Mangual
+105|Drenar
+106|Glaive
+108|Raspão
+109|Machado grande
+111|Trespassar
+112|Clava grande
+113|Empurrar
+114|Espada grande
+115|Alabarda
+116|Besta de mão
+118|Machadinha
+120|Besta pesada
+122|Azagaia
+123|Arremesso
+124|Lança de montaria
+125|Besta leve
+127|Martelo leve
+128|Arco longo
+130|Espada longa
+131|Maça
+132|Malho
+133|Maça estrela
+134|Mosquete
+135|Pique
+136|Pistola
+137|Bordão
+138|Rapieira
+139|Acuidade
+140|Cimitarra
+142|Arco curto
+144|Espada curta
+145|Foice curta
+146|Funda
+147|Munição
+148|Lança
+150|Tridente
+151|Martelo de guerra
+152|Picareta de guerra
+153|Chicote
+155|Classe
+156|Sem classe ainda
+158|Mar profundo
+159|Mar raso
+160|Gelo marinho
+161|Neve
+162|Picos nevados
+163|Grama
+164|Floresta
+165|Selva
+166|Floresta de névoa
+167|Montanhas
+168|Colinas
+169|Plantações
+170|Vila grande
+171|Praia
+172|Rocha escura
+173|Pântano
+174|Estrada
+175|Rio
+176|Cidade de mármore
+177|Cais de madeira
+178|Capital
+179|Cidade
+180|Vila
+181|Fortaleza ou prisão
+182|Porto
+183|Templo
+184|Ruínas
+185|Mina ou caverna
+186|Cidade-ponte
+187|Torre
+188|Lugar dos espíritos
+189|Passagem na montanha
+190|Navio ou pássaro de aço
+191|Mistério
+192|Cabelo
+193|Capuz
+194|Elmo
+195|Gorro
+196|sem sprite
+197|Masmorra de pedra
+198|Prisão
+199|Mina
+200|Templo perdido
+201|Casarão
+202|Clareira na floresta
+203|Campo de neve
+204|Estrada seca
+205|Vilarejo
+206|Caverna natural
+207|Luz do dia
+208|Entardecer
+209|Noite
+210|Escuridão total
+211|Limpo
+212|Chuva
+213|Tempestade
+214|Nevasca
+215|Cinzas
+216|Brasas
+217|Folhas caindo
+218|Partículas de éter
+219|Neblina
+220|Névoa verde
+221|Fumaça
+222|Amigável
+223|Indiferente
+224|Hostil
+225|Desconhecido
+226|no mapa
+227|Onde o grupo está agora
+228|Sem nome
+229|jogado por
+230|[n]de {} PV
+231|· jogado por
+232|Receber 1 de dano
+233|Curar 1
+234|Iniciativa
+235|Deslocamento
+236|Passiva
+237|[n]Exaustão {}
+238|Tirar do grupo
+239|[n,a]de {} PV{}
+240|Título
+241|Sobre o que foi esta sessão?
+242|Data em que jogaram
+243|Onde terminou
+244|Data no mundo
+245|Ano 402, inverno
+246|O que aconteceu
+247|Como terminou
+248|A última cena, para continuar daí
+249|Notas do mestre
+250|Só para você
+251|Pronto
+252|Marcar o lugar no mapa
+253|Excluir sessão
+254|Sessão
+255|Terminou:
+256|Suas notas
+257|Editar sessão
+258|[n]Mostrar a sessão {} no mapa
+259|Grupo sem nome
+260|Abrir mapa: {}
+261|Mostrar no mapa
+262|Voltar ao mapa
+263|Abrir página inteira
+264|Editar
+265|Nome do grupo
+266|Aparece no mapa como
+267|Primeiro jogador
+268|Cor {}
+269|Sobre o que é esta campanha
+270|Mover no mapa
+271|Excluir grupo
+272|Cor da bandeira
+273|Nada escrito ainda.
+274|Nenhuma sessão ainda. A primeira começa no botão abaixo.
+275|[n]A sessão {} está aberta
+276|Começar a próxima sessão
+277|Começar a primeira sessão
+278|Plano para a próxima vez
+279|Cenas, pistas, quem aparece
+280|Notas do mestre sobre este grupo
+281|Segredos, promessas, pontas soltas
+282|Cada sessão aparece aqui e marca seu lugar no mapa.
+283|Adicionar uma sessão passada
+284|Ninguém entrou neste grupo ainda.
+285|Novo personagem de jogador
+286|Adicionar um personagem que já existe
+287|Adicionar existente…
+288|[n,n,n]CA {} · {} PV · ND {}
+289|Remover
+290|Atitude de {}
+291|Nenhum NPC ligado a este grupo ainda.
+292|Novo NPC
+293|A partir de um monstro…
+294|Adicionar um NPC que já existe
+295|Última sessão
+296|Linha do tempo
+297|Jogadores
+298|NPCs desta campanha
+299|Terra
+300|Nome
+301|Desenhado como
+302|Nenhum
+303|Escondido dos jogadores
+304|Descrição curta
+305|Tamanho do texto no mapa
+306|Isto é um mar
+307|O que todos sabem
+308|Só para o mestre
+309|Segredos e ganchos
+310|Excluir
+311|[a,n,a]{}, sessão {}: {}
+312|Sessões aqui
+313|Pessoas aqui
+314|Lugares
+315|Rolar {}
+316|[n], mais {} temporários
+317|O mestre muda isto quando você se fere ou se cura. Se beber uma poção ou lançar uma magia de cura, avise.
+318|Dano
+319|Curar
+320|Temporários
+321|Quantidade
+322|Rolar salvaguarda contra a morte
+323|[n]Sucessos: {} de 3
+324|[n]Falhas: {} de 3
+325|Salvaguarda contra a morte
+326|Sucesso
+327|Falha
+328|[n]Sucessos: {}
+329|[n]Falhas: {}
+330|Com 0 Pontos de Vida, role um d20 a cada turno. 10 ou mais é um sucesso. Com três sucessos você fica estável, com três falhas você morre.
+331|[n,a]de {} Pontos de Vida{}
+332|[n]Gastar um Dado de Vida d{}
+333|[n,n]{} de {} restantes
+334|Nível de exaustão
+335|[n,n]−{} nas rolagens de d20, −{2m} metros
+336|Condições
+337|[n,a]Exaustão {}{}
+338|Voltar
+339|Terminar edição
+340|Editar personagem
+341|o jogador
+342|Pontos de Vida
+343|[n,n]{} de {}
+344|Só {} e o mestre podem abrir esta ficha.
+345|Classe de Armadura
+346|Proficiência
+347|Percepção Passiva
+348|Inspiração
+349|Sim
+350|Não
+351|Treinado: inclui seu Bônus de Proficiência
+352|[n]Valor {}
+353|[n,a]Salvaguarda {}{}
+354|[n,n]de {} Dados de Vida d{} restantes.
+355|O mestre começa um descanso para o grupo todo. Durante um descanso curto, você pode gastar Dados de Vida aqui para se curar.
+356|Descanso curto
+357|Descanso longo
+358|para acertar
+359|Adicione armas em Editar personagem.
+360|Característica
+361|Usar
+362|[t]Volta depois de um descanso {}
+363|As características de classe e espécie ficam aqui.
+364|sintonizado
+365|Nada ainda.
+366|Mais
+367|Tendência
+368|Idiomas
+369|Ferramentas e treinamento
+370|Notas
+371|O que o jogador não sabe
+372|Descanso
+373|Ataques
+374|Características
+375|Carregando
+376|[n,n,a]{} de {} lb. carregadas{}
+377|Perícias
+378|Sobre
+379|Segredo: os outros jogadores não sabem. Alguém pode ver uma magia sendo lançada.
+380|Ataque de magia
+381|{}CD das magias
+382|[a], ataque de magia {}
+383|Nenhuma das classes deste personagem lança magias, então não há espaços de magia.
+384|Nível
+385|[n]Nível {}
+386|Espaço de pacto
+387|[n]Pacto, nível {}
+388|, Concentração
+389|Adicionar uma magia…
+390|Magia
+391|Traços
+392|Ações
+393|Ações Bônus
+394|Reações
+395|Ações Lendárias
+396|Desafio
+397|[n]{} XP
+398|[n]Salvaguarda {}
+399|Adicione ataques e traços em Editar personagem.
+400|Mora em
+401|Resiste a
+402|Imune a
+403|Vulnerável a
+404|Sentidos
+405|Objetivos, mentiras, segredos
+406|Roupas
+407|Pele
+408|Cabeça
+409|Escolher um sprite…
+410|Fazer um a partir de uma imagem
+411|Mudar
+412|Sprite
+413|Fazer uma cópia
+414|Excluir personagem
+415|Editando
+416|Inventar um para mim
+417|Papel
+418|Taverneiro, espiã, dragão
+419|Nenhum lugar ainda
+420|Os jogadores ainda não o conheceram
+421|O que os jogadores podem saber
+422|O que quer, o que esconde
+423|Tipo de criatura
+424|Tamanho
+425|Miúdo
+426|Pequeno
+427|Médio
+428|Grande
+429|Enorme
+430|Imenso
+431|Tipo
+432|Ação
+433|Traço
+434|Ação Bônus
+435|Reação
+436|Lendária
+437|Texto
+439|Adicionar um traço ou ação
+440|Quem é
+441|Mais detalhes: números, ataques e traços
+442|Números
+443|Salvaguardas
+444|Traços e ações
+445|Jogado por
+446|Espécie
+447|Antecedente
+448|Neutro e Bom
+449|Deslocamento em pés (30 = 9 metros)
+450|História
+451|Subclasse
+452|A partir do nível 3
+453|Dado de Vida
+454|Conjuração
+455|Como a classe
+456|Completa
+457|Metade
+458|Pacto
+459|Adicionar uma classe
+460|· treinado
+461|· especialista
+462|Os outros jogadores não sabem que você pode usar magia.
+463|O mestre decide quem pode usar magia.
+464|Este personagem pode usar magia
+465|Os outros jogadores sabem
+466|{} lança magias, mas a magia está desligada, então a ficha a esconde. A maioria das pessoas deste mundo acha que magia não existe.
+467|Magia
+468|O que faz
+469|Escrever sua própria magia
+470|Adicionar das regras…
+471|Armadura
+472|CA extra
+473|Carrega um escudo (+2)
+474|Dados de dano
+475|Tipo de dano
+476|Usos
+477|O melhor entre Força e Destreza
+478|Bônus mágico
+479|Adicionar o seu
+480|Sem limite
+481|Volta depois de
+482|Adicionar uma característica
+483|Item
+484|Quantos
+485|Libras cada
+486|Sintonizado
+487|Adicionar um item
+488|Platina
+489|Ouro
+490|Electro
+491|Prata
+492|Cobre
+493|Comum, Isteroth
+494|Valor
+495|Adicionar um número
+496|Classe e nível
+497|Primeira vez? Guerreiro e Ladino são os mais simples de jogar. Classes que lançam magias precisam da magia ligada abaixo.
+498|Valores de atributo
+499|Um conjunto rápido para um personagem novo: 15, 14, 13, 12, 10 e 8 em qualquer ordem, mais os aumentos do antecedente.
+500|Salvaguardas treinadas
+501|Armadura e defesa
+502|Total: CA
+503|Pontos de Vida, Proficiência
+504|Adicionar uma arma
+505|Adicionar uma arma…
+506|Idiomas e ferramentas
+507|Seus próprios números
+508|Qualquer coisa que seu mundo tenha: sanidade, reputação, resistência ao frio.
+509|Regras da casa
+510|Deixe em branco para usar o número calculado.
+511|Criar meu personagem
+512|De uma ficha (PDF)…
+513|Todos
+514|[n,n]CA {} · {} PV
+515|Ninguém corresponde a essa busca.
+516|Nenhum personagem ainda. Crie o primeiro acima.
+517|Personagens
+518|Buscar
+519|Nome, classe, papel
+520|Mostrar
+521|Mundo
+522|Editar detalhes do mundo
+523|Nome do mundo
+524|O segundo calendário está adiantado em (anos)
+525|Calendário principal
+526|Ano da dinastia
+527|Segundo calendário
+528|Era Comum
+529|Sobre o mundo
+530|Adicionar um acontecimento
+531|Ano
+532|Acontecimento
+533|Detalhes
+534|escondido
+535|calendário principal
+536|segundo calendário
+537|[a,a]Grande: {}. Pequeno: {}.
+538|· escondido
+539|Salvar um arquivo de backup
+540|Excluir os exemplos
+541|Os grupos de exemplo e seus personagens estão aqui só para mostrar como tudo funciona.
+542|Backup
+543|Tudo daqui pode ser salvo em um arquivo e carregado de novo, aqui ou em uma versão futura do app.
+544|Carregar um backup
+545|Linha do tempo do mundo
+546|Terras
+547|Este trabalho inclui material do System Reference Document 5.2.1 (“SRD 5.2.1”), da Wizards of the Coast LLC, disponível em
+549|Licença Creative Commons Atribuição 4.0 Internacional
+550|Selecionar e mover
+551|Olhar em volta
+552|Pintar o terreno
+553|Preencher área
+554|Tamanho do pincel
+555|Clique em um pedaço de terreno para mudá-lo por inteiro.
+556|Arraste lugares, nomes de terras e grupos. Clique em um para editar.
+557|Arraste para olhar em volta e role ou use dois dedos para o zoom.
+558|Grupo
+559|Nome da terra
+560|Construtor do mundo
+561|Ferramenta
+562|Adicionar ao mapa
+563|Desvantagem
+564|Normal
+565|Vantagem
+566|Os jogadores veem minhas rolagens
+567|Rolagens de d20
+568|Dados para rolar
+569|Rolar
+570|Não entendi essa rolagem. Tente 2d6 + 3.
+571|Essa rolagem não foi enviada. Tente de novo.
+572|[t,n,n]{}: {} e {}
+573|· 20 natural
+574|· 1 natural
+575|Mostrar minhas notas
+576|Esconder minhas notas
+577|Mapa do mundo
+578|Suas notas estão escondidas
+579|Esta página é só para você, então fica fechada enquanto os jogadores podem ver sua tela.
+580|Este mapa não está aqui.
+581|Ver todos os mapas
+582|Este personagem não existe mais.
+583|Ver todos os personagens
+584|Não dá para salvar aqui
+585|Conexão perdida
+586|Ainda conectando
+587|Armazenamento cheio
+588|Ainda não salvo
+589|Abrindo
+590|Salvando
+591|Salvo
+592|Cancelar
+593|Começar um mapa novo
+595|Abrindo o mundo…
+596|O mundo salvo está demorando para responder. Ele aparece aqui assim que chegar.
+597|Não foi possível abrir o mundo salvo. Abra esta página conectado ao Claude, ou recarregue.
+598|Desfazer
+599|{} foi excluído.
+600|{} e suas sessões foram excluídos. Os personagens continuam.
+601|o personagem
+602|Clique no mapa onde esta sessão terminou.
+603|Clique no mapa onde o grupo está agora.
+604|Descanso longo: Pontos de Vida, Dados de Vida, espaços e características voltaram.
+605|Descanso curto: as características de descanso curto voltaram. Gaste Dados de Vida para se curar.
+606|[n]Você recupera {} Pontos de Vida.
+607|Você já está com todos os Pontos de Vida.
+608|Você pode gastar Dados de Vida enquanto o mestre deixa o grupo descansar.
+609|Não foi enviado. Tente de novo.
+610|[n]Curou {} Pontos de Vida.
+611|o grupo
+612|o nome da terra
+613|Clique no mapa para colocar {}.
+614|Novo grupo
+615|Nova terra
+616|Novo
+617|Novo mundo
+618|Exemplos excluídos.
+620|O arquivo não foi salvo.
+621|Começar de um monstro
+622|Adicionar uma magia
+623|Buscar pelo nome
+624|Carregando as regras…
+625|As regras não carregaram. Feche e tente de novo.
+627|Truque
+628|[n]Mais {}. Digite para reduzir a lista.
+629|Nada encontrado.
+630|{} foi adicionado.
+631|Heróis dos jogadores
+632|Escolher um sprite
+633|Buscar sprites
+634|Todos os tipos
+635|Backup carregado.
+636|Esse arquivo não é um backup deste app.
+638|Entrar
+639|Lugar
+640|Mapa
+641|Jogador
+642|Nada encontrado.
+643|Feitos a partir de imagens
+644|O personagem
+645|{} tem um sprite novo.
+646|Abrindo o criador de sprites…
+647|o sprite
+648|O mundo salvo não está aberto, então não dá para salvar isto agora.
+649|Você já tem 12 sprites. Exclua um abaixo e salve de novo.
+650|O criador de sprites não carregou. Verifique sua conexão e abra esta página de novo.
+651|Você entra no mapa assim que o mestre colocar seu personagem nele.
+652|Ir para o mapa
+653|[n]A sessão {} está acontecendo
+654|[n]Fim da sessão {}
+655|Nenhuma sessão agora
+656|Quando o mestre começar a próxima sessão, ela abre aqui sozinha.
+657|Meu personagem
+658|Criar um grupo
+659|Começar sessão
+660|Uma sessão precisa primeiro de um grupo de jogadores.
+661|[n]Começar a sessão {}
+662|Mapa sem nome
+663|Os jogadores esperam em uma sala, depois todos entram juntos.
+664|em
+665|Ninguém está neste grupo ainda.
+666|Adicionar personagens
+667|Trazer {}
+668|Jogadores em outros grupos
+669|Quem vai jogar?
+670|Onde começa?
+671|Fazer um mapa novo
+672|, começando em
+673|ainda não chegou
+674|se preparando
+675|criando um personagem
+676|Crie seu personagem para entrar.
+677|Esperando todos entrarem
+678|Esperando o mestre começar
+679|Criar meu personagem
+680|Ninguém está neste grupo ainda. Traga seus jogadores abaixo.
+681|Nenhum jogador tem conta ainda.
+682|Todos chegaram. Começando…
+683|[n,n]{} de {} prontos. Começa sozinho quando todos estiverem prontos.
+684|Começar sem esperar
+685|Começar agora
+686|Adicionar jogadores
+687|Agora não
+688|[n]Sessão {}
+689|· offline
+690|[n,n,a]{} de {}{}
+691|Sobre este mapa
+692|Andar juntos
+693|Grade
+694|Jogadores pausados
+695|Pausar jogadores
+696|Passar cutscene
+697|Construir
+698|Encerrar sessão
+699|[n,a]Sessão {}: {}
+700|Voltar ao mapa
+701|Sala de espera
+702|Jogar
+703|Mapas
+704|Cidades, masmorras e salas para explorar
+705|Pinte o terreno, adicione lugares e grupos
+706|Sprites
+707|Transforme uma imagem em personagem
+708|Lore
+709|História, lugares e pessoas do mundo
+710|Cutscenes
+711|Pequenos filmes que passam nas telas dos jogadores
+712|Livros de regras
+713|Solte um PDF e use o que há nele
+714|As contas deles, e quem joga com quem
+715|Ferramentas do mestre
+716|Adicione primeiro um personagem a este grupo.
+717|Faça um mapa primeiro. A sessão começa nele.
+718|{} joga em {} agora.
+719|Escolha um mapa primeiro.
+720|{} entrou neste mapa.
+721|O grupo descansa
+722|Descanso curto, uma hora:
+723|os jogadores podem gastar Dados de Vida para se curar, e algumas características voltam.
+724|Descanso longo, uma noite:
+725|todos recuperam todos os Pontos de Vida, Dados de Vida, espaços de magia e características.
+726|Todos descansaram.
+727|Os jogadores já podem gastar Dados de Vida. Encerre o descanso quando terminarem.
+728|Seu plano para a próxima vez
+729|Só você vê isto.
+730|Continuar jogando
+731|[n]Encerrar a sessão {}
+732|Como terminou? Os jogadores podem ler isto.
+733|Uma frase basta. Ela abre a próxima sessão.
+734|[n]A sessão {} foi salva na linha do tempo.
+735|Monstros
+736|Magias
+737|Classes
+738|Antecedentes
+739|Talentos
+740|Armas
+741|item mágico
+742|Itens mágicos
+743|página de regras
+744|Texto das regras
+745|Regras
+746|Não foi salvo. Tente de novo.
+747|Livro de regras
+748|Esse arquivo não é um PDF.
+749|Esse PDF tem mais de 400 MB. Salve uma cópia menor, sem as imagens, e tente com ela.
+750|O leitor não carregou. Verifique sua conexão e tente de novo.
+751|Este PDF está protegido por senha. Salve uma cópia desbloqueada e tente com ela.
+752|Este arquivo está danificado ou não é um PDF de verdade.
+753|Esse PDF tem mais de 1.500 páginas. Divida-o e adicione as partes uma por uma.
+754|[n,n]Lendo a página {} de {}
+755|As páginas deste PDF são imagens, então não há palavras para ler. Livros escaneados precisam passar antes por um app de reconhecimento de texto (OCR).
+756|As palavras deste PDF estão embaralhadas, de propósito ou pelas fontes, e não podem ser lidas. Tente uma cópia de outra origem.
+757|Separando monstros, magias e regras
+758|Salvando {}
+759|Não há mais espaço para este livro. Exclua um que você não usa e tente de novo.
+760|Você foi desconectado. Abra de novo seu link de mestre.
+761|Pedidos demais de uma vez. Espere um minuto e tente de novo.
+762|Algo deu errado ao ler este PDF, e nada foi adicionado. Tente de novo.
+763|Os livros de regras só existem no site do próprio grupo.
+764|Parar
+765|Lendo o PDF
+766|Solte aqui o PDF de um livro de regras
+767|Escolher um PDF
+768|Os monstros, magias, classes e itens dele ficam prontos para usar. O PDF fica no seu computador.
+769|Não foi possível ler {} {}.
+770|Abrir
+771|{} está pronto.
+772|Abrir
+773|Usar neste mundo
+774|Os jogadores podem ler
+775|já incluso
+776|341 monstros e 339 magias das regras gratuitas.
+777|Carregando…
+778|O mestre ainda não compartilhou um livro de regras.
+779|Tentar de novo
+780|Os livros de regras não carregaram. {}
+781|Compartilhe só livros de regras, não aventuras, e olhe antes o texto das regras. As listas de monstros e itens mágicos ficam sempre escondidas dos jogadores.
+782|[n,t]{} {} de regras
+783|Nada foi encontrado nele.
+784|Nome deste livro
+785|Todos os livros de regras
+786|Salvar nome
+787|Renomear
+788|Excluir de vez
+789|Manter
+790|Qualquer palavra
+791|[n]{} para conferir
+792|Abrindo as páginas
+793|conferir
+794|[a,n]{}. Veja a página {} do PDF.
+795|Fazer um NPC com isto
+796|Tirar do livro
+797|[n]Página {}
+798|[n]Mais {}. Busque para reduzir a lista.
+799|[n,a,a]Dado de Vida d{} · {} {}
+800|pés ·
+801|+ Destreza
+802|[n,a]CA {}{}
+803|Salvaguardas
+804|Concentração
+805|Ritual
+806|não encontrado
+807|[n,a,a]Nível {}{}: {}.
+808|[a,a]Salvaguardas treinadas: {}. Conjuração: {}.
+809|Adicionar de um livro de regras
+810|O livro de regras foi excluído. Os personagens mantêm o que pegaram dele.
+811|Não funcionou. Tente de novo.
+812|Nenhum livro de regras em uso tem isso.
+813|Adicionar de um livro de regras…
+814|Arquivos
+815|Personagem a partir de uma ficha
+816|Solte aqui a ficha do personagem
+817|Escolher o PDF
+818|Funciona melhor com a ficha oficial de D&D, preenchida no computador ou impressa em PDF, em inglês ou português. Fotos e fichas escaneadas não podem ser lidas. Você confere tudo antes de salvar.
+819|Lendo a ficha
+820|Esse PDF tem mais de 60 MB, grande demais para uma ficha de personagem.
+821|Este PDF tem mais de 20 páginas, então não parece uma ficha de personagem. Livros de regras vão em Ferramentas do mestre, Livros de regras.
+822|Esta ficha é uma imagem, então não há palavras para ler. Preencha uma ficha em PDF no computador e tente com ela.
+823|Não encontrei um personagem preenchido neste PDF. Se ele foi preenchido, imprima em PDF e tente com essa cópia.
+824|Não consegui entender esta ficha. Se for uma ficha de personagem, preencha a oficial de D&D e tente com ela.
+825|Algo deu errado ao ler esta ficha. Nada foi salvo.
+827|Desligado
+828|Confira o personagem
+829|[n]E mais {} pequenas diferenças.
+830|Olhe estes pontos
+831|Tudo na ficha está certo.
+832|Outra classe
+833|[a,n,a,t]{}: {} para acertar, {} {}
+834|[n](nível {})
+835|Este personagem pode usar magia. Os outros jogadores não serão avisados.
+836|Jogador sem nome
+837|De quem é este personagem?
+838|De ninguém ainda
+839|Salvar o personagem
+840|Escolher outro arquivo
+841|Dê um nome ao personagem primeiro.
+842|{} foi salvo para {}.
+843|{} foi salvo.
+844|Dia
+845|Pôr do sol
+846|Tempestade escura
+847|O do próprio lugar
+848|Ficar parada
+849|Aproximar devagar

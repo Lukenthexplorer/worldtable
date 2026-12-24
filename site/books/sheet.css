@@ -1,0 +1,3 @@
+.shimp .grid2,.shimp .grid6{margin-top:4px}.shimp details{border-top:1px solid var(--line);padding:2px 0}.shimp summary{padding:9px 0;cursor:pointer;font-weight:700}.shimp summary small{font-weight:400;margin-left:6px}.shimp details p{overflow-wrap:anywhere}.shimp .chk{margin:12px 0}.shimp ul{margin:0 0 10px;padding-left:20px}
+.shchk{border-left:4px solid #ffd28a;padding:2px 0 2px 14px;margin-bottom:14px}.shchk h3{margin:0 0 6px}.shchk li{margin-bottom:4px;overflow-wrap:anywhere}
+.shimp .grid6{grid-template-columns:repeat(3,minmax(0,1fr))}

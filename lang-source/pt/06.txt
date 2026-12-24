@@ -1,0 +1,1352 @@
+3050|Animais
+3051|Lobo da neve
+3052|Cachorro
+3053|Cavalo
+3054|Cavalo selado
+3055|Mula de carga
+3056|Vaca
+3057|Porco
+3058|Ovelha
+3059|Cabra-montês
+3060|Rena de Farlands
+3061|Javali selvagem
+3063|Urso do gelo
+3064|Onça da selva
+3065|Leopardo-das-neves
+3066|Leão
+3068|Lobo atroz
+3069|Cão das brasas
+3070|Urso com cabeça de coruja
+3071|Gigantes e lendas
+3072|Beemote de Veld-Thar
+3073|Grande cervo espiritual
+3074|Basilisco
+3075|Crocodilo do rio
+3076|Morcego gigante
+3077|Corvo comum
+3078|Gaivota
+3079|Papagaio da selva
+3080|Águia da montanha
+3081|Grande ave migratória
+3082|Dragão vermelho
+3083|Dragão do gelo
+3084|Dragão da floresta
+3085|Dragão negro
+3086|Dragão da névoa de Veld-Thar
+3088|Aranha gigante
+3089|Aranha do gelo
+3090|Aranha da selva
+3091|Gosma verde
+3092|Gosma do gelo
+3093|Gosma de magma
+3094|Gosma gigante
+3095|Fantasma
+3096|Espírito da névoa
+3097|Sombra viva
+3098|Golem de pedra
+3099|Golem de gelo
+3100|Autômato etérico
+3101|Golem de basalto
+3102|Cobra gigante
+3103|Víbora venenosa
+3104|Serpente do gelo
+3106|Tubarão
+3107|Caranguejo gigante
+3108|Escorpião gigante
+3109|Sapo gigante
+3110|Árvore ambulante
+3111|Planta Mandíbula Branca
+3112|Baú mímico
+3113|Elemental do fogo
+3114|Elemental etérico
+3115|Elemental da tempestade
+3116|Olho de gelo vigilante
+3117|Campina florida
+3118|Grama seca
+3119|Chão da selva
+3120|Chão da floresta
+3121|Musgo da floresta de névoa
+3122|Terra batida
+3123|Lama
+3124|Areia da praia
+3125|Cascalho
+3126|Campo arado
+3127|Chão de pântano
+3128|Gelo e Farlands
+3129|Neve pisada
+3130|Tundra nevada
+3131|Gelo profundo
+3132|Basalto
+3133|Basalto congelado
+3134|Pedra com líquen de sangue
+3135|Musgo-pulmão
+3136|Pedra e salas
+3137|Lajes de pedra
+3138|Lajes escuras
+3139|Lajes com musgo
+3140|Piso de madeira
+3141|Piso de madeira escura
+3142|Piso de madeira clara
+3143|Taco
+3144|Ladrilho xadrez
+3145|Carpete vermelho
+3146|Carpete azul real
+3147|Carpete verde
+3148|Chão de palha
+3149|Cidades
+3150|Paralelepípedos
+3151|Paralelepípedos do porto
+3152|Paralelepípedos com neve
+3153|Mármore branco
+3154|Mármore dourado
+3155|Mármore preto
+3156|Piso de condutos etéricos
+3157|Calçamento de tijolo
+3158|Chapa de ferro rebitada
+3159|Grade de metal
+3160|Tábuas do cais
+3161|Pedra de ponte
+3162|Arenito do templo
+3163|Piso dourado do templo
+3164|Minas e masmorras
+3165|Piso de mina
+3166|Piso com veios de cristal
+3167|Piso de caverna
+3168|Piso de prisão
+3169|Lajes manchadas de sangue
+3170|Chão coberto de ossos
+3171|Poço sem fundo
+3172|Piso rúnico
+3173|Água e lava
+3174|Água
+3175|Oceano profundo
+3176|Água congelante
+3177|Rio da selva
+3178|Lodo tóxico
+3179|Éter líquido
+3181|Bordas de terreno
+3206|Parede de pedra
+3207|Parede de pedra com musgo
+3208|Parede de basalto de Helland
+3209|Basalto bruto
+3210|Parede de gelo
+3211|Penhasco de neve
+3212|Parede de mármore
+3213|Parede tecnológica imperial
+3214|Parede de tijolo
+3215|Parede de fábrica com fuligem
+3216|Parede de madeira
+3217|Parede de troncos
+3218|Parede de casa rebocada
+3219|Parede de templo
+3220|Parede de ruína tomada pelo mato
+3221|Rocha de caverna
+3222|Parede de mina com cristal
+3223|Cerca viva
+3224|Mata fechada da selva
+3225|Rocha de magma
+3226|Portas, janelas e decorações de parede
+3227|Porta de madeira
+3228|Porta de madeira aberta
+3229|Porta em arco
+3230|Arco aberto
+3231|Porta de ferro
+3232|Porta de ferro aberta
+3233|Porta de cela
+3234|Porta de cela aberta
+3235|Porta dupla real
+3236|Portão etérico
+3237|Porta de templo
+3238|Porta de taverna
+3239|Portão de castelo
+3240|Grade levadiça
+3241|Janela acesa
+3242|Janela escura
+3243|Janela em arco
+3244|Janela com grades
+3245|Vitral
+3246|Estandarte de Isteros
+3247|Estandarte de Valiros
+3248|Estandarte de Farlands
+3249|Estandarte de Zul Vahra
+3250|Estandarte de Veld-Thar
+3251|Estandarte vermelho
+3252|Tocha de parede
+3253|Lâmpada etérica de parede
+3254|Correntes na parede
+3255|Pintura
+3256|Mapa do mundo na parede
+3257|Prateleira de parede
+3258|Troféu de galhada
+3259|Trepadeiras
+3260|Relógio etérico
+3261|Árvores e plantas
+3262|Carvalho
+3263|Grande carvalho
+3264|Árvore de outono
+3265|Macieira
+3266|Árvore em flor
+3267|Bétula
+3268|Arbusto
+3269|Arbusto com frutinhas
+3270|Arbusto de outono
+3271|Pinheiro
+3272|Pinheiro com neve
+3273|Pinheiro jovem
+3274|Pinheiro jovem com neve
+3275|Árvore morta
+3276|Árvore morta congelada
+3277|Palmeira
+3278|Árvore gigante da selva
+3279|Árvore antiga da névoa
+3280|Bambu
+3281|Arbusto com neve
+3282|Samambaia
+3283|Flor gigante da selva
+3284|Flores silvestres
+3285|Cogumelos vermelhos
+3286|Cogumelos brilhantes de caverna
+3287|Cacto
+3288|Juncos
+3289|Vitórias-régias
+3290|Raízes retorcidas
+3291|Toco de árvore
+3292|Tronco caído
+3293|Plantas de Farlands
+3294|Árvore Thyr
+3295|Raiz-de-Brasa
+3296|Raiz-de-Brasa arrancada
+3297|Dedo de Gelo
+3298|Coroa de Sangue
+3300|Olho de Farlands
+3301|Coluna Veyr
+3302|Mandíbula Branca
+3303|Espinheiro sussurrante
+3304|Rocha com líquen sangrento
+3305|Rochas e cristais
+3306|Rochas
+3307|Pedregulho grande
+3308|Rochas com neve
+3309|Rochas com musgo
+3310|Rochas de basalto
+3311|Rochas de arenito
+3312|Colunas de basalto
+3313|Cristal de Pedra Coração de Gelo
+3314|Grande Pedra Coração de Gelo
+3315|Cristais de gelo
+3316|Cristais roxos
+3317|Cristais vermelhos
+3318|Cristais verdes
+3319|Coração de Gelo
+3320|Estalagmites
+3321|Monte de neve
+3322|Boneco de neve
+3323|Fonte termal
+3324|Mesa
+3325|Mesa comprida
+3326|Mesa de banquete
+3327|Mesa de taverna
+3328|Cadeira
+3329|Banquinho
+3330|Banco
+3331|Trono real
+3332|Trono sombrio
+3333|Cama azul
+3334|Cama vermelha
+3335|Cama verde
+3336|Cama de peles
+3337|Cama real
+3338|Beliche
+3339|Catre de prisão
+3340|Cama de palha
+3341|Estante de livros
+3342|Estante de livros antiga
+3343|Estante de poções
+3344|Prateleira de loja
+3345|Guarda-roupa
+3346|Cômoda
+3347|Escrivaninha
+3348|Lareira
+3349|Tapete vermelho
+3350|Tapete azul
+3351|Tapete verde
+3352|Tapete de pele de urso
+3353|Espelho de pé
+3354|Cravo
+3355|Banheira
+3357|Altar sombrio
+3358|Planta em vaso
+3359|Balcão de bar
+3360|Balcão de cozinha
+3361|Fogão de ferro
+3362|Recipientes e tesouros
+3363|Baú
+3364|Baú do tesouro aberto
+3365|Baú vazio
+3366|Baú real
+3367|Cofre de ferro
+3368|Pilha de ouro
+3369|Barril
+3370|Barril de água
+3371|Barris empilhados
+3372|Barril de pólvora
+3373|Caixote
+3374|Caixotes empilhados
+3375|Caixote de Pedras Coração de Gelo
+3376|Sacos
+3377|Potes de barro
+3378|Urna funerária
+3379|Cesta de frutas
+3380|Balde
+3381|Prisão e masmorra
+3382|Gaiola de ferro
+3383|Gaiola com esqueleto
+3384|Gaiola suspensa
+3385|Tronco de castigo
+3386|Mesa de tortura
+3387|Dama de ferro
+3388|Pilha de crânios
+3389|Ossos
+3390|Esqueleto acorrentado
+3391|Caixão
+3392|Caixão aberto
+3393|Sarcófago de pedra
+3394|Lápide
+3395|Cruz de túmulo
+3396|Túmulo de pedras do clã
+3397|Armadilha de espinhos
+3398|Placa de pressão
+3399|Alavanca
+3400|Alçapão
+3401|Escada para baixo
+3402|Escada para cima
+3403|Escada de mão
+3404|Teia de aranha
+3405|Pilar de pedra
+3406|Pilar quebrado
+3407|Pilar de mármore
+3408|Pilar de templo
+3409|Pilar preto
+3410|Pilar de Helland
+3411|Estátua de cavaleiro
+3412|Estátua de rei
+3413|Estátua arhto-keim
+3414|Estátua de guerreiro dourado
+3415|Ídolo de cervo
+3416|Estátua de dragão
+3417|Luzes e máquinas
+3418|Fogueira
+3419|Fogueira apagada
+3420|Aquecedor etérico
+3421|Braseiro
+3422|Velas
+3423|Poste de luz etérica
+3424|Poste de lampião
+3425|Núcleo etérico
+3426|Engrenagens girando
+3427|Caldeira etérica
+3428|Canos e válvula
+3429|Painel de controle
+3430|Telescópio
+3431|Globo terrestre
+3432|Mesa de alquimia
+3433|Bancada de pesquisa
+3434|Bobina etérica
+3435|Mina e oficina
+3436|Carrinho de mina
+3437|Carrinho de Pedras Coração de Gelo
+3438|Carrinho de carvão
+3439|Trilhos na horizontal
+3440|Trilhos na vertical
+3441|Trilhos, curva SE
+3442|Trilhos, curva SO
+3443|Trilhos, curva NE
+3444|Trilhos, curva NO
+3445|Vigas de mina
+3446|Minério de ferro
+3447|Minério de ouro
+3448|Carvão
+3449|Minério de Pedra Coração de Gelo
+3450|Bigorna
+3451|Forja
+3452|Suporte de armas
+3453|Suporte de armadura
+3454|Alvo de arco e flecha
+3455|Boneco de treino
+3456|Bancada de trabalho
+3457|Pedra de amolar
+3458|Lenha
+3459|Fardo de feno
+3460|Guindaste de carga
+3461|Caldeirão borbulhante
+3462|Ruas e porto
+3463|Poço
+3464|Fonte
+3465|Fonte termal de Isteros
+3466|Placa de direção
+3467|Placa de taverna
+3468|Quadro de missões
+3469|Barraca de frutas
+3470|Barraca de peixes
+3471|Barraca de tecidos
+3472|Barraca de armas
+3473|Barraca de poções
+3474|Cerca de madeira
+3475|Cerca de madeira, de lado
+3476|Cerca de ferro
+3477|Paliçada
+3478|Barricada
+3479|Poste de amarração
+3480|Âncora
+3481|Redes de pesca
+3482|Canhão
+3483|Mastro de bandeira
+3484|Acampamentos e ruínas
+3485|Tenda de viagem
+3486|Tenda de oficial
+3487|Tenda imperial
+3488|Pavilhão de guerra
+3489|Tenda de peles arhto-keim
+3490|Casa de gelo
+3491|Panela
+3492|Totem do clã
+3493|Santuário dos espíritos
+3494|Pedra rúnica
+3495|Círculo de pedras
+3496|Arco em ruínas
+3497|Ídolo dourado do sol
+3498|Portal mágico
+3499|Círculo mágico
+3500|Construções
+3501|Chalé
+3502|Chalé de telhado azul
+3503|Chalé de telhado verde
+3504|Chalé de palha
+3505|Sobrado
+3506|Sobrado de pedra
+3507|Casa grande
+3508|Mansão
+3509|Cabana de troncos
+3510|Cabana de troncos com neve
+3511|Casa da fronteira de Farlands
+3512|Casa de pedra
+3513|Cabana de barro
+3514|Palafita da selva
+3515|Estalagem
+3516|Ferraria
+3517|Armazém geral
+3518|Boticário
+3519|Loja de armas
+3520|Padaria
+3521|Capela
+3522|Celeiro
+3523|Estábulo
+3524|Moinho de vento
+3525|Torre de vigia
+3526|Torre com telhado
+3527|Torre de mago
+3528|Farol
+3529|Torre de Helland
+3530|Fortaleza-prisão de Helland
+3531|Mirante de madeira
+3532|Palácio imperial de Isteros
+3533|Templo em degraus de Zul Vahra
+3534|Palácio de Valiros
+3535|Fábrica etérica
+3536|Plataforma de Pássaros de Aço
+3537|Torre do portão de Longbridge
+3538|Academia de pesquisa mágica
+3539|Entrada de mina
+3540|Mina de cristal de Farlands
+3541|Entrada de caverna
+3542|Elevador de mina
+3543|Mosteiro da montanha
+3544|Depósito
+3545|Casa em ruínas
+3546|Casa em chamas
+3547|Ponte de pedra
+3548|Ponte de corda
+3549|Cachoeira
+3550|Estufa de líquen
+3551|Navios e veículos
+3552|Barco de pesca
+3553|Barco a remo
+3554|Jangada
+3555|Canoa da selva
+3556|Navio mercante
+3557|Navio de guerra de Valiros
+3558|Navio pirata
+3559|Navio imperial de Isteros
+3560|Naufrágio
+3561|Pássaro de Aço, mensageiro
+3562|Pássaro de Aço, comercial
+3563|Pássaro de Aço, militar
+3564|Fortaleza voadora de Isteros
+3565|Balão de ar quente
+3566|Carrinho de mão
+3567|Carroça de feno
+3568|Carroça coberta
+3569|Carruagem nobre
+3570|Trenó de cães
+3571|Trenó etérico de mineração
+3572|Locomotiva etérica
+3573|Vagão de trem
+3574|Vagão de Pedras Coração de Gelo
+3575|Catapulta
+3576|Balista
+3577|Aríete
+3578|Itens
+3579|Cajado etérico
+3580|Cajado de fogo
+3581|Cajado da névoa
+3582|Escudo redondo
+3583|Escudo de aço
+3584|Escudo de Isteros
+3585|Escudo de Valiros
+3586|Poção de cura
+3587|Poção etérica
+3588|Poção de força
+3589|Poção de invisibilidade
+3590|Poção estranha
+3591|Frasco
+3592|Frasco de óleo
+3593|Armadura de couro
+3594|Armadura de placas
+3595|Armadura imperial
+3596|Armadura forjada em gelo
+3597|Armadura de peles
+3598|Manoplas
+3599|Manto com capuz
+3600|Óculos de Farlands
+3601|Anel de ouro
+3602|Anel de rubi
+3603|Anel Coração de Gelo
+3604|Amuleto Coração de Gelo
+3605|Colar de ouro
+3606|Talismã de osso
+3607|Rubi
+3608|Safira
+3609|Esmeralda
+3610|Ametista
+3611|Topázio
+3612|Pedra Coração de Gelo
+3613|Moedas de ouro
+3614|Moedas de prata
+3615|Moedas de cobre
+3616|Bolsa de moedas
+3617|Barras de ouro
+3618|Cálice de ouro
+3619|Pergaminho mágico
+3620|Carta selada
+3621|Livro de magias
+3622|Tomo do frio
+3623|Chave de ferro
+3624|Chave de ouro
+3625|Chave de cristal
+3626|Grilhões
+3627|Bandagens
+3628|Bússola
+3629|Luneta
+3630|Engrenagem
+3631|Célula etérica
+3632|Pena
+3633|Trompa de guerra
+3634|Ovo de dragão
+3635|Ídolo de ouro
+3636|Pão
+3637|Queijo
+3638|Carne assada
+3639|Peixe
+3640|Maçã
+3641|Caneca de cerveja
+3642|Garrafa de vinho
+3643|Ervas de cura
+3644|Cogumelo de cura
+3645|Líquen comestível
+3646|Vila de Farlands
+3647|Vila da selva
+3648|Cidade congelada do clã
+3649|Fortaleza
+3650|Prisão de Helland
+3651|Mina de cristal
+3652|Acampamento
+3653|Acampamento de guerra
+3654|Montanha
+3655|Montanhas nevadas
+3656|Montanhas negras
+3657|Vulcão
+3658|Floresta de pinheiros
+3659|Floresta nevada
+3660|Covil de dragão
+3661|Navio
+3662|Pássaro de Aço
+3663|Marcador de missão
+3664|Perigo
+3665|Alfinete de mapa
+3666|Bandeira de grupo vermelha
+3667|Bandeira de grupo azul
+3668|Bandeira de grupo verde
+3669|Bandeira de grupo amarela
+3670|Bandeira de grupo roxa
+3671|Bandeira de grupo laranja
+3672|Bandeira de grupo branca
+3673|Bandeira de grupo preta
+3674|Explosão etérica
+3675|Explosão arcana
+3676|Explosão de veneno
+3677|Bola de Fogo
+3678|Raio de gelo
+3679|Mísseis Mágicos
+3680|Respingo Ácido
+3681|Raio sagrado
+3682|Raio sombrio
+3683|Flecha voando
+3684|Estilhaço de gelo
+3685|Relâmpago etérico
+3686|Corte de fogo
+3687|Corte etérico
+3688|Respingo de sangue
+3689|Cura
+3690|Subiu de nível
+3691|Escudo sagrado
+3692|Chão em chamas
+3693|Teia
+3694|Nuvem de veneno
+3695|Brilho
+3696|Ondulação na água
+3697|Nuvem de poeira
+3698|Dormindo
+3699|Surpresa
+3700|Pergunta
+3701|Pensando
+3702|Raiva
+3703|Amor
+3704|Falando
+3705|Clima e luz
+3706|Chuva forte
+3707|Cinzas caindo
+3708|Partículas etéricas
+3709|Névoa da floresta
+3710|Fumaça escura
+3711|Luz de tocha
+3712|Luz etérica
+3713|Luz mágica
+3714|Luz espiritual
+3715|Sombra da noite
+3716|Sombra do entardecer
+3717|Marcadores e grade
+3718|Anel vermelho
+3719|Quadrado vermelho
+3720|Anel azul
+3721|Quadrado azul
+3722|Anel verde
+3723|Quadrado verde
+3724|Anel amarelo
+3725|Quadrado amarelo
+3726|Anel roxo
+3727|Quadrado roxo
+3728|Anel laranja
+3729|Quadrado laranja
+3730|Anel branco
+3731|Quadrado branco
+3732|Anel preto
+3733|Quadrado preto
+3734|Quadrado da grade
+3735|Quadrado claro da grade
+3736|Área escondida
+3737|Alvo
+3738|Seta
+3739|Pegadas
+3740|Dado, d4
+3741|Dado, d6
+3742|Dado, d8
+3743|Dado, d10
+3744|Dado, d12
+3745|Dado, d20
+3746|Ícones de condição
+3747|Exaustão
+3748|Concentrado
+3749|Sangrando
+3750|Morto
+3751|Abençoado
+3752|Amaldiçoado
+3753|Queimando
+3754|Congelado
+3755|Acelerado
+3756|Lento
+3757|Protegido
+3758|Fortalecido
+3759|Enfraquecido
+3760|Voando
+3761|Saudável
+3762|Silenciado
+3763|Poder etérico
+3764|Marcado
+3765|Flecha Ácida
+3766|27 metros
+3767|Instantânea
+3769|18 metros
+3770|Auxílio
+3771|9 metros
+3772|8 horas
+3773|Alarme
+3774|1 minuto
+3775|Alterar-se
+3776|Pessoal
+3777|até 1 hora
+3778|Amizade Animal
+3779|24 horas
+3780|Mensageiro Animal
+3781|Formas Animais
+3782|Animar os Mortos
+3783|3 metros
+3784|Animar Objetos
+3785|36 metros
+3786|até 1 minuto
+3787|Concha Antivida
+3788|Campo Antimagia
+3789|Antipatia/Simpatia
+3790|1 hora
+3791|10 dias
+3792|Olho Arcano
+3793|Mão Arcana
+3794|Tranca Arcana
+3795|Toque
+3796|Até ser dissipada
+3797|Espada Arcana
+3798|Aura Mágica do Arcanista
+3799|Projeção Astral
+3800|Augúrio
+3801|Aura de Vida
+3802|até 10 minutos
+3803|Despertar
+3804|Perdição
+3805|Banimento
+3806|Pele de Árvore
+3807|Sinal de Esperança
+3808|Confundir a Mente
+3809|45 metros
+3810|Rogar Maldição
+3811|Tentáculos Negros
+3812|Barreira de Lâminas
+3813|Bênção
+3814|Praga
+3815|Cegueira/Surdez
+3816|Piscar
+3817|Nublar
+3818|Mãos Flamejantes
+3819|Convocar Relâmpagos
+3820|Acalmar Emoções
+3821|Corrente de Relâmpagos
+3822|Enfeitiçar Monstro
+3823|Enfeitiçar Pessoa
+3824|Toque Gélido
+3825|Orbe Cromático
+3826|Círculo da Morte
+3827|Clarividência
+3828|10 minutos
+3829|1,5 quilômetro
+3830|Clone
+3831|Névoa Mortal
+3832|Leque Cromático
+3833|Comando
+3834|Comunhão
+3835|Comunhão com a Natureza
+3836|Compreender Idiomas
+3837|Compulsão
+3838|Cone de Frio
+3839|Confusão
+3840|Conjurar Animais
+3841|Conjurar Celestial
+3842|Conjurar Elemental
+3843|Conjurar Feérico
+3844|Conjurar Elementais Menores
+3845|Conjurar Seres da Floresta
+3846|Contatar Outro Plano
+3847|Contágio
+3848|Toque Componente: V, S
+3849|7 dias
+3850|Contingência
+3851|Chama Contínua
+3852|Controlar a Água
+3853|90 metros
+3854|Controlar o Clima
+3855|até 8 horas
+3856|Contramágica
+3857|Reação, que você faz ao ver uma criatura a até 18 metros de você lançando uma magia com componentes Verbais, Somáticos ou Materiais
+3858|Criar Alimentos e Água
+3859|Criar ou Destruir Água
+3860|Criar Mortos-vivos
+3861|Criação
+3862|Especial
+3863|Curar Ferimentos
+3864|Luzes Dançantes
+3865|Proteção contra a Morte
+3866|Bola de Fogo de Explosão Adiada
+3867|Semiplano
+3868|Detectar o Bem e o Mal
+3869|Detectar Magia
+3870|Detectar Veneno e Doença
+3871|Detectar Pensamentos
+3872|Porta Dimensional
+3873|150 metros
+3874|Disfarçar-se
+3875|Desintegrar
+3876|Dissipar o Bem e o Mal
+3877|Dissipar Magia
+3878|Sussurros Dissonantes
+3879|Favor Divino
+3880|Destruição Divina
+3881|Ação Bônus, que você faz logo depois de acertar um alvo com uma arma Corpo a Corpo ou um Golpe Desarmado
+3882|Pessoal Componente: V
+3883|Palavra Divina
+3884|Dominar Besta
+3885|Dominar Monstro
+3886|Dominar Pessoa
+3887|Sopro do Dragão
+3888|Druidismo
+3889|Terremoto
+3890|Rajada Mística
+3891|Elementalismo
+3892|Aprimorar Atributo
+3893|Aumentar/Reduzir
+3894|Golpe Enredante
+3895|Ação Bônus, que você faz logo depois de acertar uma criatura com uma arma
+3896|Enredar
+3897|Cativar
+3898|Forma Etérea
+3900|Retirada Acelerada
+3901|Ataque Visual
+3902|Fabricar
+3903|Fogo das Fadas
+3904|Cão Fiel
+3905|Vida Falsa
+3906|Medo
+3907|Queda Suave
+3908|Reação, que você faz quando você ou uma criatura que possa ver a até 18 metros cai
+3909|Convocar Familiar
+3910|Convocar Montaria
+3911|9 metros Componente: V, S
+3912|Encontrar o Caminho
+3913|até 1 dia
+3914|Encontrar Armadilhas
+3915|Dedo da Morte
+3916|Raio de Fogo
+3917|Escudo de Fogo
+3918|Tempestade de Fogo
+3919|Lâmina Flamejante
+3920|Coluna de Chamas
+3921|Esfera Flamejante
+3922|Carne em Pedra
+3923|Disco Flutuante
+3924|Voo
+3925|Névoa Obscurecente
+3926|Proibição
+3927|1 dia
+3928|Prisão de Energia
+3929|30 metros
+3930|Premonição
+3931|Movimentação Livre
+3932|Esfera Congelante
+3933|Forma Gasosa
+3934|Portão
+3935|Missão
+3936|30 dias
+3937|Descanso Tranquilo
+3938|Inseto Gigante
+3939|Loquacidade
+3940|Globo de Invulnerabilidade
+3941|Glifo de Proteção
+3942|Até ser dissipada ou ativada
+3943|Bom Fruto
+3944|Área Escorregadia
+3945|Invisibilidade Maior
+3946|Restauração Maior
+3947|Guardião da Fé
+3948|Proteger Fortaleza
+3949|Orientação
+3950|Raio Guiador
+3951|1 rodada
+3952|Lufada de Vento
+3953|Consagrar
+3954|Terreno Alucinatório
+3955|Doença Plena
+3956|Velocidade
+3957|Palavra Curativa
+3958|Esquentar Metal
+3959|Repreensão Infernal
+3960|Reação, que você faz ao sofrer dano de uma criatura que possa ver a até 18 metros
+3961|Banquete dos Heróis
+3962|Heroísmo
+3963|Bruxaria
+3964|Riso Histérico
+3965|Imobilizar Monstro
+3966|Imobilizar Pessoa
+3967|Aura Sagrada
+3968|Marca do Caçador
+3969|Padrão Hipnótico
+3970|Faca de Gelo
+3971|Tempestade de Gelo
+3972|Identificação
+3973|Escrita Ilusória
+3974|Aprisionamento
+3975|Nuvem Incendiária
+3976|Infligir Ferimentos
+3977|Praga de Insetos
+3978|Convocação Instantânea
+3979|Dança Irresistível
+3980|Invisibilidade
+3981|Salto
+3982|Arrombar
+3983|Conhecimento de Lendas
+3984|Restauração Menor
+3985|Levitação
+3986|Relâmpago
+3987|Localizar Animais ou Plantas
+3988|Localizar Criatura
+3989|Localizar Objeto
+3990|Passos Longos
+3991|Mãos Mágicas
+3993|Receptáculo Arcano
+3995|Boca Encantada
+3996|Arma Mágica
+3997|Mansão Magnífica
+3998|Imagem Maior
+3999|Curar Ferimentos em Massa
+4000|Cura em Massa
+4001|Palavra Curativa em Massa
+4002|Sugestão em Massa
+4003|Labirinto
+4004|Mesclar-se às Rochas
+4005|Consertar
+4006|Mensagem
+4007|Chuva de Meteoros
+4008|Limpar a Mente
+4009|Estaca Mental
+4010|Ilusão Menor
+4011|Miragem Arcana
+4012|Visão
+4013|Reflexos
+4014|Despistar
+4015|Passo Nebuloso
+4016|Modificar Memória
+4017|Raio Lunar
+4018|Mover Terra
+4019|até 2 horas
+4020|Indetectável
+4021|Criar Passagem
+4022|Passos sem Pegadas
+4023|Força Fantasmagórica
+4024|Assassino Fantasmagórico
+4025|Montaria Fantasmagórica
+4026|Aliado Planar
+4027|Âncora Planar
+4028|Viagem Planar
+4029|Ampliar Plantas
+4030|Ação (Crescimento Excessivo) ou 8 horas (Enriquecimento)
+4031|Rajada de Veneno
+4032|Metamorfose
+4033|Palavra de Poder: Curar
+4034|18 metros Componente: V
+4035|Palavra de Poder: Matar
+4036|Palavra de Poder: Atordoar
+4037|Oração Curativa
+4038|Truques Mágicos
+4040|Leque Prismático
+4041|Muralha Prismática
+4042|Santuário Particular
+4043|Criar Chamas
+4044|Ilusão Programada
+4045|Projetar Imagem
+4046|800 quilômetros
+4047|Proteção contra Energia
+4048|Proteção contra o Bem e o Mal
+4049|Concentração até 10 minutos
+4050|Proteção contra Veneno
+4051|Purificar Alimentos
+4052|Reviver os Mortos
+4053|Raio do Enfraquecimento
+4054|Raio de Gelo
+4055|Regeneração
+4056|Raio Nauseante
+4057|Reencarnação
+4058|Remover Maldição
+4059|Esfera Resiliente
+4060|Resistência
+4061|Ressurreição
+4062|Inverter a Gravidade
+4063|Revivificar
+4064|Truque da Corda
+4065|Chama Sagrada
+4066|Santuário
+4067|Raio Ardente
+4068|Vidência
+4069|Destruição Lancinante
+4070|Baú Secreto
+4071|Ver o Invisível
+4072|Similaridade
+4073|Enviar Mensagem
+4074|Ilimitado
+4075|Isolamento
+4076|Alterar Forma
+4077|Despedaçar
+4078|Reação, que você faz quando uma jogada de ataque acerta você ou quando é alvo da magia Mísseis Mágicos
+4079|Escudo da Fé
+4080|Bordão Místico
+4081|Destruição Brilhante
+4082|Ação Bônus, que você faz logo depois de acertar uma criatura com uma arma Corpo a Corpo ou um Golpe Desarmado
+4083|Toque Chocante
+4084|Imagem Silenciosa
+4085|Simulacro
+4086|12 horas
+4087|Sono
+4088|Tempestade de Granizo
+4089|Explosão de Feitiçaria
+4090|36 metros Componente: V, S
+4091|Poupar os Moribundos
+4092|4,5 metros
+4093|Falar com Animais
+4094|Falar com os Mortos
+4095|Falar com Plantas
+4096|Patas de Aranha
+4097|Crescer Espinhos
+4098|Guardiões Espirituais
+4099|Arma Espiritual
+4100|Fagulha Estelar
+4101|Névoa Fétida
+4102|Moldar Rochas
+4103|Pele de Pedra
+4104|Tempestade da Vingança
+4105|Sugestão
+4106|Invocar Dragão
+4107|Raio Solar
+4108|Explosão Solar
+4109|Símbolo
+4110|Telecinésia
+4111|Vínculo Telepático
+4112|Círculo de Teletransporte
+4113|Taumaturgia
+4115|Onda Trovejante
+4116|Parar o Tempo
+4117|Pequena Cabana
+4118|Idiomas
+4119|Teletransporte por Plantas
+4120|Caminhar em Árvores
+4121|Metamorfose Verdadeira
+4122|Ressurreição Verdadeira
+4123|Visão da Verdade
+4124|Ataque Certeiro
+4125|Tsunami
+4126|até 6 rodadas
+4127|Servo Invisível
+4128|Toque Vampírico
+4129|Zombaria Viciosa
+4130|Esfera Vitriólica
+4131|Muralha de Fogo
+4132|Muralha de Energia
+4133|Muralha de Gelo
+4134|Muralha de Pedra
+4135|Muralha de Espinhos
+4136|Vínculo Protetor
+4137|Respirar na Água
+4138|Andar sobre a Água
+4139|Encarnação Fantasmagórica
+4140|Caminhar no Vento
+4141|Muralha de Vento
+4142|Desejo
+4143|Palavra de Recordação
+4144|1,5 metro
+4145|Zona da Verdade
+4147|aberração
+4148|leal e mau
+4149|Elemental do Ar
+4150|elemental
+4151|neutro
+4152|constructo
+4153|sem tendência
+4154|Espada Voadora Animada
+4155|Tapete Sufocante Animado
+4157|monstruosidade
+4158|Assassino
+4159|Médio ou Pequeno
+4160|humanoide
+4161|Arbusto Desperto
+4162|planta
+4163|Árvore Desperta
+4164|Bico de Machado
+4165|Sentinela Azer
+4166|leal e neutro
+4168|ínfero
+4169|caótico e mau
+4170|Capitão dos Bandidos
+4171|Diabo Farpado
+4172|Diabo Barbudo
+4174|neutro e mau
+4175|Berserker
+4177|dragão
+4181|Pudim Negro
+4182|gosma
+4183|Cão Teleportador
+4184|feérico
+4185|leal e bom
+4190|Diabo de Ossos
+4192|caótico e bom
+4200|Bugbear Espreitador
+4201|Guerreiro Bugbear
+4203|Soldado Centauro
+4204|neutro e bom
+4205|Diabo das Correntes
+4206|Quimera
+4208|Golem de Barro
+4209|Manto Vivo
+4210|caótico e neutro
+4211|Gigante das Nuvens
+4212|gigante
+4213|Cocatriz
+4219|celestial
+4220|Enxame de Garras Rastejantes
+4221|enxame de mortos-vivos Miúdos
+4222|Cultista Fanático
+4223|Manto Negro
+4224|Cão da Morte
+4226|Djinni
+4227|Doppelganger
+4228|Tartaruga-Dragão
+4231|Dríade
+4232|Elemental da Terra
+4234|Erínia
+4238|Gigante do Fogo
+4239|Golem de Carne
+4240|Gigante do Gelo
+4241|Fungo Gritador
+4242|Fungo Violeta
+4243|Gárgula
+4244|Cubo Gelatinoso
+4246|morto-vivo
+4247|Carniçal
+4248|Boca Balbuciante
+4250|Gladiador
+4251|Guerreiro Gnoll
+4252|Guerreiro Goblin
+4257|Górgona
+4258|Gosma Cinzenta
+4263|Bruxa Verde
+4265|Grifo
+4267|Naga Guardiã
+4268|Capitão da Guarda
+4269|Meio-Dragão
+4270|Harpia
+4271|Cão Infernal
+4273|Gigante da Colina
+4274|Hipogrifo
+4275|Guerreiro Hobgoblin
+4276|Capitão Hobgoblin
+4277|Homúnculo
+4278|Diabo Chifrudo
+4279|Hidra
+4280|Diabo do Gelo
+4281|Diabrete
+4282|Íncubo
+4283|Perseguidor Invisível
+4284|Golem de Ferro
+4285|Cavaleiro
+4286|Guerreiro Kobold
+4287|Lâmia
+4289|Mago
+4290|Arquimago
+4292|Mantícora
+4295|Mephit da Poeira
+4296|Mephit do Gelo
+4297|Mephit do Magma
+4298|Mephit do Vapor
+4299|Combatente Tritão
+4301|Mímico
+4302|Minotauro de Baphomet
+4303|Múmia
+4304|Lorde Múmia
+4306|Bruxa da Noite
+4307|Pesadelo
+4308|Gelatina Ocre
+4311|Urso-coruja
+4312|Pégaso
+4313|Aranha Interplanar
+4314|Capitão Pirata
+4315|Senhor das Profundezas
+4317|Pseudodragão
+4318|Verme Púrpura
+4326|Roca
+4328|Monstro da Ferrugem
+4329|Guerreiro Sahuagin
+4330|Salamandra
+4331|Sátiro
+4332|Batedor
+4333|Bruxa do Mar
+4334|Monte Cambaleante
+4335|Guardião Protetor
+4340|Esqueleto de Cavalo de Guerra
+4341|Esqueleto de Minotauro
+4343|Espectro
+4344|Esfinge do Encanto
+4345|Esfinge do Saber
+4346|Esfinge do Valor
+4347|Naga Espiritual
+4349|Gigante da Pedra
+4351|Gigante da Tempestade
+4352|Súcubo
+4353|Tarrasca
+4354|Chefe dos Brutamontes
+4355|Ente
+4356|Membro de Troll
+4357|Unicórnio
+4358|Familiar de Vampiro
+4359|Cria Vampírica
+4360|Vampiro, Forma de Vampiro
+4361|Vampiro, Forma de Morcego
+4362|Vampiro, Forma de Névoa
+4364|Guerreiro Veterano
+4365|Elemental da Água
+4366|Homem-urso, Forma Humana
+4367|Homem-urso, Forma Híbrida
+4368|Homem-urso, Forma de Urso
+4369|Homem-javali, Forma Humana
+4370|Homem-javali, Forma Híbrida
+4371|Homem-javali, Forma de Javali
+4372|Homem-rato, Forma Humana
+4373|Homem-rato, Forma Híbrida
+4374|Homem-rato, Forma de Rato
+4375|Homem-tigre, Forma Humana
+4376|Homem-tigre, Forma Híbrida
+4377|Homem-tigre, Forma de Tigre
+4378|Lobisomem, Forma Humana
+4379|Lobisomem, Forma Híbrida
+4380|Lobisomem, Forma de Lobo
+4385|Inumano
+4386|Fogo-Fátuo
+4387|Lobo do Inverno
+4389|Aparição
+4391|Zumbi Ogro
+4392|Alossauro
+4393|besta
+4394|Anquilossauro
+4395|Gorila
+4397|Babuíno
+4398|Texugo
+4399|Morcego
+4400|Urso-negro
+4401|Falcão Sangrento
+4402|Camelo
+4403|Cobra Constritora
+4405|Cavalo de Tração
+4406|Águia
+4407|Elefante
+4408|Alce
+4409|Cobra Voadora
+4410|Macaco Gigante
+4411|Texugo Gigante
+4413|Javali Gigante
+4414|Centopeia Gigante
+4415|Cobra Constritora Gigante
+4417|Crocodilo Gigante
+4418|Águia Gigante
+4419|Alce Gigante
+4420|Besouro de Fogo Gigante
+4422|Cabra Gigante
+4423|Hiena Gigante
+4424|Lagarto Gigante
+4425|Coruja Gigante
+4427|Cavalo-marinho Gigante
+4428|Tubarão Gigante
+4430|Sapo-boi Gigante
+4431|Cobra Venenosa Gigante
+4432|Abutre Gigante
+4433|Vespa Gigante
+4434|Doninha Gigante
+4435|Falcão
+4436|Hipopótamo
+4437|Tubarão Caçador
+4438|Hiena
+4439|Chacal
+4440|Orca
+4441|Mula
+4443|Plesiossauro
+4444|Pônei
+4446|Tubarão de Recife
+4447|Rinoceronte
+4448|Tigre-dentes-de-sabre
+4449|Escorpião
+4450|Cavalo-marinho
+4451|Aranha
+4452|Enxame de Morcegos
+4453|enxame de bestas Miúdas
+4454|Enxame de Insetos
+4455|Enxame de Piranhas
+4456|Enxame de Ratos
+4457|Enxame de Corvos
+4458|Enxame de Cobras Venenosas
+4459|Tigre
+4460|Tricerátopo
+4461|Tiranossauro Rex
+4462|Cobra Venenosa
+4463|Abutre
+4464|Cavalo de Guerra
+4465|Doninha
+4476|Descobrir quem traiu minha família
+4477|Pagar uma dívida antes da primavera
+4478|Ver o que existe atrás das montanhas
+4479|Ficar conhecido por algo bom, pelo menos uma vez
+4480|Recuperar o que roubaram de mim
+4481|Provar que meu professor estava errado
+4482|Uma casa tranquila com uma porta que tranca
+4483|Saber se as velhas histórias são verdadeiras
+4484|Águas profundas
+4485|Ser esquecido
+4486|Machucar alguém sem querer
+4487|Ficar para trás
+4488|Virar o meu pai
+4489|O silêncio depois de uma luta
+4490|Quartos pequenos e fechados
+4491|Meu irmão mais novo, que me segue por toda parte
+4492|Um cachorro velho chamado Biscoito
+4493|A pessoa da estalagem que me escondeu
+4494|Uma amizade para quem não escrevo há anos
+4495|Minha avó e a sopa horrível dela
+4496|A criança que encontrei na estrada
+4497|O capitão que me deu uma segunda chance
+4498|Ninguém ainda, e isso me incomoda
+4499|Me dê um nome
+4505|[t]Usar a minha arma: {}
+4506|[n]Mostrar os {}
+4507|[n]Ideia {}
+4508|Escolha alguém de quem você goste
+4509|Ideias
+4510|Mostrar outros seis
+4511|Deixe com a sua cara
+4512|Mude o quanto quiser, muito ou pouco.
+4513|Mudar cada detalhe
+4514|Rostos, cicatrizes, chapéus, capas, animais e muito mais.
+4515|Simples
+4528|Longe demais
+4529|Ir até lá e atacar
+4530|Arremessar
+4531|Não há como chegar ao lado do alvo.
+4532|O alvo ainda está longe demais. Você andou até onde dava neste turno.
+4533|[n,n]{} de 3 sucessos, {} de 3 falhas
+4534|Você está estável.
+4535|Você não vai morrer disto. Qualquer cura acorda você.
+4536|É aqui que termina.
+4537|Fale com o mestre sobre o que acontece agora.
+4538|Você caiu, mas não morreu.
+4539|[t]No seu turno, role para resistir. {}.
+4540|[t]10 ou mais é bom. {}.
+4541|Escolhemos mais quatro para você. Escolha outra para trocar uma.
+4542|Escolha mais quatro.
+4543|Todos os inimigos caíram
+4544|Você já rolou neste turno.
+4545|Aguente até o próximo.
+4546|[t]{} um inimigo no mapa e escolha um ataque. Se estiver perto o bastante, você anda até ele sem precisar fazer nada. Para qualquer outra coisa, escreva embaixo.
+4547|Terminar a luta
+4548|Conte como acaba e termine a luta.
+4549|Trazer alguém que está aqui
+4550|[n,n]{} de {} prontos
+4551|Ver ou mudar o que está pronto
+4552|[t]{}, nível 1

@@ -1,0 +1,118 @@
+You rolled {}	[n]Você tirou {}
+{} and {}, so you keep {}	[n,n,n]{} e {}, então você fica com {}
+{}. {} {} {} = {}. That’s enough.	{}. {} {} {} = {}. É o bastante.
+That’s enough.	É o bastante.
+That’s under 10.	É menos que 10.
+Not quite.	Quase.
+A 20 always hits, and hurts twice as much!	Um 20 sempre acerta, e dói em dobro!
+You hit.	Você acerta.
+A 1 always misses.	Um 1 sempre erra.
+You miss.	Você erra.
+{} check	[t]Teste de {}
+{} save	[t]Salvaguarda de {}
+{} saving throw	[t]Salvaguarda de {}
+{} slot	[t]Espaço de {}
+Level {} slot	[n]Espaço de nível {}
+Level {} slot {}	[n,n]Espaço de nível {}, {}
+Pact slot {}	[n]Espaço de pacto, {}
+{} {}	[t,n]{} {}
+{} (copy)	{} (cópia)
+Mastery: {}	[t]Maestria: {}
+near {}	perto de {}
+in {}	em {}
+{} attack {}	[N,n]Ataque: {} {}
+Username: {}	Nome de usuário: {}
+Password: {}	Senha: {}
+You choose your own password the first time you sign in.	Você escolhe sua própria senha na primeira vez que entrar.
+{}: {} and {}	[t,n,n]{}: {} e {}
+{}, dropped {}	[t,n]{}, descartado {}
+{}, {}, or {}	{}, {} ou {}
+{} and {}	[t,t]{} e {}
+{} or {}	[t,t]{} ou {}
+natural {}	[n]{} natural
+{}, edges	[t]{}, bordas
+Click the map to place a {}.	Clique no mapa para colocar: {}.
+New village	Nova vila
+New city	Nova cidade
+New capital	Nova capital
+New fortress or prison	Nova fortaleza ou prisão
+New port	Novo porto
+New temple	Novo templo
+New ruins	Novas ruínas
+New mine or cave	Nova mina ou caverna
+New bridge city	Nova cidade-ponte
+New tower	Nova torre
+New spirit site	Novo lugar dos espíritos
+New mountain pass	Nova passagem na montanha
+New ship or steel bird	Novo navio ou pássaro de aço
+New mystery	Novo mistério
+New {}	[t]{} (novo)
+{} {} · CR {} · AC {} · {} HP	[t,t,n,n,n]{} · {} · ND {} · CA {} · {} PV
+{} Dragon Wyrmling	[k]Filhote de Dragão {}
+Young {} Dragon	[k]Dragão {} Jovem
+Adult {} Dragon	[k]Dragão {} Adulto
+Ancient {} Dragon	[k]Dragão {} Ancião
+Light	Leve
+Loading	Recarga
+Reach	Extensão
+Two-Handed	Duas mãos
+Up to 8 hours	Até 8 horas
+Up to 1 hour	Até 1 hora
+Up to 1 minute	Até 1 minuto
+Roper	Laçador
+Medusa	Medusa
+Solar	Solar
+Deva	Deva
+Planetar	Planetário
+Oni	Oni
+{} feet	[n]{1m} metros
+{} ft.	[n]{1m} m
+Str	For
+Dex	Des
+Con	Con
+Int	Int
+Wis	Sab
+Cha	Car
+AC	CA
+Close-up	De perto
+Ready-made	Prontos
+Before the session	Antes da sessão
+Secret check	Teste secreto
+Cunning Action	Ação Ardilosa
+Dash, Disengage or Hide as a Bonus Action.	Corra, desengaje ou se esconda como Ação Bônus.
+Once per turn, 2d6 extra damage with Advantage or when an ally is beside the target.	Uma vez por turno, 2d6 de dano extra com Vantagem ou quando um aliado está ao lado do alvo.
+Heal 20 Hit Points in total.	Cura 20 Pontos de Vida no total.
+Advantage against Frightened.	Vantagem contra Amedrontado.
+Add your Proficiency Bonus to Initiative.	Some seu Bônus de Proficiência à Iniciativa.
+Bite	Mordida
+javelins	azagaias
+Half-Orc	Meio-orc
+Half-Elf	Meio-elfo
+Ambush	Emboscada
+Loud	Alto
+Explorer	Explorador
+This world is empty.	Este mundo está vazio.
+Playing for everyone	Tocando para todos
+Click any number on your sheet and the site rolls it for you, with the bonus added.	Clique em qualquer número da sua ficha e o site rola por você, já com o bônus somado.
+Change {}	[t]Mudar: {}
+Open {}	[N]Abrir {}
+{}, here now	[N]{}, aqui agora
+{}, not here	[N]{}, não está aqui
+Playing for {}	[N]Tocando para {}
+Bring {} here	[N]Trazer {} para cá
+{}, starting in {}	[N,N]{}, começando em {}
+{} ({} of {} Hit Points)	[N,n,n]{} ({} de {} Pontos de Vida)
+{}, choose your own password	[N]{}, escolha a sua senha
+{} (level {})	[t,n]{} (nível {})
+{} (cantrip)	[t]{} (truque)
+{} (expert)	[t]{} (especialista)
+{} × {}	[t,n]{} × {}
+{} ({} check)	[t,t]{} (teste de {})
+{} ({} save)	[t,t]{} (salvaguarda de {})
+Attack with {}	[N]Atacar com {}
+{}, waits	[a]{}, espera
+Wants	Quer
+Afraid of	Tem medo de
+Near {}	[N]Perto de {}
+{}: {}, {}	[N,t,a]{}: {}, {}
+NPCs	NPCs

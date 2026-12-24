@@ -1,30 +1,22 @@
 {
   "name": "velha-era",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "description": "The Velha Era table: world map, campaigns, character sheets and live play",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "start": "node start.js",
+    "test": "node tests/run.js",
+    "publish-site": "node cloud/publish.js"
   },
-  "dependencies": {
-    "@3d-dice/dice-box-threejs": "^0.0.12",
-    "@pixi/react": "^9.0.0",
-    "@supabase/supabase-js": "^2.121.0",
-    "pixi.js": "^8.24.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-router": "^8.5.5"
+  "engines": {
+    "node": ">=22"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
-    "oxlint": "^1.98.0",
-    "typescript": "~7.1.2",
-    "vite": "^8.4.5"
+    "playwright": "1.63.0",
+    "wrangler": "^4.177.0",
+    "ws": "^8.18.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261217.1": true,
+    "esbuild@0.28.2": true
   }
 }

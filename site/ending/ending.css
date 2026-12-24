@@ -1,0 +1,4 @@
+.ending>small{color:var(--mute);font-size:16px}.ending .parch{width:min(620px,100%);text-align:left;animation:ending .7s both}.ending .parch .prose{font-size:20px}.ending details{width:min(620px,100%)}.ending summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:underline;color:var(--mute)}
+.ending .seats li{animation:ending .6s both}.ending .seats li:nth-child(1){animation-delay:.5s}.ending .seats li:nth-child(2){animation-delay:.75s}.ending .seats li:nth-child(3){animation-delay:1s}.ending .seats li:nth-child(n+4){animation-delay:1.25s}
+@keyframes ending{from{opacity:0;translate:0 14px}}
+@media(prefers-reduced-motion:reduce){.ending *{animation:none!important}}

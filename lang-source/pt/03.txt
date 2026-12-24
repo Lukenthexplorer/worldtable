@@ -1,0 +1,613 @@
+1498|Zumbi
+1499|Chefe goblin
+1500|Capanga goblin
+1501|Brutamontes
+1502|Pirata
+1503|Bandido
+1504|Plebeu
+1505|Espião
+1506|Sacerdote acólito
+1507|Guarda
+1508|Guerreiro de infantaria
+1509|Nobre
+1510|Rato gigante
+1511|Cultista
+1512|Javali
+1513|O que alguém precisa rolar para acertar você. Quanto mais alta, mais seguro.
+1514|Rolada quando uma luta começa. Quem tirar mais alto vai primeiro.
+1515|Até onde você pode andar no seu turno. Um quadrado tem 1,5 metro.
+1516|Seu treinamento. Já está somado a tudo em que você é treinado.
+1517|O que você percebe sem tentar. O mestre compara com o que está escondido.
+1518|Uma recompensa do mestre. Gaste para rolar um dado de novo.
+1519|O quanto a criatura é difícil. 1 é uma luta justa para quatro personagens de nível 1.
+1520|Empurrar, levantar e bater forte.
+1521|Ser rápido, silencioso e difícil de acertar.
+1522|Continuar de pé. Dá Pontos de Vida a você.
+1523|Lembrar e raciocinar.
+1524|Perceber as coisas e entender as pessoas.
+1525|Convencer as pessoas, ou assustá-las.
+1526|Ver, ouvir ou perceber algo.
+1527|Passar sem ser visto, ou se esconder.
+1528|Vasculhar um lugar, ou decifrar uma pista.
+1529|Escalar, saltar, nadar ou forçar uma porta.
+1530|Equilibrar-se, dar cambalhotas e cair bem.
+1531|Convencer alguém com honestidade.
+1532|Mentir ou blefar.
+1533|Ameaçar alguém.
+1534|Perceber se alguém está mentindo.
+1535|Roubar, bater uma carteira ou esconder algo na mão.
+1536|Dar primeiros socorros, ou ver o que alguém tem.
+1537|Seguir rastros e achar comida.
+1538|Acalmar ou guiar um animal.
+1539|Lembrar o passado.
+1540|Saber sobre plantas, animais e o clima.
+1541|Saber sobre deuses e ritos.
+1542|Saber sobre magia.
+1543|Cantar, atuar ou contar uma história.
+1544|Olhar em volta, escutar, perceber
+1545|Procurar ou decifrar algo
+1546|Escalar, saltar, nadar, forçar uma porta
+1547|Equilibrar-se, dar cambalhotas, cair bem
+1548|Convencer alguém com honestidade
+1549|Mentir ou blefar
+1550|Ameaçar alguém
+1551|Roubar, bater uma carteira, esconder algo na mão
+1552|Dar primeiros socorros
+1553|Seguir rastros, achar comida
+1554|Acalmar ou guiar um animal
+1555|Saber sobre deuses e ritos
+1556|Saber sobre forças estranhas
+1557|Apresentar-se para uma plateia
+1558|Acerte alguém. Você também pode agarrar ou empurrar.
+1559|Correr
+1560|Ande de novo até o seu Deslocamento.
+1561|Desengajar
+1562|Afaste-se sem que os inimigos ganhem um ataque de graça.
+1563|Ataques contra você têm Desvantagem até o seu próximo turno.
+1564|Dê a um amigo Vantagem na próxima tentativa.
+1565|Saia de vista e depois tire 15 ou mais em Furtividade.
+1566|Veja ou sinta algo, com um teste de Sabedoria.
+1567|Usar algo
+1568|Puxe uma alavanca, vire uma mesa, acenda uma corda.
+1569|Preparar
+1570|Diga um gatilho e aja quando ele acontecer.
+1571|Ninguém sabe o que fazer
+1572|Repita o que eles veem e cite duas ou três opções óbvias. “Vocês podem seguir os rastros, acordar o mineiro ou esperar a patrulha.”
+1573|Eles foram para onde eu não planejei
+1574|Vá atrás. Pegue a melhor cena que você preparou e coloque onde eles foram. Eles nunca vão saber.
+1575|Não sei a regra
+1576|Decida algo justo, diga em voz alta e continue jogando. Procure a regra depois da sessão.
+1577|Um jogador fala o tempo todo
+1578|“Guarda essa ideia. E você, o que está fazendo enquanto isso?” E chame um jogador quieto pelo nome.
+1579|Um jogador está calado
+1580|Faça uma pergunta fácil sobre o personagem, ou deixe a melhor perícia dele fazer diferença.
+1581|A rolagem falhou. E agora?
+1582|A história continua. Eles conseguem o que queriam a um custo, ou algo novo dá errado. Nunca tranque a história atrás de uma única rolagem.
+1583|A luta está difícil demais
+1584|Os inimigos podem fugir, fazer prisioneiros ou se distrair. Pode chegar ajuda. Se todos caírem, acordam capturados.
+1585|A luta está se arrastando
+1586|Encerre quando já estiver decidida. Os últimos inimigos se rendem ou fogem.
+1587|O grupo se separa
+1588|Alterne entre eles a cada poucos minutos e dê um motivo para se reencontrarem.
+1589|Alguém quer parar uma cena
+1590|Pare, sem perguntas. Pule adiante ou mude a cena.
+1591|Me deu um branco
+1592|Peça uma pausa de cinco minutos. Todo mestre faz isso.
+1593|Alguém que eles achavam ter ido embora está parado na porta.
+1594|Um sino começa a tocar, e não é hora disso.
+1595|A pessoa de quem eles precisam reconhece um deles.
+1596|A luz se apaga.
+1597|Alguém esteve aqui antes deles, e não faz muito tempo.
+1598|O caminho de volta está fechado.
+1599|Um estranho oferece exatamente a ajuda certa, barato demais.
+1600|Algo que é deles sumiu.
+1601|Duas pessoas que eles precisam agradar querem coisas opostas.
+1602|O tempo vira, e ficar do lado de fora deixa de ser uma opção.
+1603|Uma criança os está seguindo, e muito mal.
+1604|A coisa que vieram buscar é menor do que esperavam, e está morna.
+1621|quer chegar em casa antes de escurecer
+1622|quer que outra pessoa leve a culpa
+1623|quer notícias de um irmão desaparecido
+1624|quer receber antes
+1625|quer impressionar seu superior
+1626|quer que o grupo vá embora, logo
+1627|quer comprar algo que o grupo carrega
+1628|quer confessar algo a alguém
+1629|viu a pessoa que eles procuram
+1630|não é quem diz ser
+1631|pegou algo que não era seu
+1632|está sendo vigiada, e sabe disso
+1633|deve dinheiro a gente perigosa
+1634|já trabalhou para o outro lado
+1635|nunca termina uma frase
+1636|não para de polir uma moeda
+1637|ri quando fica nervosa
+1638|não olha ninguém nos olhos
+1639|fala com um cachorro que não está ouvindo
+1640|conta baixinho
+1641|fica perto demais das pessoas
+1642|responde perguntas com perguntas
+1643|Como começa?
+1644|Algo já está acontecendo: uma batida na porta, uma briga, um estranho que sabe um nome.
+1645|O que pode acontecer?
+1646|Duas ou três cenas, uma linha cada. Talvez nunca aconteçam, e tudo bem.
+1647|Quem eles encontram?
+1648|Um nome, o que a pessoa quer e um hábito.
+1649|O que eles podem descobrir?
+1650|Alguns segredos curtos que podem descobrir em qualquer lugar, com qualquer pessoa.
+1651|Que jogo é este?
+1652|Um de vocês é o mestre. Ele descreve o mundo e interpreta todos que vivem nele.
+1653|Cada um dos outros joga com um personagem e diz o que ele faz.
+1654|Quando algo pode dar errado, vocês rolam dados para descobrir.
+1655|Ninguém ganha. Vocês criam uma história juntos e veem até onde ela vai.
+1656|Como a conversa funciona
+1657|O mestre diz o que está acontecendo e pergunta: “O que você faz?”
+1658|Você responde com suas palavras: “Tento passar por ele sem fazer barulho.” Durante a sessão, você também pode escrever na parte de baixo do mapa, ou clicar em alguém para ver o que dá para fazer. Para apontar um lugar para todos, segure parado sobre ele por meio segundo.
+1659|Se puder falhar, você rola. O site mostra qual rolagem, ou o mestre pede uma. Se não puder falhar, simplesmente funciona.
+1660|O mestre diz o que acontece em seguida, e tudo recomeça.
+1661|Rolando dados
+1662|Quase toda rolagem é um d20, o dado de vinte lados, mais um número da sua ficha.
+1663|Você quer alcançar um alvo. 10 é fácil, 15 é médio e 20 é difícil.
+1664|Clique em qualquer número da ficha e o site rola com o bônus já somado. Clique em uma palavra, como Classe de Armadura, para ver o que significa.
+1665|Vantagem significa rolar dois d20 e ficar com o maior. Desvantagem significa ficar com o menor.
+1666|O que dizer quando você travar
+1667|“O que eu percebo neste lugar?”
+1668|“Meu personagem saberia algo sobre isto?”
+1669|“Quero proteger meu amigo. Quais são minhas opções?”
+1670|“Quero me balançar no lustre. O que eu rolaria?”
+1671|“Podemos parar um segundo?”
+1672|Seu turno em uma luta
+1673|Ande até o seu Deslocamento. Normalmente são 9 metros, ou 6 quadrados.
+1674|Faça uma ação. Quase sempre é um ataque: clique no inimigo no mapa, ou no botão dele ao lado de “O que você faz?”, e escolha Atacar.
+1675|Você pode dividir seu movimento, uma parte antes da ação e outra depois.
+1676|Você só tem uma Ação Bônus se algo na sua ficha der uma.
+1677|Se você se afastar de um inimigo ao seu lado, ele pode atacar você. Use Desengajar antes para evitar isso.
+1678|Atacando
+1679|Role para acertar: d20 mais seu bônus. Você precisa alcançar a Classe de Armadura do alvo.
+1680|Se acertar, role o dano. O inimigo perde essa quantidade de Pontos de Vida.
+1681|Um 20 no dado sempre acerta, e você rola os dados de dano duas vezes. Um 1 sempre erra.
+1682|Atirar com um inimigo bem ao seu lado tem Desvantagem.
+1683|Cair a 0 Pontos de Vida
+1684|Você cai inconsciente. Você não está morto.
+1685|A cada turno seu, role um d20 sem somar nada. 10 ou mais é um sucesso.
+1686|Com três sucessos você fica estável. Com três falhas seu personagem morre.
+1687|Um 20 acorda você com 1 Ponto de Vida. Um 1 conta como duas falhas.
+1688|Qualquer cura acorda você. Um amigo também pode dar primeiros socorros: Medicina, alvo 10.
+1689|Descansando
+1690|Um Descanso Curto leva uma hora. Gaste Dados de Vida para se curar.
+1691|Um Descanso Longo leva uma noite. Você recupera todos os Pontos de Vida.
+1692|O mestre começa um descanso para o grupo todo, em Mais e depois Descanso.
+1693|Magia neste mundo
+1694|A magia existe, mas quase todos acham que é lenda.
+1695|Só alguns personagens podem usá-la, e o mestre decide quais.
+1696|Se você puder, pergunte antes de lançar: “Quem pode ver isto, e o que essa pessoa pensaria?”
+1697|Se não puder, seu personagem provavelmente não acredita nela. Interprete o choque.
+1698|Como ser um bom companheiro de mesa
+1699|Dê ao seu personagem um motivo para ficar com o grupo.
+1700|Preste atenção nos turnos dos outros e reaja a eles.
+1701|Anote um nome, um lugar e uma pergunta a cada sessão.
+1702|Uma rolagem ruim muitas vezes cria a cena de que todos se lembram.
+1703|Você sempre pode conversar, fugir ou enganar para escapar. Nem toda luta precisa ser vencida.
+1704|O que o mestre faz
+1705|Descreva um lugar em três partes: o que eles veem, um outro sentido e uma coisa que possam tocar ou com quem possam falar.
+1706|Pergunte a um jogador pelo nome: “O que você faz?”
+1707|Decida se precisa de rolagem. O fácil simplesmente funciona. O impossível não, então ofereça outro caminho.
+1708|Diga o que acontece e passe a palavra a outra pessoa.
+1709|Quando um jogador faz uma ação
+1710|Um cartão mostra o que ele quer fazer e o que rolou. O ataque já é comparado com a armadura do inimigo, então você só aperta “Acerta” ou “Erra”.
+1711|Se não puder falhar, ou não puder dar certo, aperte “Sem rolagem, funciona” ou “Sem rolagem, falha” antes que ele role.
+1712|Escolha “Rolar contra” se alguém tentaria impedir, ou para escolher a dificuldade. Os jogadores não veem sua rolagem.
+1713|Fácil é 10, médio é 15 e difícil é 20.
+1714|Depois diga como termina, em uma ou duas frases. Se falharam, algo muda ou tem um custo.
+1715|Se todos agirem ao mesmo tempo, escolha “Um de cada vez” na barra do mapa, ou em Mais. Assim, só um jogador pode agir ou andar até passar a vez.
+1716|Antes da primeira sessão
+1717|Diga em duas frases sobre o que é a campanha.
+1718|Conte algumas coisas que todos neste mundo sabem.
+1719|Pergunte do que cada pessoa gosta e o que deve ficar fora do jogo.
+1720|Decida quem pode usar magia antes de alguém criar um personagem.
+1721|Dê ao grupo um motivo em comum para ficar junto.
+1722|Preparando uma sessão
+1723|Prepare situações, não um roteiro. Os jogadores vão para outro lado.
+1724|Escreva uma abertura forte em que algo já está acontecendo.
+1725|Liste algumas cenas que podem acontecer, uma linha cada.
+1726|Escreva alguns segredos que eles poderiam descobrir em qualquer lugar.
+1727|Pouco tempo? A abertura e os segredos bastam.
+1728|Montando uma luta
+1729|Comece com lutas fáceis. Personagens de nível 1 caem muito rápido.
+1730|Evite monstros com Desafio maior que o nível do grupo.
+1731|Use no máximo dois tipos de monstro por vez.
+1732|Dê à luta um objetivo além de matar, como impedir algo ou salvar alguém.
+1733|A página Luta da sua tela diz o quanto ela será difícil.
+1734|Conduzindo uma luta
+1735|Aperte “Começar uma luta”. O grupo já vem escolhido. Escolha contra quem lutam, ou adicione um inimigo da lista.
+1736|Todos rolam iniciativa, e o site organiza a ordem.
+1737|Diga de quem é o turno e quem vem depois.
+1738|No turno de um inimigo, faça-o andar até alguém e escolha quem ele ataca. O site faz as contas.
+1739|No turno de um iniciante, ofereça duas ou três opções.
+1740|Avise quando um inimigo estiver Sangrando, com metade dos Pontos de Vida ou menos.
+1741|Escondendo coisas dos jogadores
+1742|Os jogadores nunca recebem suas notas, as caixas roxas ou quem estiver marcado como “ainda não o conheceram”.
+1743|Use o botão na barra de cima quando os jogadores puderem ver a sua tela.
+1744|Um mapa pode ficar escuro até que o explorem. Está em “Sobre este mapa”.
+1745|Visão no Escuro
+1746|[n]Você enxerga no escuro até {1m} metros, em tons de cinza.
+1747|Um toque de magia
+1748|Seu povo também conhece um pouco de magia. Pergunte ao mestre se você tem.
+1749|Inspiração Heroica
+1750|Você a tem quando a caixa Inspiração da sua ficha diz Sim. Gaste para rolar um dado de novo. Ela volta depois de um Descanso Longo.
+1751|Bom em muitas coisas
+1752|Sentidos aguçados, nunca dorme
+1753|Quais elfos são o seu povo?
+1754|Elfo da floresta
+1755|Você é ligeiro. Seu Deslocamento é de 10,5 metros, já na sua ficha.
+1756|Alto elfo
+1758|Ancestralidade Feérica
+1759|Você tem Vantagem em salvaguardas contra ser Enfeitiçado.
+1760|Transe
+1761|Você não precisa dormir, e magia não pode fazer você dormir. Seu Descanso Longo leva 4 horas.
+1762|Resistente, conhece as pedras
+1763|Resiliência Anã
+1764|Você sofre metade do dano de veneno e tem Vantagem em salvaguardas contra ser Envenenado.
+1765|Tenacidade Anã
+1766|Você tem 1 Ponto de Vida a mais por nível. O primeiro já está na sua ficha. Quando subir de nível, some 1 aos Pontos de Vida extras.
+1767|Conhecimento das Pedras
+1768|Como Ação Bônus, tocando em pedra, você sente tudo que se move no chão a até 18 metros, por 10 minutos.
+1769|Difícil de parar
+1770|Onda de Adrenalina
+1771|Faça a ação Correr como Ação Bônus e ganhe Pontos de Vida Temporários iguais ao seu Bônus de Proficiência.
+1772|Resistência Implacável
+1773|Quando cairia a 0 Pontos de Vida sem morrer na hora, você fica com 1.
+1774|O povo do gelo
+1775|As regras do seu povo ainda não foram escritas, então você começa com os mesmos números de um humano. Pergunte ao mestre o que é diferente.
+1776|Pergunte ao mestre o que seu povo sabe fazer. Até lá, você usa as mesmas regras de um humano.
+1777|Pequeno e sortudo
+1778|Sorte
+1779|Quando tirar 1 no d20 de um teste, salvaguarda ou ataque, role de novo e use o número novo.
+1780|Bravura
+1781|Você tem Vantagem em salvaguardas contra ficar Amedrontado.
+1782|Agilidade Halfling
+1783|Você pode passar pelo espaço de qualquer um maior que você, mas não parar ali.
+1784|Furtividade Natural
+1785|Você pode se esconder atrás de alguém maior que você.
+1786|Pequeno e esperto
+1787|Astúcia Gnômica
+1788|Você tem Vantagem em salvaguardas de Inteligência, Sabedoria e Carisma.
+1789|Gigantes na família
+1790|Que gigantes há na sua família?
+1791|Resistência da Pedra
+1792|Quando sofrer dano, use sua Reação para rolar 1d12, some seu modificador de Constituição e reduza o dano nesse valor.
+1793|Pedra
+1794|Queimadura do Fogo
+1795|Quando acertar e causar dano, cause mais 1d10 de dano de Fogo.
+1796|Fogo
+1797|Arrepio do Gelo
+1798|Quando acertar e causar dano, cause mais 1d6 de dano de Frio, e o alvo fica 3 metros mais lento até o começo do seu próximo turno.
+1799|Gelo
+1800|Tombo da Colina
+1801|Quando acertar e causar dano a alguém de tamanho Grande ou menor, você pode deixá-lo Caído.
+1802|Colina
+1803|Trovão da Tempestade
+1804|Quando alguém a até 18 metros ferir você, use sua Reação para causar 1d8 de dano de Trovão nele.
+1805|Passeio da Nuvem
+1806|Como Ação Bônus, suma e apareça a até 9 metros, em um lugar vazio que possa ver.
+1807|Nuvem
+1808|Porte Poderoso
+1809|Você tem Vantagem em testes para se soltar quando agarrado e carrega tanto quanto alguém um tamanho maior.
+1810|Sopra fogo, ou pior
+1811|O que você sopra?
+1812|Frio
+1813|Relâmpago
+1814|Ácido
+1815|Veneno
+1816|Sopro
+1817|No lugar de um dos seus ataques, sopre em todos em um Cone de 4,5 metros ou uma Linha de 9 metros. Eles fazem uma salvaguarda de Destreza contra 8 + seu modificador de Constituição + seu Bônus de Proficiência, e sofrem 1d10 de dano de {}, ou metade se passarem.
+1818|Resistência a Dano
+1819|Você sofre metade do dano de {}.
+1820|Chifres e um segredo antigo
+1821|O que quase não machuca você?
+1822|Legado Ínfero
+1823|Você sofre metade do dano de Fogo.
+1824|Você sofre metade do dano Necrótico.
+1825|Necrótico
+1826|Você sofre metade do dano de Veneno.
+1827|Sentidos Aguçados
+1828|Você é treinado em {}. Já está nos números.
+1829|Soldado
+1830|Um tipo de jogo
+1831|Atacante Selvagem
+1832|Uma vez em cada turno seu, ao acertar com uma arma, role os dados de dano duas vezes e use o melhor resultado.
+1833|Flechas
+1834|Kit de Curandeiro
+1835|10 usos. Cada uso estabiliza alguém com 0 Pontos de Vida, sem rolagem.
+1836|Jogo de mesa
+1837|Roupas de viajante
+1838|Criminoso
+1839|Ferramentas de Ladrão
+1840|Alerta
+1841|Seu Bônus de Proficiência já está somado à Iniciativa. Quando uma luta começa, você pode trocar de lugar na ordem com um amigo que aceite.
+1842|Pé de cabra
+1843|Bolsa
+1844|Você conhece a Maestria escrita ao lado da sua arma. Peça ao mestre para explicá-la quando o básico já estiver fácil.
+1845|Eu fico na frente
+1846|Bom com todas as armas e difícil de ferir. O mais fácil de jogar.
+1847|Pesada e barulhenta: Desvantagem em Furtividade
+1848|Kit de Explorador de Masmorras
+1849|Corda, tochas, comida, um cantil
+1850|Fique entre seus amigos e o perigo, e use a espada grande.
+1851|Retomar o Fôlego
+1852|Como Ação Bônus, recupere 1d10 + 1 Pontos de Vida. Um uso volta depois de um Descanso Curto, e todos depois de um Descanso Longo.
+1853|Defesa
+1854|Sua armadura protege um pouco mais. O +1 já está na sua Classe de Armadura.
+1855|Maestria em Arma
+1856|Eu acho outro caminho
+1857|Quieto, rápido e esperto. Um bom golpe na hora certa.
+1858|Armadura de couro
+1859|Kit de Assaltante
+1860|Corda, uma lanterna, bolinhas de metal, comida
+1861|Ataque o inimigo que estiver ao lado de um amigo. É aí que o Ataque Furtivo funciona.
+1862|Ataque Furtivo
+1863|Uma vez por turno, some 1d6 de dano ao acertar com uma arma de acuidade ou à distância se tiver Vantagem ou se um amigo estiver a até 1,5 metro do alvo. Não funciona se você tiver Desvantagem.
+1864|Especialização
+1865|Você é duas vezes mais treinado em Furtividade e Prestidigitação. Já está nos números.
+1866|Gíria de Ladrão
+1867|Você conhece os sinais secretos e a gíria do submundo.
+1868|Eu bato até parar de se mexer
+1869|Aguenta pancada e devolve. Simples e barulhento.
+1870|Defesa sem Armadura (Bárbaro)
+1871|Kit de Aventureiro
+1872|Saco de dormir, corda, tochas, comida
+1873|Comece sua primeira luta dizendo “Entro em fúria.”
+1874|Fúria
+1875|Como Ação Bônus, sem armadura pesada: você sofre metade do dano de cortes, perfurações e pancadas, causa mais 2 de dano com ataques de Força e tem Vantagem em testes e salvaguardas de Força. Dura até o fim do seu próximo turno e continua enquanto você seguir atacando. Um uso volta depois de um Descanso Curto, e todos depois de um Descanso Longo.
+1876|Defesa sem Armadura
+1877|Você é difícil de ferir mesmo sem armadura. Já está na sua Classe de Armadura.
+1878|Minhas mãos bastam
+1879|Rápido, luta sem armas. Um pouco mais difícil de jogar.
+1880|Defesa sem Armadura (Monge)
+1881|Ataque e depois use sua Ação Bônus para golpear de novo com as mãos.
+1882|Artes Marciais
+1883|Você luta com Destreza, e suas mãos causam 1d6. Como Ação Bônus, pode dar mais um golpe desarmado.
+1884|Criar um personagem
+1885|Pronomes
+1886|ela/dela, ele/dele, elu/delu
+1887|Idade
+1888|27, mas parece mais velho
+1889|Hábito
+1890|Cantarola quando fica nervoso
+1891|Vive dizendo
+1892|“Isso é problema de amanhã.”
+1893|Sempre carrega
+1894|A chave de uma casa que pegou fogo
+1895|As pessoas notam
+1896|Nunca tira as luvas
+1897|Golpe desarmado
+1898|De novo como Ação Bônus
+1899|Comum
+1900|Tem medo de:
+1901|Se importa com:
+1902|Nunca mais obedecer a uma ordem em que não acredito
+1903|Congelar sozinho
+1904|Os três soldados que deixei para trás
+1905|Descobrir quem me entregou
+1906|Portas trancadas
+1907|Minha irmã mais nova, que acha que eu vendo livros
+1908|Ver o mar uma vez antes de morrer
+1909|Meu próprio temperamento
+1910|O velho que me criou
+1911|Encontrar o professor que desapareceu
+1912|Ser comum
+1913|Os outros da casa da montanha
+1915|Quem é você?
+1916|Seu nome e seu rosto
+1917|Qual é a sua história?
+1918|Em que mais você é bom?
+1919|Conheça seu personagem
+1920|· pergunte antes ao mestre
+1921|Escolha a frase que mais parece com você. Dá para mudar tudo depois.
+1922|Quer usar magia? Neste mundo quase todos acham que ela não existe, e só o mestre pode dá-la a você. Fale com ele antes de escolher.
+1923|Seu nome
+1924|Digite um nome para continuar
+1925|Sugerir um nome
+1926|Mais tipos
+1927|Pergunte antes ao mestre
+1928|Mudar sua aparência
+1929|Criar sua própria aparência
+1930|Sua própria criação
+1931|Mostrar todos
+1932|O que você é?
+1933|Como você é?
+1934|Escolha rosto, cabelo, roupas, armas e cores.
+1935|Ou escolha alguém pronto:
+1936|Depois você pode transformar sua própria imagem em sprite, em Sprites.
+1937|Uma coisa que você quer
+1938|Descobrir quem nos entregou
+1939|Do que você tem medo?
+1940|Ficar preso no escuro de novo
+1941|Quem é importante para você?
+1942|Minha irmã Ilse. Ela acha que eu morri
+1943|Mais sobre você
+1944|Responda as que quiser, uma linha cada. O mestre vê as respostas e pode criar cenas em torno delas.
+1945|[t]Como {}, você já sabe:
+1946|Seu povo também deu isto a você:
+1947|[n]Faltam {}.
+1948|Escolha mais quatro. {}
+1949|[a,a]{}, {}, nível 1
+1950|Pontos de Vida.
+1951|O quanto você aguenta. Com 0 você cai.
+1952|Classe de Armadura.
+1953|O que um inimigo precisa rolar para acertar você.
+1954|Some isto a um d20 para acertar. Depois role {} de dano.
+1955|Você não precisa decorar nada disso. Durante o jogo, seus números estão a um clique.
+1956|Fazer um para mim
+1957|Ficha em branco
+1958|Avançar
+1959|Sou eu
+1960|[n]Passo {} de 5
+1961|Corpo
+1964|Povo lagarto
+1965|Ogro
+1967|Criança
+1968|Pelagem
+1969|Mediano
+1970|Magro
+1971|Forte
+1972|Pesada
+1973|Forma
+1974|Uniforme
+1975|Ombros largos
+1976|Cintura fina
+1977|Barriga redonda
+1978|Altura
+1979|Curto
+1980|Um pouco baixo
+1981|Um pouco alto
+1982|Alto
+1983|Orelhas
+1984|Como o próprio povo
+1985|Rodada
+1986|Pontudo
+1987|Longo
+1988|Caídas
+1989|Raposa
+1990|Coelho
+1991|Chifres
+1992|Curvos
+1993|Para trás
+1994|Carneiro
+1995|Touro
+1996|Um
+1997|Um quebrado
+1998|Galhada
+1999|Cauda
+2000|Lagarto
+2001|Rosto
+2002|Olhos
+2003|Estreitos
+2004|Afiados
+2005|Cansados
+2006|Fechados
+2007|Cor dos olhos
+2008|Um olho diferente
+2009|Olhos brilhantes
+2010|Cílios
+2011|Liso
+2012|Sobrancelhas
+2013|Finas
+2014|Grossas
+2015|Bravas
+2016|Preocupadas
+2017|Uma erguida
+2018|Unidas
+2019|Boca
+2020|Escondido
+2021|Sorriso
+2022|Sorrisão
+2023|Sorriso de lado
+2024|Reto
+2025|Cara fechada
+2026|Lábios cheios
+2027|Presas
+2028|Lábios
+2029|Nariz
+2030|Grande
+2031|Vermelho
+2032|Sardas
+2033|Bochechas
+2034|Rosadas
+2035|Cicatrizes
+2036|Sobre o olho
+2037|Bochecha
+2038|Atravessando o nariz
+2039|Cruz
+2040|Marcas de garra
+2041|Queimadura
+2042|Tatuagens e pintura facial
+2043|Listras
+2044|Faixa
+2045|Em volta dos olhos
+2046|Testa
+2047|Queixo
+2048|Lágrimas
+2049|Pontos
+2050|Metade do rosto
+2051|Espiral
+2052|Pintura
+2053|Óculos e máscaras
+2054|Nada
+2055|Óculos
+2056|Óculos escuros
+2057|Monóculo
+2058|Tapa-olho
+2059|Tapa-olho no outro olho
+2060|Óculos de proteção
+2061|Venda
+2062|Máscara de ladrão
+2063|Máscara de pano
+2064|Véu no rosto
+2065|Meia máscara
+2066|Máscara de demônio
+2067|Máscara de osso
+2068|Óculos ou máscara
+2069|Brincos
+2070|Pontinhos
+2071|Só um
+2072|Argolas
+2073|Pingentes
+2074|Repartido
+2075|Penteado para trás
+2076|Espetado
+2077|Cacheado
+2079|Ficando careca
+2080|Chanel
+2081|Ondulado
+2082|Muito longo
+2083|Selvagem
+2084|Rabo de cavalo
+2085|Rabo de cavalo alto
+2086|Maria-chiquinha
+2087|Coque
+2088|Dois coques
+2089|Coque alto
+2090|Duas tranças
+2091|Trança lateral
+2092|Coroa de tranças
+2094|Moicano
+2095|Lado raspado
+2096|Uma mecha colorida
+2097|Sobre a testa
+2098|Nada a mais
+2099|Para o lado
+2100|Sobre um olho
+2101|Uma mecha
+2102|Barba
+2103|Barba por fazer
+2104|Bigode
+2105|Bigode enrolado
+2106|Cavanhaque
+2107|Barba no queixo
+2108|Costeletas
+2109|Bifurcada
+2110|Trançada
+2111|Roupas e armadura
+2112|Túnica
+2113|Camisa
+2114|Sem mangas
+2115|Colete
+2116|Jaqueta
+2117|Transpassada
+2118|Gibão
+2119|Macacão
+2120|Avental
+2121|Casaco
+2122|Casaco longo
+2124|Manto
+2125|Manto abotoado
+2126|Vestido
+2127|Vestido de gala
+2128|Peles
+2129|Trapos
+2130|Peito nu
+2131|Penas
+2132|Armadura acolchoada
+2133|Tabardo
+2134|Armadura de placas

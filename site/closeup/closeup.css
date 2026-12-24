@@ -1,0 +1,3 @@
+/* the players' close-up view lies where the view from above is drawn, and only while a map is open */
+#closeup{position:absolute;inset:0;width:100%;height:100%;display:none}
+body.closeup.inmap:not(.mbuild) #closeup{display:block}body.closeup.inmap:not(.mbuild) #gl{visibility:hidden}

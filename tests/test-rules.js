@@ -1,0 +1,13 @@
+const R=require('../site/rules.js'),a=require('assert');
+let c={classes:[{name:'Rogue',lv:3}],ab:[10,17,14,12,13,8],skills:{Stealth:2,Perception:1},armor:'Leather'},k=R.calcPC(c);
+a.deepEqual([k.pb,k.hp,k.ac,k.skills.Stealth,k.passive,k.saves[1],k.slots.length],[2,8+2+2*(5+2),14,7,13,5,0]);
+c={classes:[{name:'Fighter',lv:1},{name:'Wizard',lv:5},{name:'Paladin',lv:3}],ab:[16,8,12,18,10,10],armor:'Plate',shield:true,exhaustion:2};k=R.calcPC(c);
+a.deepEqual([k.level,k.pb,k.ac,k.speed,k.down],[9,4,20,20,4]);a.deepEqual(k.slots,[4,3,3,1]);a.equal(k.cast[0].dc,16);
+k=R.calcPC({classes:[{name:'Warlock',lv:5}],ab:[8,14,12,10,10,18],over:{ac:19}});a.deepEqual(k.pact,{n:2,lv:3});a.equal(k.ac,19);
+k=R.calcPC({classes:[{name:'Paladin',lv:1}],ab:[]});a.deepEqual(k.slots,[2]);
+k=R.calcPC({classes:[{name:'Fighter',lv:1}],ab:[16,8,10,10,10,10],armor:'Half plate'});a.equal(k.ac,14);
+k=R.calcPC({classes:[{name:'Fighter',lv:1}],ab:[16,18,10,10,10,10],armor:'Scale mail'});a.equal(k.ac,16);
+a.deepEqual([0,4,5,9,17,30].map(R.crBonus),[2,2,3,4,6,9]);
+a.equal(R.rollDice('2d6 + 3',()=>.99).total,15);a.equal(R.rollDice('1d8-1',()=>0).total,0);a.equal(R.rollDice('abc'),null);a.equal(R.rollDice('8d6',()=>0).total,8);
+a.equal(R.calcAttack({}, {m:[1,3,0,0,0,0],pb:2},{kind:'f',dmg:'1d8'}).hit,5);
+R.calcPC({});R.calcNPC({});console.log('rules ok');

@@ -1,0 +1,272 @@
+2759|Salvaguardas não encontradas
+2760|Confira se conjura como conjurador completo ou parcial
+2775|Trovejante
+2776|Radiante
+2777|Psíquico
+2778|Energia
+2779|Acerto
+2780|Dano
+2781|Nota
+2782|O nome não foi encontrado.
+2783|O site não conhece a classe “{}”, então defina o Dado de Vida e a conjuração.
+2784|A classe não foi encontrada.
+2785|O nível não foi encontrado, então está 1.
+2786|Confira como os níveis se dividem entre as classes.
+2787|{} diz {} com um modificador de {}. Fiquei com {}.
+2788|Nenhum valor encontrado para {}, então está 10.
+2789|[a,n,n]{} é {} na ficha e {} aqui.
+2790|A Classe de Armadura não foi encontrada.
+2791|Os Pontos de Vida não foram encontrados, então foram calculados: {}.
+2792|{} é {}{}, {} aqui. A ficha diz {}, {}.
+2793|Da ficha
+2794|Esta magia não está
+2795|Estas magias não estão
+2796|[n]e mais {}
+2797|[t,a,a]{} na lista do site, então só o nome aparece: {}{}.
+2798|armadura leve
+2799|armadura média
+2800|armadura pesada
+2801|Peso
+2802|Personalidade
+2803|Ideais
+2804|Vínculos
+2805|Defeitos
+2806|Aliados
+2807|Experiência
+2808|Esta ficha tem mais texto do que um personagem comporta, então os textos mais longos foram encurtados.
+2809|Título da campanha
+2810|O nome do seu mundo sobre as montanhas
+2811|Toda história começa com um único passo.
+2812|Relembra como foi a última sessão
+2813|Escreva aqui o que aconteceu na última sessão.
+2814|A jornada
+2815|Uma linha cruza o mapa até o destino deles
+2816|O caminho à frente
+2817|Depois de muitos dias na estrada, eles chegam.
+2818|O vilão fala
+2819|Um salão escuro, uma ameaça e relâmpagos
+2820|Então, vocês chegaram até aqui.
+2821|Vocês não vão além daqui!
+2822|Um monstro aparece
+2823|O chão treme e um dragão pousa
+2824|O chão estremece.
+2825|Desastre
+2826|Uma cidade tranquila, depois uma explosão
+2827|Em um instante, tudo mudou.
+2828|Um sonho estranho
+2829|Uma batida de coração, uma voz e o gelo
+2830|Você fecha os olhos, e o frio entra.
+2831|Algo sob o gelo está chamando.
+2832|Abra a porta.
+2833|Vitória
+2834|Os heróis comemoram e o mestre agradece
+2835|Vazia
+2836|Começar do nada
+2837|A tomada. Arraste um personagem para posicioná-lo, ou use as setas do teclado.
+2838|Passar para os jogadores
+2839|Prévia
+2840|Pequenos filmes para seus jogadores. Faça um aqui, e ele passa em todas as telas quando você mandar. Até lá, só você pode ver.
+2841|Fazer uma nova
+2842|Escolha uma para começar e depois mude o que quiser
+2843|Nome, só você vê
+2844|Quem assiste
+2845|Ver a prévia inteira
+2846|[n,n,t]{} de {} {} no site agora.
+2847|Nenhum jogador tem um link para isto ainda.
+2848|Todas as cutscenes
+2849|, espera
+2850|Adicionar uma tomada
+2851|Prévia a partir daqui
+2852|Mover para antes
+2853|Mover para depois
+2854|Copiar tomada
+2855|Excluir tomada
+2856|Excluir cutscene
+2857|Tomadas
+2858|O grupo todo
+2859|Personagem excluído
+2860|Narrador
+2861|Escolher
+2862|De
+2863|Nenhum lugar
+2864|Onde o grupo está
+2865|Os jogadores veem o ponto no mapa, mas não o nome, a menos que você o escreva abaixo.
+2866|Escolher outra imagem
+2867|Hora
+2868|Entrada
+2869|Depois
+2870|No final
+2871|Olha para
+2872|Nome que os jogadores veem
+2873|Sem nome
+2874|Os jogadores não conheceram este personagem, então o nome aparece como ??? a menos que você escreva um.
+2875|Tirar desta tomada
+2876|Arraste-os na imagem para posicioná-los.
+2877|Adicionar alguém ou algo
+2878|Personagens e coisas
+2879|Título grande
+2880|Linha menor embaixo
+2881|Quem fala
+2882|Gritando
+2883|Diz
+2884|Adicionar uma fala
+2885|Câmera
+2886|Música
+2887|Como a tomada começa
+2888|Dura pelo menos (segundos)
+2889|Automático
+2890|Esperar no final até eu continuar
+2891|Efeito
+2892|Em
+2893|O meio
+2894|Quando
+2895|Remover este efeito
+2896|Adicionar um efeito
+2897|Suas notas para esta tomada, só você vê
+2898|O que ler em voz alta, o que perguntar aos jogadores
+2899|Aperte para mudar
+2900|Palavras
+2901|Câmera e música
+2902|Esse arquivo não é uma imagem que este navegador consiga abrir.
+2903|Esta cutscene não tem espaço para outra imagem. Coloque em uma cutscene nova.
+2904|Escolher um lugar
+2905|Sua própria imagem
+2906|Animais e monstros
+2907|Construções, navios e coisas
+2908|Adicionar à tomada
+2909|Nova cutscene
+2910|Tomada excluída.
+2911|Cutscene excluída.
+2912|Inventor
+2913|Guerreiro orc
+2914|Xamã orc
+2915|Dançarino das lâminas elfo
+2916|Defensor anão
+2917|Espadachim
+2918|Farlands e os Arhto-Keim
+2919|Caçador arhto-keim
+2920|Ancião arhto-keim
+2921|Guerreiro do clã
+2922|Coletora do clã
+2923|Carcereiro de Helland
+2924|Infantaria pesada arhto-keim
+2925|Mineiro arhto-keim
+2926|Estudioso arhto-keim
+2927|Mestre construtor arhto-keim
+2928|Guarda de Helland
+2929|Oficial de Helland
+2930|Prisioneiro
+2931|Prisioneiro orc
+2932|Prisioneiro elfo
+2933|Mineiro anão
+2934|Colono da fronteira
+2935|Guarda da companhia de mineração
+2937|Rei Theod, o Rei Pássaro
+2938|Herdeiro real, o conquistador
+2939|Herdeiro real, o aviador
+2940|Herdeiro real, o explorador
+2941|Herdeiro real, o reformador
+2942|Herdeiro real, o comerciante
+2943|Herdeiro real, o inventor
+2944|Soldado imperial
+2945|Guarda real imperial
+2946|Oficial imperial
+2947|Engenheiro imperial
+2948|Piloto de Pássaro de Aço
+2949|Mago da corte
+2950|Inspetor da academia
+2951|Estudioso de Longbridge
+2952|Estudante de Longbridge
+2953|Nobre de Isteros
+2954|Operário de fábrica
+2956|Marinheiro valiriano
+2957|Capitão de navio
+2958|Almirante
+2959|Fuzileiro valiriano
+2960|Capitão pirata
+2961|Nobre valiriano
+2962|Mercador
+2963|Espião valiriano
+2964|Espião capturado
+2965|Estivador
+2966|Pescador
+2967|Zul Vahra e Veld-Thar
+2968|Guerreiro de Zul Vahra
+2969|Caçadora de Zul Vahra
+2970|Sacerdote do templo
+2971|Nobre ekchos
+2972|Aldeão da selva
+2973|Caçador de relíquias
+2974|Caçador do povo lagarto
+2975|Xamã do povo lagarto
+2976|Guerreiro do clã de Veld-Thar
+2977|Vidente de Veld-Thar
+2978|Caçador de Veld-Thar
+2979|Monge da Cordilheira
+2980|Aldeão da Cordilheira
+2981|Aldeão
+2982|Aldeão idoso
+2983|Atendente de taverna
+2984|Ferreiro
+2985|Sacerdote
+2986|Médico da peste
+2987|Mendigo
+2988|Guarda da cidade
+2989|Músico viajante
+2990|Vilões e inimigos
+2991|Arqueiro bandido
+2992|Chefe dos bandidos
+2993|Líder do culto
+2994|Cavaleiro negro
+2995|Cavaleiro do gelo
+2996|Necromante
+2997|Arqueiro goblin
+2998|Chefe goblin
+2999|Soldado hobgoblin
+3000|Saqueador orc
+3001|Troll do gelo
+3002|Guarda esqueleto
+3003|Arqueiro esqueleto
+3004|Esqueleto congelado
+3006|Mineiro congelado
+3007|Vampiro
+3008|Você foi desconectado. Entre de novo para continuar.
+3009|Você abriu o mundo em várias outras abas. Feche algumas e recarregue esta página.
+3010|Tentativas demais. Espere um minuto e recarregue a página.
+3011|Esse link não funciona mais. Entre com seu nome de usuário e senha.
+3012|Não é possível chegar ao mundo agora. Verifique sua conexão e recarregue a página.
+3013|Não encontrado
+3014|Não está pronto
+3017|[n]Use pelo menos {} caracteres.
+3018|Essa é fácil demais de adivinhar. Tente três ou quatro palavras juntas.
+3019|Não é possível chegar ao mundo agora. Verifique sua conexão e tente de novo.
+3020|Use de 2 a 24 letras ou números no nome de usuário.
+3021|A senha atual não está certa.
+3022|Escolha uma senha diferente da que você recebeu.
+3023|Outra pessoa já tem esse nome de usuário.
+3024|Você foi desconectado. Recarregue a página e entre de novo.
+3025|Entre para visitar o mundo
+3026|Abrindo o portão
+3027|Senha
+3028|O mestre cria as contas. Se você não tem uma, ou esqueceu a senha, fale com ele.
+3029|Escolha sua própria senha
+3030|Salvar e entrar
+3031|Pelo menos 8 caracteres. Só você vai saber.
+3032|A partir de agora você entra com estes dados. Guarde seu link particular em um lugar seguro: se esquecer a senha, ele deixa você entrar de novo para escolher outra.
+3033|Mais tarde
+3034|Digite seu nome de usuário.
+3035|Digite sua senha.
+3036|Esse nome de usuário e essa senha não combinam.
+3037|Principal
+3038|Início
+3039|Menu
+3040|Buscar qualquer pessoa ou lugar
+3041|Refazer
+3042|Esconde notas, segredos e NPCs não conhecidos enquanto os jogadores podem ver sua tela
+3043|Mapa do mundo. Arraste para mover, role ou use dois dedos para o zoom. Todos os grupos e lugares também estão em Personagens e Lore.
+3044|Mapa com personagens. Clique em um personagem e depois em um quadrado para andar até lá, ou use as setas do teclado.
+3045|Aproximar
+3046|Afastar
+3047|Mapa inteiro
+3048|O grupo
+3049|Guardião das histórias

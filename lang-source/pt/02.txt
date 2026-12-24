@@ -1,0 +1,638 @@
+850|Afastar devagar
+851|Deslizar para a esquerda
+852|Deslizar para a direita
+853|Fechar em quem está falando
+854|Fechar no primeiro personagem
+855|Já está lá
+856|Entra andando pela esquerda
+857|Entra andando pela direita
+858|Vem de longe
+859|Desce do céu
+860|Sobe do chão
+861|Aparece devagar
+862|Aparece em um clarão
+863|Fica em pé
+864|Continua andando
+865|Flutua
+866|Treme
+867|Cai no final
+868|Está derrotado no chão
+869|Fica
+870|Sai pela esquerda
+871|Sai pela direita
+872|Sai voando
+873|Desaparece aos poucos
+874|Os jogadores
+875|Esquerda
+876|Direita
+877|Para longe
+878|Gigantesco
+879|O chão treme
+880|Clarão forte
+881|Um raio cai
+882|Rugido
+883|Explosão
+884|Explosão de éter
+885|Explosão mágica
+886|Pilar de fogo
+887|Fogo no chão
+888|Estacas de gelo
+889|Corte de espada
+890|Garras
+891|Ferimento
+892|Luz de cura
+893|Bênção
+894|Escudo mágico
+895|Teleporte
+896|Escuridão
+897|Fumaça
+898|Batida de coração
+899|Ponto de exclamação
+900|Um sino toca
+901|No começo
+902|No meio
+903|Perto do fim
+904|Surgir do preto
+905|Direto
+906|Surgir do branco
+907|Círculo se abrindo
+908|Cortina deslizante
+909|Igual à anterior
+910|Silêncio
+911|Calma
+912|Encanto
+913|Na estrada
+914|Triste
+915|Tensão
+916|Batalha
+917|Terror
+918|Triunfo
+919|Planície congelada
+920|Fortaleza de Helland
+921|Celas da prisão
+922|Caverna
+923|Caverna de gelo
+924|Montanhas dos dragões
+925|Templo na selva
+926|Praça da cidade
+927|Capital imperial
+928|Porto aéreo
+929|Porto
+930|Mar aberto
+931|No convés
+932|Acima das nuvens
+933|Acampamento à noite
+934|Taverna
+935|Sala do trono
+936|Salão do vilão
+937|Masmorra
+938|Laboratório de éter
+939|Biblioteca
+940|Ruínas antigas
+941|Portal
+942|Campo de batalha
+943|Cidade em chamas
+944|Cemitério
+945|Sonho
+946|Tela preta
+947|Cutscene
+948|Ligar o som
+949|Som desligado
+950|Só você vê isto:
+951|Prévia, só na sua tela
+952|Passando para
+953|Terminar
+954|Continuar
+955|Continuar
+956|Pausar
+957|Próxima tomada
+958|Fechar prévia
+959|Encerrar para todos
+960|[n,n]Tomada {} de {}
+961|O mestre pausou
+962|A cutscene acabou.
+963|Suas últimas mudanças ainda não foram salvas. Verifique sua conexão e tente de novo.
+964|A cutscene não pôde começar. Tente de novo.
+965|Abrindo as cutscenes…
+966|O editor de cutscenes não carregou. Verifique sua conexão e abra esta página de novo.
+967|Cutscene sem nome
+968|Passar agora
+969|[N,a]Para {}, {}
+970|Você ainda não fez nenhuma cutscene.
+971|Editar ou fazer cutscenes
+972|Fazer uma cutscene
+973|Passar uma cutscene
+974|Móveis
+975|Para
+976|Saída
+977|Para o mapa do mundo
+978|O mestre pausou os movimentos.
+979|Chegue mais perto da porta primeiro.
+980|Está trancada.
+981|Tem alguém parado na porta.
+982|Você ainda não pode ir por aí.
+983|Não funcionou.
+984|Portas e decorações de parede vão em uma parede.
+985|Novo mapa
+986|Nenhum mapa ainda. Faça uma praça ou uma masmorra e traga um grupo.
+987|Mapas para explorar
+988|Cidades, masmorras e salas por onde os personagens andam. Abra um, clique em um personagem e depois clique aonde ele deve ir.
+989|Ainda fora do mapa do mundo
+990|[n,n,a]{} × {} quadrados · {}{}
+991|Nada para explorar ainda.
+992|Novo mapa aqui
+993|Mapas aqui
+994|Terminar construção
+995|Trazer um grupo
+996|Trazer um grupo…
+997|Selecionar
+998|Piso
+999|Paredes
+1000|Portas
+1001|Coisas
+1002|Pessoas
+1003|Apagar
+1004|Arraste qualquer coisa para mover. Clique para ver as opções.
+1005|Arraste para olhar em volta. Role ou use dois dedos para o zoom.
+1006|Pincel
+1007|Caixa
+1008|Preencher
+1009|Como pintar
+1010|Sala
+1011|Linha
+1012|Como construir
+1013|Arraste uma caixa para construir uma sala.
+1014|Arraste para desenhar uma parede.
+1015|Piso de dentro: {}
+1016|Clique em uma parede para adicionar porta, janela, tocha ou estandarte.
+1017|Moradores
+1018|Seus personagens
+1019|Pessoas de passagem, sem ficha
+1020|Clique em um quadrado que leva a outro mapa. Depois escolha para onde vai.
+1021|Clique no quadrado onde os grupos chegam.
+1022|Remove paredes, portas e coisas. O piso fica.
+1023|Revelar
+1024|Cobrir
+1025|Pincel de neblina
+1026|Revelar tudo
+1027|Cobrir tudo
+1028|Com isto ligado, os jogadores só veem o que seus personagens já alcançaram.
+1029|Escuro até ser explorado
+1030|Definir onde os grupos chegam
+1031|Claro durante a construção
+1032|Construtor de mapas
+1033|Coisa neste mapa
+1034|O que os jogadores encontram ao clicar
+1035|Armadilhas, tesouro escondido
+1036|Na parede
+1037|Trancada enquanto os segredos estão escondidos
+1038|Leva para
+1039|O mapa do mundo
+1040|Placa
+1041|Adicionar o caminho de volta
+1042|Fora do mapa do mundo
+1043|Onde fica
+1044|Clima
+1045|O que os jogadores sabem
+1046|Armadilhas, planos, quem está esperando
+1047|no mapa do mundo
+1048|Quem está aqui
+1049|Mudar o tamanho
+1050|Fazer uma cópia deste mapa
+1051|Excluir mapa
+1052|Largura
+1053|Altura
+1054|Um quadrado tem 1,5 metro. O terreno novo entra à direita e embaixo.
+1055|Estranho
+1056|[n,n]de {} PV · CA {}
+1057|, Iniciativa
+1058|Rolar iniciativa
+1059|[n]{} para acertar
+1060|Luta
+1061|Condições{}
+1062|Novo turno
+1063|Andando
+1064|Andou
+1065|[n,a]de {1m} metros neste turno. {2}
+1066|Clique em um quadrado ou use as setas do teclado.
+1067|Abrir ficha
+1068|Passeia por perto
+1069|Nome neste mapa
+1070|Adicionar outro
+1071|Tirar deste mapa
+1072|Levar o grupo para lá
+1073|Ir para lá
+1074|Abrir aquele mapa
+1075|Abrir o mapa do mundo
+1076|Ficar
+1077|{} não pode mais entrar. O personagem continua guardado.
+1078|Link copiado. Guarde só para você.
+1079|Copie o link marcado.
+1080|Excluído.
+1081|Um caminho de volta foi adicionado onde os grupos chegam em {}. Mova-o de lá se quiser.
+1082|{} foi tirado deste mapa.
+1083|[n,n]O mapa agora tem {} por {} quadrados.
+1084|Esta é a cópia.
+1085|o mapa
+1086|{} foi excluído. Os personagens continuam.
+1087|Fazer um diferente
+1088|Praça do mercado, cripta antiga
+1089|Que tipo de lugar
+1090|Quadrados de largura
+1091|Quadrados de altura
+1092|Criar mapa
+1094|Navio no mar
+1095|Ponte sobre um abismo
+1096|Acampamento de bandidos
+1097|Arena
+1098|Bosque dos espíritos
+1099|Caverna de gelo
+1100|Vila depois de um ataque
+1101|Castelo
+1102|Esgotos
+1103|Fábrica de éter
+1104|Nenhum jogador ainda. Crie uma conta para cada um e envie o nome de usuário e a senha.
+1105|aqui agora
+1106|ainda não entrou
+1107|entra com um link particular antigo
+1108|ainda não consegue entrar
+1109|Copiar o convite
+1110|Nome de usuário
+1111|Primeira senha
+1112|Envie para {}. Cada um escolhe a própria senha quando entra pela primeira vez. Esta só aparece agora.
+1113|Nome de usuário:
+1114|Tirar
+1115|Nenhum personagem ainda. O jogador pode criar um depois de entrar, ou você pode dar um.
+1116|Sim, criar uma senha nova
+1117|Manter a antiga
+1118|Nova senha
+1119|Criar nome de usuário e senha
+1120|Remover de vez
+1121|Manter
+1122|Remover jogador
+1123|Dar um personagem para {}
+1124|Dar um personagem…
+1125|Grupo de {}
+1126|Sem grupo
+1127|Adicionar um jogador
+1128|Nome de usuário, para entrar
+1129|Sem grupo ainda
+1130|Criar conta
+1131|Seu próprio nome de usuário e senha estão na
+1132|página Conta
+1133|Escolha uma melhor abaixo
+1134|Mude
+1135|Sua senha é fácil de adivinhar, e qualquer um que encontrar este endereço pode tentar.
+1136|antes de compartilhar o site.
+1137|Mestre
+1138|Você entrou com seu link particular. Escolha um nome de usuário e uma senha para entrar como todo mundo.
+1139|Você entrou com um link particular. Peça ao mestre um nome de usuário e uma senha.
+1140|Você entra como
+1141|Sair
+1142|Crie sua conta de mestre
+1143|Mudar sua senha
+1144|Senha atual
+1145|[n]Nova senha, com pelo menos {} caracteres
+1146|Salvar
+1147|Depois disso, seus outros aparelhos terão que entrar de novo.
+1148|Copiar link
+1149|Seu novo link particular
+1150|Guarde este link em um lugar seguro agora. Ele só aparece uma vez, e o antigo não funciona mais.
+1151|Sua senha
+1152|Seu link particular
+1153|Este é o seu caminho de volta se esquecer a senha. Quem tiver o link pode ver e mudar tudo, então guarde só para você. Se outra pessoa pode ter visto, crie um novo.
+1154|Criar um novo link particular
+1155|Conta
+1156|Alguém já usa esse nome de usuário. Tente outro.
+1157|Sem conexão agora. Tente de novo daqui a pouco.
+1158|Digite sua senha primeiro.
+1159|Essa senha não está certa.
+1160|Tentativas demais. Espere alguns minutos e tente de novo.
+1161|Não funcionou. Seu link antigo ainda funciona.
+1162|Digite o nome do jogador.
+1163|O nome de usuário precisa de 2 a 24 letras ou números, sem espaços.
+1164|Sua senha foi salva.
+1165|Conta e como sair
+1167|{} {}/ Nome de usuário: {} Senha: {} Você escolhe sua própria senha na primeira vez que entrar.
+1168|Convite copiado. Envie só para esse jogador.
+1169|Copie a senha marcada.
+1172|Trazer
+1173|Viajar
+1174|{} partiu para {}.
+1179|Um herói
+1180|[n]Agora no nível {}
+1181|Você agora carrega
+1182|[N]{} agora carrega
+1183|Lugar desconhecido
+1184|Som
+1185|Efeitos
+1186|Menos
+1187|Página de abertura
+1188|Voltar à mesa
+1189|Sente-se à mesa
+1190|Boas-vindas, {}
+1191|A mesa está pronta
+1192|Abrindo o mundo
+1194|Da última vez
+1195|A primeira página ainda está em branco. Ela se enche conforme vocês jogam.
+1196|A história até aqui
+1197|[n,n]{} de {} pontos de vida
+1198|não está aqui
+1199|Sem jogador ainda
+1200|Seu personagem
+1201|Cada jogador conta a história de um personagem. O seu vem primeiro.
+1202|Ir para a mesa
+1203|Sentar à mesa
+1204|Leva poucos minutos, e você pode mudar tudo depois.
+1205|[n]A sessão {} está sendo jogada agora.
+1206|[n]O mestre abriu a sessão {}.
+1207|Nenhuma sessão aberta agora. Quando o mestre abrir uma, esta página leva você até lá.
+1208|[n]Classe de Armadura {}
+1209|Abrir minha ficha
+1210|Seus companheiros
+1211|Todos que eu conheço
+1212|Fazer o primeiro grupo
+1213|A mesa
+1214|Uma campanha começa com um grupo de personagens.
+1215|Campanha
+1216|[n]Voltar à sessão {}
+1217|[n]Sala de espera da sessão {}
+1218|Adicionar o primeiro personagem
+1219|Está sendo jogada agora.
+1220|Os jogadores estão se sentando à mesa.
+1221|Nenhum jogador pode entrar ainda. Mesmo assim, você pode começar para testar tudo.
+1222|um mapa novo
+1223|Você pode mudar isso na sala de espera.
+1224|Você traz seus jogadores na sala de espera.
+1225|Começa em {}. {}
+1226|Uma sessão precisa de pelo menos um personagem no grupo.
+1227|Seu plano para a próxima vez. Só você vê isto.
+1228|Onde começa? O que eles encontram? Quem quer algo deles?
+1229|Novo personagem
+1230|O grupo
+1231|Campanha inteira
+1232|Contar a cena
+1233|O que essa pessoa diz?
+1234|O que acontece?
+1235|O que eles veem, ouvem ou cheiram?
+1236|Alguém que eles não conheceram
+1237|Seu plano para esta noite
+1238|Passar uma cutscene no lugar
+1239|Leia também em voz alta. Aparece na tela de cada jogador como uma página da história.
+1240|A neve cai na estrada vazia. Lá longe, uma janela está acesa.
+1241|Quem está falando?
+1242|Você, o narrador
+1243|Adicionar à história desta sessão
+1244|Mostrar aos jogadores
+1245|Alguém
+1246|Perceber algo
+1247|Procurar pistas
+1248|Esgueirar-se ou se esconder
+1249|Convencer alguém
+1250|Mentir para alguém
+1251|Assustar alguém
+1252|Perceber se alguém está mentindo
+1253|Escalar, saltar ou nadar
+1254|Equilibrar-se ou dar cambalhotas
+1255|Bater uma carteira
+1256|Saber sobre magia
+1257|Lembrar o passado
+1258|Saber sobre os deuses
+1259|Saber sobre a natureza
+1260|Achar comida ou rastros
+1261|Ajudar os feridos
+1262|Acalmar um animal
+1263|Fazer uma apresentação
+1264|Fácil
+1265|Difícil
+1266|Muito difícil
+1267|Fazer algo
+1268|Resistir a algo
+1269|Aguentar firme ou empurrar de volta
+1270|Esquivar
+1271|Aguentar veneno ou dor
+1272|Enxergar através de uma ilusão
+1273|Resistir ao medo ou ao encanto
+1274|Resistir a uma possessão
+1275|Outra coisa
+1276|[t]{} pura
+1277|Quem age primeiro
+1278|[N]Ataque: {}
+1279|Atacar com {}
+1280|Pedir uma rolagem
+1281|Só peça quando falhar também for interessante. Senão, simplesmente funciona.
+1282|Eu decido
+1283|Algo ou um amigo ajuda (vantagem)
+1284|Algo atrapalha (desvantagem)
+1285|O que eles estão tentando fazer?
+1286|Quem rola?
+1287|Quão difícil é? Só você vê isto.
+1288|Algo ajuda ou atrapalha?
+1289|Por quê? Os jogadores leem isto. Pode deixar em branco.
+1290|O guarda vira a lanterna na sua direção.
+1291|Pedir a rolagem
+1292|Escolha quem rola.
+1293|[N]Dano: {}
+1294|Persuadir {}
+1295|Assustar {}
+1296|Mentir para {}
+1297|Está mentindo?
+1298|Descobrir se {} está mentindo
+1299|Roubar de {}
+1300|Cuidar de {}
+1301|[N]Acalmar {}
+1302|[N]Revistar {}
+1303|Agarrar ou empurrar {}
+1304|Olhar de perto: {}
+1305|Passar escondido por {}
+1306|[N,N]Atacar {} com {}
+1307|Sem rolagem
+1308|Você pode fazer isto no seu turno.
+1309|Olhar de perto
+1310|Revistar
+1311|Usar
+1312|Forçar ou quebrar
+1313|Abrir fechadura ou desarmar armadilha
+1314|Esconder-se atrás
+1315|Outra coisa…
+1316|Ir até lá
+1317|Para acertar
+1318|Alguém que você não conhece
+1319|Você
+1320|Caído
+1321|[n]a {1m} metros
+1322|Primeiro você precisa de um personagem neste grupo. Peça ao mestre para adicionar o seu.
+1323|Procurar aqui
+1324|Pontos de vida e condições
+1325|Conversar
+1326|Cuidar dos ferimentos
+1327|Perceber como se sente
+1328|Chegue mais perto primeiro
+1329|Atacar
+1330|Está caído
+1331|Domar ou espantar
+1332|Falar
+1333|Tentar algo
+1334|Ainda não é seu turno.
+1335|Isso não chegou ao mestre. Tente de novo.
+1337|A história começa
+1338|Começar
+1339|Já li em voz alta. Começar
+1340|Guardar para todos
+1341|Na tela de cada jogador
+1342|Fechar
+1343|para {}
+1344|Descontar
+1345|Cai
+1346|Descontar dos Pontos de Vida.
+1347|Dispensar
+1348|Ainda de pé
+1349|[n,a]{} de dano{}
+1350|Suficiente até para algo difícil (20).
+1351|Suficiente para médio (15), não para difícil (20).
+1352|Suficiente para fácil (10), não para médio (15).
+1353|Não basta, nem para algo fácil (10).
+1354|Acerta
+1355|Funciona
+1356|Rolando…
+1357|Suficiente para acertar
+1358|Não basta para acertar
+1359|[N]{} vence
+1360|[t,N]Rolar {} para {}
+1361|Quem é?
+1362|Rolar contra
+1363|Não funciona
+1364|Erra
+1365|Falha
+1366|Ou nenhuma rolagem:
+1367|Rolar por eles
+1368|Outra pessoa
+1369|Responder como {}
+1370|Perguntar como
+1371|Inimigo
+1372|[n]{1m} metros
+1373|Mais…
+1374|Deixa para lá
+1375|Você já agiu neste turno. Encerre o turno quando quiser.
+1376|Toque em
+1377|Clique em
+1378|[t]{} alguém ou algo no mapa para agir.
+1379|O que você faz?
+1380|Contar ao mestre
+1381|Você ainda não tem um personagem neste grupo.
+1382|Peça ao mestre para adicionar o seu, ou crie um agora.
+1383|Um acerto crítico!
+1384|Acertou!
+1385|O dobro dos dados de dano.
+1386|Agora veja quanto dói.
+1387|Rolar dano dobrado
+1388|Rolar dano
+1389|Espere o seu turno
+1390|[a,a]Um d20 {} {}
+1391|Um d20
+1392|{}. Quanto mais alto, melhor.
+1393|Fazer outra coisa
+1394|O mestre está decidindo o que acontece.
+1395|quem você clicou
+1396|[N]Para {}
+1397|Enviar ao mestre
+1398|Detalhes para o mestre. Pode deixar em branco.
+1399|atrás dos barris, antes que o guarda se vire
+1400|Escreva acima, ou só diga em voz alta. O mestre escolhe a rolagem.
+1401|Escreva primeiro o que você faz.
+1402|Armadura de {}
+1403|Contra a armadura
+1404|Quem está sendo atacado?
+1405|Quem está tentando impedir?
+1406|[n,n]({} de {} Pontos de Vida)
+1407|O que essa pessoa rola?
+1408|Usar a Classe de Armadura
+1409|Ninguém ali? Escolha a dificuldade
+1410|Os jogadores não veem isto.
+1411|Acerta.
+1412|Erra.
+1413|Funciona.
+1414|Não funciona.
+1415|[a,n,a,n]{} {} contra {} {}
+1416|Gaste Dados de Vida para se curar.
+1417|Você está com a saúde cheia.
+1418|O grupo está descansando
+1419|[n,n]{} de {} Pontos de Vida
+1420|, rolado duas vezes, ficando com o maior
+1421|, rolado duas vezes, ficando com o menor
+1422|O mestre pede uma rolagem para {}
+1423|{}{}. Quanto mais alto, melhor.
+1424|[n]É preciso {} ou mais
+1425|Você decide quanto basta
+1426|Basta
+1427|Não basta
+1428|Esperando
+1429|Funciona, mas…
+1430|Não funciona, e…
+1431|Agora conte o que acontece.
+1432|Um de cada vez
+1433|Começar uma luta
+1434|Andando: {}
+1435|Encerrar o descanso
+1436|Ajuda
+1437|Esta sessão
+1438|Este mapa
+1439|Som e imagem
+1440|O que posso fazer?
+1441|De cima
+1442|Ler de novo
+1443|Minha ficha
+1444|Meus companheiros
+1445|Pessoas deste mundo
+1446|Dificuldade
+1447|Eu uso isto: {}
+1448|Eu falo com {}.
+1449|[a,n]{} perde {} Pontos de Vida.
+1450|Como exatamente você faz isso?
+1451|Gelo
+1452|Brasa
+1453|Musgo
+1454|Violeta
+1455|Osso
+1456|Sombra
+1457|Rosa
+1458|[a,a]{} dados{}
+1459|[a,n]{}, descartado {}
+1460|[n,a]{} natural{}
+1461|Só você vê isto
+1462|[n], {} escolhidos
+1463|[n,a]Adicionar um d{}{}
+1464|Diminuir o bônus
+1465|Aumentar o bônus
+1466|Rolar {}{}
+1467|Todos veem
+1468|Só eu
+1469|Quem vê minhas rolagens
+1470|As rolagens aparecem aqui para a mesa toda.
+1471|só você
+1472|[t]Dados: {}
+1473|Som ligado
+1474|Bônus
+1475|Cor dos meus dados
+1476|Não entendi essa rolagem.
+1477|Vá um pouco mais devagar e role de novo.
+1478|Dados
+1479|Lobo
+1480|Aranha-lobo gigante
+1481|Rato
+1482|Urso-polar
+1483|Urso-pardo
+1484|Pantera
+1485|Crocodilo
+1486|Mamute
+1487|Cervo
+1488|Polvo gigante
+1489|Armadura animada
+1490|Caranguejo
+1491|Sapo
+1492|Corvo
+1493|Mastim
+1494|Gato
+1495|Cavalo de montaria
+1496|Cabra
+1497|Esqueleto

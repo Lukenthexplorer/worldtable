@@ -1,0 +1,619 @@
+2135|Cor principal
+2136|Segunda cor
+2137|Calça ou saia
+2138|Estampa
+2139|Faixas
+2140|Xadrez
+2141|Duas metades
+2142|Borda
+2143|Faixa na cintura
+2144|Mangas
+2145|Pernas
+2146|Calça
+2147|Bermuda
+2148|Saia
+2150|Calçados
+2151|Botas
+2152|Botas altas
+2153|Botas de pele
+2154|Botas de metal
+2155|Sandálias
+2156|Descalço
+2157|Mãos
+2158|Nuas
+2159|Luvas
+2160|Braçadeiras
+2161|Ataduras
+2162|Brilhantes
+2163|Extras
+2164|Na cabeça
+2165|Tiara de pano
+2166|Bandana
+2167|Lenço na cabeça
+2168|Véu
+2169|Boina
+2170|Chapéu de pele
+2171|Chapéu de palha
+2172|Tricórnio
+2173|Cartola
+2174|Chapéu de mago
+2175|Chapéu de bruxa
+2176|Turbante
+2177|Diadema
+2178|Coroa
+2179|Coroa de penas
+2180|Flores
+2181|Folhas
+2182|Elmo fechado
+2183|Elmo com penacho
+2184|Elmo com asas
+2185|Elmo com chifres
+2186|Elmo largo
+2187|Crânio
+2188|Pele de lobo
+2189|Máscara da peste
+2190|Chapéu
+2191|Detalhes do chapéu
+2192|No pescoço
+2193|Cachecol
+2194|Cachecol longo
+2195|Gola de pele
+2196|Rufo
+2197|Colar
+2198|Amuleto
+2199|Contas
+2200|Corrente de ouro
+2201|Pescoço
+2202|Ombros
+2203|Uma placa
+2204|Placas
+2205|Placas grandes
+2206|Camadas
+2207|Espinhos
+2208|Crânios
+2209|Cinto
+2210|Corda
+2211|Bolsinhas
+2212|Correntes
+2213|Cruzado no peito
+2214|Capa
+2215|Sobre um ombro
+2216|Rasgada
+2217|Com borda de pele
+2218|Seu símbolo
+2219|Aparece no peito, na capa e no escudo.
+2220|Estrela
+2221|Sol
+2222|Lua
+2223|Diamante
+2224|Coração
+2225|Chama
+2226|Gota
+2227|Árvore
+2228|Olho
+2229|Asas
+2230|Flecha
+2231|Um amigo no ombro
+2232|Ninguém
+2233|Coruja
+2234|Papagaio
+2235|Camundongo
+2236|Cobra
+2237|Dragãozinho
+2238|Animal
+2239|Mão direita
+2240|Espada
+2242|Sabre
+2243|Machado
+2244|Martelo
+2245|Picareta de guerra
+2246|Foice
+2247|Gancho
+2248|Arco
+2249|Besta
+2250|Cajado
+2251|Cajado real
+2252|Varinha
+2253|Orbe
+2254|Livro
+2255|Pergaminho
+2256|Poção
+2257|Bomba
+2258|Tocha
+2259|Lanterna
+2260|Alaúde
+2261|Flauta
+2262|Leque
+2263|Bandeira
+2264|Flor
+2265|Caneca
+2266|Chave
+2267|Bengala
+2268|Picareta
+2269|Chave inglesa
+2270|Feita de
+2271|Aço
+2272|Aço preto
+2273|Bronze
+2274|Aço vermelho
+2275|Aço verde
+2276|Escudo
+2277|Borda do escudo
+2278|Mão esquerda
+2279|Nas costas
+2280|Mochila
+2281|Saco de dormir
+2282|Cesto
+2283|Aljava
+2284|Duas espadas
+2285|Asas de penas
+2286|Asas de couro
+2287|Criar uma aparência
+2288|As imagens não carregaram. Verifique sua conexão, depois feche e abra de novo.
+2289|navegador antigo
+2290|Automático
+2291|Qualquer cor
+2292|{}, qualquer cor
+2293|Qualquer
+2294|Começar de alguém
+2295|Escolha uma pessoa pronta e depois mude o que quiser nela.
+2296|Aparência de {}
+2297|sua aparência
+2298|Parado
+2299|Andar
+2300|Começo
+2301|[N]Aparência de {}
+2302|A aparência nunca muda seus números, então escolha o que gostar.
+2303|Fechar sem salvar
+2304|Como o personagem está agora
+2305|Virar à esquerda
+2306|Virar à direita
+2307|O que faz
+2308|Me surpreenda
+2309|Sortear esta página
+2310|Partes
+2311|Usar esta aparência
+2312|Salvando…
+2313|{} tem uma aparência nova.
+2314|Você já tem 12 sprites. Exclua um em Sprites e salve de novo.
+2315|Esta aparência tem detalhes demais para salvar. Tire algumas coisas e tente de novo.
+2316|Este navegador é antigo demais para salvar uma aparência. Tente outro.
+2317|A aparência não foi salva. Tente de novo.
+2318|Abrindo…
+2319|Escolha cabelo, rosto, roupas, armas e cores.
+2320|Criar a aparência…
+2321|Treino
+2322|{}, então você fica com {}
+2323|Você tirou {}
+2324|As chaves
+2325|Tentar alcançá-las
+2326|Eu me estico para pegar as chaves entre as grades
+2327|A porta
+2328|Forçar a porta
+2329|Eu jogo meu peso contra a porta
+2330|A mulher
+2331|O guarda
+2332|Persuadir
+2333|Assustar
+2334|Mentir
+2335|Você acorda sobre a pedra fria. Uma tocha queima na parede do fundo e, embaixo dela, há um molho de chaves pendurado, quase ao alcance. Uma mulher no canto observa você.
+2336|“Você acordou”, diz ela. “O guarda volta logo.”
+2337|[t]{} uma destas coisas: as chaves, a porta ou a mulher. Ou escreva o que quiser. Não existe resposta certa.
+2338|“Eu observo esse guarda há um mês”, ela sussurra. “Eu fico de vigia. Vai, agora.”
+2339|Conversar não precisa de rolagem. E agora ela está ajudando, então você terá Vantagem: role dois d20 e fique com o maior.
+2340|“{}.” Isso pode dar errado, então você precisa de uma rolagem: {}.
+2341|dois d20, fique com o maior,
+2342|Você rola {} e soma {}, que é {}. O mestre escolheu 10, porque isto é fácil. Se alcançar 10, funciona.
+2343|Funciona. A velha fechadura cede com um estalo baixo, e a porta se abre.
+2344|Funciona, mas não em silêncio. A fechadura quebra como um trovão, e em algum lugar uma cadeira se arrasta.
+2345|Funciona. As chaves estão na sua mão antes que alguém ouça qualquer coisa, e a fechadura gira.
+2346|Funciona, mas não em silêncio. As chaves batem nas pedras, e em algum lugar uma cadeira se arrasta.
+2347|Um guarda aparece na luz e para. Ele está tão surpreso quanto você.
+2348|Um sucesso faz a história andar. Uma falha também, quase sempre de um jeito que ninguém planejou.
+2349|Você falhou na rolagem e a porta se abriu mesmo assim, mas agora há problemas. Uma rolagem ruim muda a história. Ela não a interrompe.
+2350|Ele olha para a porta e depois para você. É jovem, e também não queria estar aqui.
+2351|Conversar é um caminho de verdade. Isto é mais difícil, então o mestre escolhe 15. Você soma {}, {}.
+2352|“Vai”, diz ele, e vira as costas. “Eu estava dormindo. Nunca vi vocês.”
+2353|Você passou por uma luta sem um único golpe. O mestre pode trazer este guarda de volta um dia, e ele vai se lembrar de você.
+2354|“Se eu deixar vocês irem, me colocam aí dentro no lugar”, diz ele. Ele estende a mão. “Então eu também vou. E você vai fazer nós dois passarmos pelo muro.”
+2355|Você não alcançou o número, e a história andou mesmo assim. Você saiu, mas agora deve algo a alguém. Um bom mestre nunca diz “nada acontece”.
+2356|Eu aperto a mão dele
+2357|Todos rolam iniciativa, e você é o primeiro.
+2358|A mulher agarra a manga do guarda. “Agora!”
+2359|É o seu turno. Você pode andar e fazer uma ação.
+2360|Ela usou a ação dela para Ajudar você, então você tem Vantagem: role dois d20 e fique com o maior.
+2361|Para acertar, role um d20 e some {}. A Classe de Armadura do guarda é 12, então você precisa de 12 ou mais.
+2362|, com os dados rolados duas vezes
+2363|Agora role o dano: {}{}. O guarda perde essa quantidade de Pontos de Vida.
+2364|Seu golpe ressoa nas grades.
+2365|Errar acontece com todo mundo. Seu turno acabou, então agora o guarda age.
+2366|Continuar
+2367|{} de dano. O guarda cai de joelhos e solta a espada.
+2368|“Chega”, diz ele. “Peguem as chaves. Vão.”
+2369|Com 0 Pontos de Vida, um inimigo está fora. O mestre decide se isso significa morto, desacordado ou rendido.
+2370|{} de dano.
+2371|Agora ele está sangrando, e mais lento.
+2372|Ele cambaleia, mas continua de pé.
+2373|Com metade dos Pontos de Vida ou menos, um inimigo está Sangrando. Significa que você está vencendo.
+2374|Ele ainda tem Pontos de Vida. Agora é o turno dele.
+2375|O guarda ataca você. Ele rola {} + 3 = {}.
+2376|[n,n]Isso alcança sua Classe de Armadura, {}. Você sofre {} de dano.
+2377|[n]Sua Classe de Armadura é {}, então ele erra.
+2378|Você está com 0 Pontos de Vida. Em uma sessão de verdade, você cairia e rolaria um d20 a cada turno para resistir enquanto seus amigos vêm ajudar. Isto é um treino, então você se levanta.
+2379|A Classe de Armadura é o que os outros precisam rolar para acertar você. Quanto mais alta, mais seguro.
+2380|Levantar-se
+2381|Meu turno de novo
+2382|Vocês três escapam para o corredor. O guarda não para de olhar para trás.
+2383|O corredor está vazio, e o ar frio cheira a neve. “Eu vou com você”, diz a mulher. “Eu nunca disse meu nome.”
+2384|É aqui que o mestre pararia por hoje.
+2385|O jogo é só isso.
+2386|Você clicou em alguém, ou escreveu o que seu personagem faz.
+2387|Você só rolou quando algo podia dar errado.
+2388|Você alcançou um número para ter sucesso, e não alcançá-lo só teria mudado a história.
+2389|Fazer
+2390|Estou pronto
+2391|Jogar de novo
+2392|Treino. Nada aqui é salvo, e não faz parte da sua campanha.
+2393|A sessão começa. Três jogadores olham para você, e ninguém diz nada.
+2394|“Então… o que vocês querem fazer?”
+2395|Eles ainda não sabem, porque não estão vendo nada. Dê algo a eles primeiro.
+2396|“A neve entra por baixo da porta. Alguém lá fora está batendo, devagar. Mira, você é quem está mais perto. O que você faz?”
+2397|Você deu algo para ver, algo acontecendo e uma pessoa para responder. É um começo forte.
+2398|Ler em voz alta duas páginas sobre a história do mundo
+2399|Guarde a história para quando perguntarem. Comece com algo acontecendo agora.
+2400|Mira diz: “Eu abro a porta.” Ela não está trancada, e nada a segura.
+2401|Pedir uma rolagem de Força
+2402|Não tem como falhar de verdade, então uma rolagem só atrasa vocês.
+2403|“Ela se abre. Há um velho no degrau, e nenhuma pegada atrás dele.”
+2404|O fácil simplesmente funciona. Diga o que acontece, e deixe interessante.
+2405|“Tem certeza?”
+2406|Isso deixa os jogadores com medo de fazer qualquer coisa. Guarde para o perigo de verdade.
+2407|Tom diz: “Quero saber se ele está mentindo.”
+2408|Pedir Intuição, e pensar: 15, porque ele mente bem
+2409|Pode falhar, e isso importa, então é uma rolagem. 10 é fácil, 15 é médio e 20 é difícil. Guarde o número para você.
+2410|“Sim, ele está mentindo.”
+2411|A decisão é sua, mas este é um bom momento para os dados, porque ele pode se safar.
+2412|“Você não tem como saber.”
+2413|Os jogadores gostam quando o personagem é bom em algo. Deixe-o tentar.
+2414|Tom tira 6. Ele falha.
+2415|“Nada acontece. Próximo.”
+2416|Uma falha em que nada acontece é um beco sem saída. Dê algo a eles, mesmo que não seja o que queriam.
+2417|“Você não consegue saber. Mas ele percebeu você encarando, e agora está recuando.”
+2418|A rolagem falhou e a história andou mesmo assim. Esse é o truque de toda rolagem ruim.
+2419|Deixá-lo rolar até conseguir
+2420|Aí os dados deixam de significar algo. Uma rolagem, um resultado.
+2421|Leo não diz nada há dez minutos.
+2422|Deixá-lo em paz
+2423|Talvez ele esteja bem, mas muitas vezes só está esperando uma brecha. Abra uma.
+2424|“Leo, qual é o seu problema?”
+2425|Ele vai ficar mais quieto depois disso.
+2426|“Leo, você cresceu por aqui. Já viu este homem antes?”
+2427|Você perguntou pelo nome, sobre algo que só ele pode responder. Ele pode inventar, e agora a história também é dele.
+2428|Eles correm para o porto. Você preparou a floresta.
+2429|“Vocês não podem ir para lá.”
+2430|Eles vão sentir as paredes. A história também é deles.
+2431|Ir atrás deles e colocar sua melhor cena da floresta no porto
+2432|Eles nunca vão saber. É por isso que você prepara cenas, não um caminho.
+2433|Parar a sessão e preparar o porto
+2434|Você já tem o que precisa. Se quiser um minuto, peça uma pausa curta.
+2435|Está tarde. O velho está em um barco com o mapa deles na mão.
+2436|Continuar até resolver
+2437|As pessoas estão cansadas, e você perderia o melhor momento da noite.
+2438|“A corda cai na água. E é aí que paramos.”
+2439|Todos vão voltar na semana que vem. Anote como terminou, e pronto.
+2440|Explicar o que teria acontecido
+2441|Nunca conte. Você vai querer usar isso da próxima vez.
+2442|Você consegue
+2443|Mostre algo acontecendo e pergunte a uma pessoa: “O que você faz?”
+2444|O fácil funciona. Role só quando puder falhar e isso importar.
+2445|Uma rolagem que falha também faz a história andar.
+2446|Siga os jogadores e pare no melhor momento.
+2447|Sim.
+2448|Tente outra.
+2449|[n,n]Mesa de treino, {} de {}
+2450|Ordem dos turnos
+2451|Como jogar
+2452|Comece a sessão primeiro. Depois você pode começar uma luta no mapa.
+2453|Comece a sessão primeiro.
+2454|Uma luta já é um de cada vez. Escolha “Encerrar luta” para parar.
+2455|Coloque o grupo no mapa primeiro.
+2456|Escolha pelo menos um inimigo primeiro.
+2457|Escolha pelo menos dois que estejam na luta.
+2458|Todos podem agir a qualquer momento de novo.
+2459|A luta acabou.
+2460|Não é mais o seu turno.
+2461|Um 20! Você acorda com 1 Ponto de Vida.
+2462|Uma salvaguarda contra a morte por turno. Espere seu próximo turno.
+2463|Esperando {} rolar iniciativa
+2464|Uma luta começa!
+2465|[n]Rodada {}
+2466|Algo que você não vê está se movendo
+2467|Você é o próximo.
+2468|Pense na sua jogada
+2469|[N]Turno de {}
+2470|A seguir: {}
+2471|[N]Adicionar {}
+2472|Parar turnos
+2473|Encerrar luta
+2474|o inimigo
+2475|{} caiu. Vá até lá e dê primeiros socorros: role Medicina, e 10 ou mais estabiliza.
+2476|Você está muito ferido. Use Desengajar e depois se afaste.
+2477|Você está muito ferido. Fique atrás de algo, ou use Esquivar.
+2478|Diga ao mestre que você usa Retomar o Fôlego, para recuperar Pontos de Vida. É uma Ação Bônus, então você ainda pode atacar.
+2479|{} está bem ao seu lado. Ataque com {}.
+2480|Ande até {} e ataque com {}.
+2481|Atire em {} com {}.
+2482|Corra em direção a {}.
+2483|Atirar com um inimigo ao seu lado tem Desvantagem. Use outra coisa, ou use Desengajar e recue antes.
+2484|Ajude um amigo: fique ao lado do inimigo dele, e o próximo ataque dele terá Vantagem.
+2485|Use o ambiente. Vire uma mesa, apague a luz, feche uma porta. Pergunte ao mestre o que aconteceria.
+2486|Você está estável
+2487|Você está inconsciente, mas não vai morrer disso. Qualquer cura acorda você.
+2488|É aqui que termina
+2489|Três falhas. Converse com o mestre sobre o que acontece agora.
+2490|Rolar para resistir
+2491|Você caiu, mas não morreu
+2492|Role um d20. 10 ou mais é um sucesso. Com três sucessos você fica estável, com três falhas você morre. Uma cura acorda você.
+2493|Sucessos:
+2494|de 3 · Falhas:
+2495|de 3
+2496|Role para ver a rapidez da sua reação. Quem tirar mais alto vai primeiro.
+2497|Encerrar meu turno
+2498|Me ajude a escolher
+2499|Seu turno
+2500|Seu turno.
+2501|Diga o que você faz. Quando terminar, passe a vez.
+2502|[t]{} um inimigo no mapa e escolha Atacar. Chegue ao lado dele antes, a menos que você atire ou arremesse. Para qualquer outra coisa, escreva na parte de baixo.
+2503|Role o primeiro botão para acertar. Se o mestre disser que acerta, role o segundo para o dano.
+2504|Andar
+2505|[t,n,n]{} um quadrado. {2m} de {3m} metros andados.
+2506|Fazer uma coisa
+2507|Não sei o que fazer
+2508|Outras coisas que posso fazer
+2509|Não há ataque na ficha. Diga o que a criatura faz e passe para o próximo turno.
+2510|Rolar o dano de {}
+2511|Atacar de novo
+2512|{} contra Classe de Armadura {}.
+2513|Escolha quem será atacado.
+2514|Está longe demais para atacar. Faça a criatura andar, ou arraste você mesmo.
+2515|Ela não alcança ninguém neste turno. Diga o que faz e passe para o próximo turno.
+2516|Andar até {}
+2517|perto o bastante
+2518|longe demais
+2519|Algo que você não vê
+2520|Adicionar um inimigo
+2521|Aparecem perto do grupo, e os jogadores os veem na hora. Dois destes bastam para uma primeira luta.
+2522|Buscar todos os monstros
+2523|A lista não carregou. Feche e tente de novo.
+2524|muito perigoso
+2525|[n,a]{} PV · {}
+2526|São {}.
+2527|{} está no mapa. {}Adicione outro, ou escolha Pronto.
+2528|Também neste mapa
+2529|A lista de criaturas não carregou. Tente de novo.
+2530|Ninguém para enfrentar ainda
+2531|Escolha alguém acima, ou adicione um inimigo.
+2532|Luta fácil
+2533|Luta justa
+2534|Luta difícil
+2535|Demais para este grupo
+2536|Boa para aprender.
+2537|Vai custar alguma coisa a eles.
+2538|Alguém pode cair.
+2539|Todos podem cair. Tire alguém, ou dê a eles um jeito de escapar.
+2540|{} é mais forte que qualquer um aqui e poderia derrubar um personagem em um turno.
+2541|Escreva como começa e algumas coisas que podem acontecer
+2542|O que fazer agora
+2543|Diga o que eles veem, um outro sentido e uma coisa que possam tocar ou com quem possam falar.
+2544|Pergunte a um deles pelo nome: “O que você faz?”
+2545|Se puder falhar e isso importar, peça uma rolagem. Se não, funciona.
+2546|Diga o que acontece. Se falharam, algo muda ou tem um custo. Nunca “nada acontece”.
+2547|Qual rolagem?
+2548|Use 10 para fácil, 15 para médio, 20 para difícil. Não diga o número aos jogadores.
+2549|Rolando iniciativa
+2550|Rolar por todos que faltam
+2551|Os jogadores rolam nas próprias telas. Você pode rolar por quem não está aqui.
+2552|Diga de quem é o turno e quem vem depois. Ofereça duas ou três opções a um iniciante.
+2553|[n,n]· {} de {} PV
+2554|· caído
+2555|· Sangrando, avise a eles
+2556|Turno
+2557|Cancelar
+2558|Se não estiver mais divertido
+2559|escondido dos jogadores
+2560|Quem está lutando?
+2561|Todos rolam para ver quem age primeiro, e o site guarda a ordem.
+2562|Outra surpresa
+2563|Algo acontece
+2564|Outra pessoa
+2565|Preciso de uma pessoa
+2566|Salvar como NPC
+2567|{}, {} e {}.
+2568|Me dê uma ideia
+2569|O que houve?
+2570|Suas notas estão escondidas.
+2571|Suas notas sobre este grupo
+2572|Nomes, promessas, segredos, pontas soltas
+2573|Tela do mestre
+2574|Agora
+2575|Travei
+2576|Toda a ajuda
+2577|Qualquer coisa. Diga com suas palavras
+2578|Em uma luta
+2579|No seu turno você pode andar e fazer uma destas coisas.
+2580|Diga em voz alta, ou escreva na parte de baixo. Você também pode usar o mapa: {} alguém para ver o que dá para fazer. Você verá o que rolar, e o mestre decide como termina.
+2581|O mestre conta o que acontece. Se puder dar errado, ele pede uma rolagem. Se não, simplesmente funciona.
+2582|Diga o que seu personagem faz
+2583|“Eu me escondo atrás da carroça.” “Ofereço meu anel a ele.” “Pergunto por que ela está chorando.”
+2584|O que está afetando você
+2585|Pergunte ao mestre como acabar com isso.
+2586|O melhor vem primeiro. Uma rolagem é um d20 mais o número.
+2587|Primeiro você precisa de um personagem.
+2588|O que dizer
+2589|Em que você é bom
+2590|Travou?
+2591|As pessoas que jogam juntas, e o lugar delas no mapa.
+2592|Adicione seus jogadores
+2593|Já podem entrar: {}.
+2594|Já podem entrar: {}. Traga para este grupo quando começar a sessão.
+2595|Cada um tem seu próprio jeito de entrar.
+2596|Dê um personagem a cada um
+2597|[a,x]Ainda falta para: {1}. O personagem pode ser criado na hora de entrar.
+2598|Os jogadores podem criar o próprio personagem quando entrarem, ou você pode fazer isso por eles.
+2599|Criar juntos
+2600|Escolha onde começa
+2601|Um mapa por onde o grupo possa andar.
+2602|Escolher um mapa
+2603|Planeje a noite
+2604|Quatro perguntas. Uma linha cada basta.
+2605|Mudar o plano
+2606|Responder
+2607|Primeiro, seu personagem
+2608|Tudo pronto
+2609|Nunca jogou?
+2610|Responda cinco perguntas curtas, e você terá com quem jogar.
+2611|Quando o mestre abrir a sessão, ela começa aqui sozinha.
+2612|Experimente uma cena de treino por conta própria. Leva poucos minutos e ensina tudo que você precisa.
+2613|Jogar o treino de novo
+2614|Jogar a cena de treino
+2615|Primeira vez como mestre? Comece com uma noite já pronta. {}
+2616|Preparativos
+2617|Tudo pronto para jogar
+2618|A fazer
+2619|Treinar de novo como mestre
+2620|Treinar como mestre
+2621|Mais alguma coisa
+2622|Só você vê isto. Deixe de fora o que quiser. Fica ao lado do mapa enquanto você joga.
+2623|Salvar o plano
+2624|Seu plano foi salvo.
+2625|e seu treinamento dá {}
+2626|, e a arma dá {}
+2627|{} dá {}{}{}. Se acertar, role {}.
+2628|{}, explicado
+2629|Sua melhor perícia. {} dá {}{}.
+2630|Em resumo
+2631|Nada sobre isso aqui. Pergunte ao mestre, ou decida algo justo e continue jogando.
+2632|Ver o treino dos jogadores
+2633|Mostrar dicas
+2634|Sem dicas
+2635|Mostrar todas de novo
+2636|Busque: caído, esconder, morrendo
+2637|Buscar na ajuda
+2638|Dicas durante o jogo
+2639|Dicas
+2640|Você caiu, mas não morreu. No seu turno, role para resistir. Qualquer cura acorda você.
+2641|{} um ponto do chão para andar até lá.
+2642|{} uma pessoa ou coisa para ver o que você pode fazer.
+2643|Ou escreva o que quiser na parte de baixo. Você pode tentar qualquer coisa.
+2644|Você está com metade dos Pontos de Vida ou menos. Avise os outros e pense em recuar.
+2645|qualquer número da sua ficha e o site rola para você, com o bônus somado.
+2646|Diga o que eles veem e ouvem. “Contar a cena” mostra isso nas telas deles.
+2647|Agora pergunte a um deles pelo nome: “O que você faz?” A resposta aparece aqui.
+2648|Diga de quem é o turno e quem vem depois. No turno de um inimigo, escolha quem ele ataca, e o site faz as contas.
+2649|Escolha à esquerda o que adicionar e depois clique no mapa. Nada é definitivo, e Desfazer fica no topo.
+2650|Um nome, o que a pessoa quer e um hábito bastam. Você só precisa de números se ela puder lutar.
+2651|Pinte o terreno e depois coloque cidades e grupos. Os jogadores veem suas mudanças na hora, a menos que você marque um lugar como escondido.
+2652|É tudo que você precisa. O resto é com você.
+2653|Pular
+2654|Entendi
+2655|Quero saber mais
+2656|Taverneiro
+2657|Mineiro
+2658|Comerciante
+2659|Caçador
+2660|Ferreiro
+2661|Marinheiro
+2662|Curandeiro
+2663|Mensageiro
+2664|Fazendeiro
+2667|{} está em Personagens. Coloque no mapa em Construir, depois Pessoas.
+2668|Você verá as dicas de novo.
+2669|Role a iniciativa primeiro.
+2670|É o turno de {}. Você pode andar no seu.
+2671|Não é o seu turno. Você pode andar no seu.
+2672|Seu turno!
+2673|Nosso mundo
+2674|Tirou um 20 natural: {}
+2675|[n,a]Maior golpe: {} com {}
+2676|Melhor rolagem: {}, {}
+2677|O mestre fecha o livro por esta noite.
+2678|Ler a noite inteira
+2680|Povo lagarto ou dragão
+2681|Tranças
+2682|Elmo aberto
+2683|Máscara
+2684|Capa de penas
+2685|Na mão direita
+2686|Cajado mágico
+2687|Gota
+2688|Chapéu ou elmo
+2689|Acabamento
+2690|Corpo inteiro
+2691|Da cintura para cima
+2692|Cabeça e ombros
+2693|Fazer um sprite a partir de uma imagem
+2694|Solte uma imagem do seu personagem e ela vira um sprite que anda pelos mapas.
+2695|Solte uma imagem aqui
+2696|Escolher uma imagem
+2697|Um personagem de frente funciona melhor. Corpo inteiro, retrato, desenho ou foto, tudo serve. A imagem fica no seu aparelho, e só o sprite pronto é salvo.
+2698|Sua imagem
+2699|Sua imagem sem o fundo. Arraste a caixa até o rosto, ou mova com as setas do teclado.
+2700|Corrigir a imagem
+2701|Mover as marcas
+2702|Trazer de volta
+2703|Escolher uma pessoa
+2704|A imagem mostra
+2705|Desfazer pincel
+2706|Usar outra imagem
+2707|Seu sprite
+2708|O sprite andando
+2709|Estilo
+2710|Da imagem
+2711|Mantém a aparência da sua arte
+2712|Estilo do jogo
+2713|Combina com todos os outros, e você escolhe as partes
+2714|Salvar
+2715|Nome do seu personagem
+2716|Usar para
+2717|Salvar sprite
+2718|Sprites feitos a partir de imagens
+2719|Isso não era um arquivo de imagem. Se você arrastou de um site, salve primeiro e solte o arquivo salvo.
+2720|Abrindo a imagem…
+2721|Procurando o personagem…
+2722|[n]Preparando as ferramentas de imagem, {}%. Só demora na primeira vez.
+2723|Olhando rosto, cabelo e roupas…
+2724|Parece haver mais de uma pessoa aqui. Escolha “Escolher uma pessoa” e arraste uma caixa em volta da sua.
+2725|Não encontrei um rosto, então confira as marcas: arraste a caixa até a cabeça.
+2726|Talvez o fundo não tenha saído todo. Use Apagar para limpar.
+2727|Não encontrei um personagem nessa imagem. Tente uma em que ele se destaque do fundo.
+2728|Não foi possível abrir essa imagem. Tente um arquivo JPG ou PNG.
+2729|Tamanho da cabeça
+2730|Nitidez
+2731|Número de cores
+2732|As pernas não estão na sua imagem, então eu as desenhei. Escolha as cores:
+2733|Deduzi isto pela sua imagem. Mude o que estiver errado e adicione uma arma.
+2734|Deduzir pela imagem de novo
+2735|Arraste a caixa até cobrir o rosto, da linha do cabelo ao queixo.
+2736|Pinte sobre tudo que não for o personagem.
+2737|Pinte sobre as partes do personagem que sumiram.
+2738|Arraste uma caixa em volta da pessoa que você quer.
+2739|, e a linha até a cintura.
+2740|Salvo. Seu personagem já usa este sprite na ficha e nos mapas.
+2741|Salvo. Você pode dá-lo a um personagem abaixo.
+2742|Esse sprite tem detalhes demais para salvar. Diminua o número de cores e tente de novo.
+2743|O sprite não foi salvo. Tente de novo.
+2744|Dar {} a um personagem
+2745|Dar para…
+2746|Nenhum ainda. Os que você salvar ficam aqui.
+2747|Cintura
+2748|Abjuração
+2749|Conjuração
+2750|Adivinhação
+2751|Encantamento
+2752|Evocação
+2753|Ilusão
+2754|Necromancia
+2755|Transmutação
+2756|Alguns valores de atributo não foram encontrados
+2757|Nenhum Nível de Desafio encontrado
+2758|Nenhum nível de magia encontrado

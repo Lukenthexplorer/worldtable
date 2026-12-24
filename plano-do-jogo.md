@@ -287,6 +287,8 @@ A primeira sessão de verdade pode acontecer depois da etapa 4, com descanso con
 
 ## 13. Estado da construção
 
+**24/12/2026: a base passou a ser o projeto do Gabriel** (ramo `base-gabriel`). Do nosso projeto entrou só a regra de que apenas `lukenthemaster` mestra. O texto abaixo descreve a versão anterior, guardada no ramo `main`.
+
 As etapas 1 a 6 estão prontas. A fusão com o projeto do Gabriel trouxe o visual, os bonecos, os mapas em blocos (com andar livre fora do combate) e o mapa do mundo. As migrações do banco vão até `0016_mapa_do_mundo.sql`.
 
 ### Escolhas feitas sem perguntar

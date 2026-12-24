@@ -1,0 +1,11 @@
+.lang{background:none;border:1px solid var(--line,#5a4a33);box-shadow:none;color:var(--mute,#c9b991);font:600 14px/1.2 var(--title,serif);padding:7px 10px;margin-left:6px;border-radius:4px;white-space:nowrap;text-shadow:none;align-self:center;cursor:pointer}
+.lang:hover{color:var(--pale,#f3dfae)}
+.lang.ingate{display:block;margin:14px auto 0;background:none}
+.playing:not(.more) nav .lang{display:none}
+:lang(pt-BR) nav a{letter-spacing:0}
+/* Portuguese words are longer, so the top bar sits a little tighter */
+.top .lang{flex:none;padding:7px 8px;margin-left:4px}
+:root:lang(pt-BR) .top>button{flex:none}
+@media(min-width:1001px) and (max-width:1500px){:root:lang(pt-BR) .top nav a{font-size:14px;padding:9px 7px}:root:lang(pt-BR) #find{flex:1 1 90px;min-width:70px}:root:lang(pt-BR) .top{gap:6px}}
+@media(max-width:640px){:root:lang(pt-BR) .top nav a{padding:9px 6px}}
+@media(min-width:1001px) and (max-width:1340px){:root:lang(pt-BR) body:not(.player):not(.playing) .top{flex-wrap:wrap}:root:lang(pt-BR) body:not(.player):not(.playing) .top nav{order:9;width:100%}:root:lang(pt-BR) body:not(.player):not(.playing) .top #find{order:0;margin-left:auto}}

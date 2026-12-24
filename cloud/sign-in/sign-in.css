@@ -1,0 +1,14 @@
+/* The gate: the screen before the world opens. Uses the colours of look/look.css. */
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;overflow:auto;text-align:center;background:radial-gradient(70% 70% at 50% 45%,#0b080799,#070504cc),url(gate.jpg) center/cover #100d0c;image-rendering:pixelated;transition:opacity .6s}
+#gate.through{opacity:0;pointer-events:none}
+#gate form{position:relative;display:grid;gap:14px;width:min(400px,100%);text-align:left}
+#gate h1{margin:0 -40px;text-align:center;font:700 clamp(40px,11vw,76px)/1.1 var(--title);letter-spacing:.06em;color:transparent;background:linear-gradient(#fff6dc 18%,#e9c06c 52%,#8f6426 82%);background-clip:text;-webkit-background-clip:text;text-shadow:none;filter:drop-shadow(0 3px 0 #1a1008) drop-shadow(0 0 30px #dcb26355)}
+#gate h2{margin:0 0 6px;text-align:center;font:600 19px/1.35 var(--title);color:var(--pale)}
+#gate label{display:grid;gap:5px;font-size:15px;color:var(--pale)}
+#gate input:not([hidden]){width:100%;min-height:50px;padding:0 14px;font-size:18px;color:var(--ink);background:#0b0908e6;border:1px solid var(--line)}
+#gate .pw{position:relative;display:block}#gate .pw input{padding-right:78px}#gate .see{position:absolute;right:4px;top:4px;min-height:42px;padding:0 12px;font-size:14px;color:var(--pale);background:none;border:0;box-shadow:none}
+#gate .enter{min-height:56px;margin-top:4px;font:600 21px/1 var(--title);color:#22160a;background:linear-gradient(#f0cd83,#c4923f);border:1px solid #ffe3a1;text-shadow:0 1px 0 #ffeec455}#gate .enter:hover{background:linear-gradient(#ffe3a4,#d9a850)}#gate .enter:disabled{opacity:.75}
+#gate .later{justify-self:center;color:var(--pale);background:none;border:0;box-shadow:none;text-decoration:underline}
+#gate small{text-align:center;font-size:14px;line-height:1.5;color:#d9c9a6}
+#gate .note{margin:0;padding:11px 14px;text-align:center;font-size:16px;color:var(--ink);background:#2a1410ee;border:1px solid #cf6a4f}#gate .note[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#gate{transition:none}}
