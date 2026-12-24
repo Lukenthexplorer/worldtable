@@ -37,6 +37,9 @@ export function Menu() {
         <Link className="botao grande" to="/campanhas/entrar">
           Entrar na campanha
         </Link>
+        <Link className="botao grande" to="/mundo">
+          Mapa do mundo
+        </Link>
         {podeMestrar && (
           <Link className="botao grande" to="/campanhas/nova">
             Criar campanha como mestre

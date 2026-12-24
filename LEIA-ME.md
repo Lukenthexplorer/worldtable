@@ -112,6 +112,19 @@ Para apagar tudo e recomeçar do zero (cuidado, apaga contas e personagens): `np
 - **Descanso longo:** vida e mana cheias, dados de vida de volta e um nível de exaustão a menos.
 - **Lojas:** o mestre cria a loja num mapa, põe itens com preço e estoque (vazio = nunca acaba) e abre. Quem está naquele mapa vê o botão da loja e compra na hora.
 
+## Fusão com o projeto do Gabriel
+
+Base nossa (login, mestre, regras), visual e mapas do projeto do Gabriel (https://github.com/gabriel-vivacqua/velha-era).
+
+- **Visual:** fontes Cinzel, Alegreya e Atkinson Hyperlegible, cores e cantos chanfrados (`src/tema.css`).
+- **Bonecos:** cada personagem e criatura tem um boneco em pixel art que anda e vira no mapa. Escolha em **Boneco no mapa**, na ficha.
+- **Mapas em blocos:** no painel do mestre, **Ou monte um mapa em blocos** cria um mapa a partir de um dos 5 modelos ou em branco. Cada quadrado tem 48 px (1,5 m).
+  - Fora do combate, o jogador clica no chão e o boneco anda pelo caminho mais curto, sem atravessar paredes. No combate, só na sua vez e até o deslocamento.
+  - Portas abrem e fecham com um clique (o jogador precisa estar ao lado). Paredes e portas fechadas tapam a vista.
+  - Penumbra e escuro escurecem o mapa; fogueiras, tochas de parede e a tocha do jogador iluminam.
+  - **Desenhar o mapa** (barra de cena): chão e parede no arraste, porta/janela numa parede, objetos no clique e borracha.
+- **Mapa do mundo:** botão **Mapa do mundo** na campanha (e no menu). Regiões e lugares conhecidos; o mestre marca onde o grupo está e todos veem a bandeira. A pintura foi gerada uma vez com o código do próprio Gabriel (`public/mundo/mapa.webp`).
+
 ## Imagens e música do menu
 
 Veja [src/mundo/LEIA-ME.md](src/mundo/LEIA-ME.md).

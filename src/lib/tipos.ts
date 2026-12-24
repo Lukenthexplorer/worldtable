@@ -20,6 +20,9 @@ export interface Campanha {
   codigo: string | null
   mestre_id: string
   mapa_inicial_id: string | null
+  /** Onde o grupo está no mapa do mundo (quadrados). */
+  mundo_x?: number | null
+  mundo_y?: number | null
   criado_em: string
 }
 
@@ -41,7 +44,10 @@ export interface Mapa {
   id: string
   campanha_id: string
   nome: string
-  imagem_caminho: string
+  /** Imagem enviada (nulo nos mapas em blocos). */
+  imagem_caminho: string | null
+  /** Mapa em blocos (lib/blocos). Nulo nos mapas de imagem. */
+  blocos: import('./blocos').BlocosSalvos | null
   largura: number
   altura: number
   /** Lado de um quadrado da grade, em pixels da imagem. */

@@ -287,7 +287,7 @@ A primeira sessão de verdade pode acontecer depois da etapa 4, com descanso con
 
 ## 13. Estado da construção
 
-As etapas 1 a 6 estão prontas, exceto o mapa amplo e a viagem entre lugares (a decisão sobre o mapa amplo continua aberta). As migrações do banco vão até `0013_mundo.sql`.
+As etapas 1 a 6 estão prontas. A fusão com o projeto do Gabriel trouxe o visual, os bonecos, os mapas em blocos (com andar livre fora do combate) e o mapa do mundo. As migrações do banco vão até `0016_mapa_do_mundo.sql`.
 
 ### Escolhas feitas sem perguntar
 
@@ -306,6 +306,10 @@ Escolhi o caminho mais simples onde o plano não decidia. Tudo pode mudar.
 - O descanso longo não tem o intervalo de 16 horas. O mestre decide quando.
 - O descanso longo cura quem está com 0 de vida e não morreu.
 - Cada dica de regra aparece uma vez por sessão.
+- Nos mapas em blocos, o jogador não arrasta o boneco: clica no chão e ele vai pelo caminho. O mestre continua arrastando.
+- No combate em blocos, o movimento conta os passos do caminho (contornar parede gasta mais).
+- A abertura de portas confere a distância no servidor; o caminho do boneco é conferido no navegador.
+- O mapa do mundo é a pintura do mundo de exemplo do Gabriel, sem os segredos e sem o lugar escondido.
 
 ### Ainda não feito
 
@@ -313,4 +317,5 @@ Escolhi o caminho mais simples onde o plano não decidia. Tudo pode mudar.
 - Tela escurecendo nos testes contra a morte [sugestão]. Hoje há um painel com as marcas.
 - Tocha como item que ocupa espaço e acaba [sugestão].
 - Escolhas de subida de nível pelo livro [sugestão]. Hoje o mestre muda o nível.
-- Mapa amplo e viagem entre lugares (seção 8).
+- Viagem entre lugares pelo mapa do mundo (seção 8). Hoje o mestre só marca onde o grupo está.
+- Editar o terreno do mapa do mundo pelo site.
