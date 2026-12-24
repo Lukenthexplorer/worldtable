@@ -4150,6 +4150,8 @@ Lang.add({
   "Wants": "Quer",
   "Afraid of": "Tem medo de",
   "NPCs": "NPCs",
+  ". The SRD 5.2.1 is licensed under the": ". O SRD 5.2.1 é licenciado sob a",
+  ". Condition texts are shortened.": ". Os textos das condições estão resumidos.",
   "Goblin": "Goblin",
   "Troll": "Troll",
   "Afro": "Afro",
@@ -5743,6 +5745,14 @@ Lang.add({
   [
    "{}: {}, {}",
    "[N,t,a]{}: {}, {}"
+  ],
+  [
+   "Open {}",
+   "Abrir {}"
+  ],
+  [
+   "Bring {} here",
+   "Trazer {} para cá"
   ]
  ],
  "ctx": {

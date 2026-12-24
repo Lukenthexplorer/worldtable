@@ -172,7 +172,7 @@ function magicBox(c, k) {
 }
 function npcSheet(c) {
   const k = calcNPC(c), key = 'chars/' + c.id, kinds = {trait: 'Traits', action: 'Actions', bonus: 'Bonus Actions', reaction: 'Reactions', legendary: 'Legendary Actions'};
-  const sub = [c.role, [c.size, c.type].filter(Boolean).join(' '), c.align].filter(Boolean).join(' · ');
+  const tw = x => typeof Lang != 'undefined' && x ? Lang.tr(x) : x, sub = [c.role, [c.size, c.type].filter(Boolean).map(tw).join(' '), tw(c.align)].filter(Boolean).join(' · ');
   if (ui.safe) return html`${sheetHead(c, c.role || '')}<div class="cols3"><section>${paras(c.story)}</section></div>`;
   return html`${sheetHead(c, sub)}
   <dl class="vitals">${vital('Armor Class', k.ac)}${vital('Initiative', d20('Initiative', k.init))}${vital('Speed', k.speed)}${vital('Challenge', crText(num(c.cr)), html`<small>${k.xp.toLocaleString()} XP</small>`)}${vital('Passive Perception', k.passive)}</dl>

@@ -16,10 +16,10 @@ function build() {
   try { execFileSync(process.execPath, [wrangler, 'kv', 'bulk', 'put', list, '--binding', 'FILES', '--local', '--persist-to', DATA], {cwd: cloud, env, stdio: ['ignore', 'ignore', 'inherit']}); } finally { fs.rmSync(list, {force: true}); }
   for (const [, [h]] of todo) sent.add(h); return todo.length;
 }
-// puts example/world.json into a new, empty world
+// puts example/mundo.json (the example world in Portuguese; the tests keep using world.json) into a new, empty world
 function example() {
   return new Promise((ok, no) => {
-    const world = JSON.parse(fs.readFileSync(path.join(__dirname, 'example/world.json'))), keys = Object.keys(world), w = new WS(`ws://localhost:${PORT}/api/live`, {headers: {cookie: 'seat=' + MASTER}}); let i = -1;
+    const world = JSON.parse(fs.readFileSync(path.join(__dirname, 'example/mundo.json'))), keys = Object.keys(world), w = new WS(`ws://localhost:${PORT}/api/live`, {headers: {cookie: 'seat=' + MASTER}}); let i = -1;
     const next = () => { if (++i == keys.length) { w.close(); return ok(); } w.send(JSON.stringify({op: 'set', k: keys[i], d: world[keys[i]], n: i + 1})); };
     w.on('error', no); w.on('message', b => { const m = JSON.parse(b); if (m.t == 'hello') next(); else if (m.n == i + 1) m.t == 'ok' ? next() : no(Error(keys[i] + ': ' + m.code)); });
   });

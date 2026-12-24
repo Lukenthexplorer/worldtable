@@ -116,3 +116,8 @@ Afraid of	Tem medo de
 Near {}	[N]Perto de {}
 {}: {}, {}	[N,t,a]{}: {}, {}
 NPCs	NPCs
+. The SRD 5.2.1 is licensed under the	. O SRD 5.2.1 é licenciado sob a
+. Condition texts are shortened.	. Os textos das condições estão resumidos.
+Creative Commons Attribution 4.0 International License	Licença Creative Commons Atribuição 4.0 Internacional
+Open {}	Abrir {}
+Bring {} here	Trazer {} para cá
