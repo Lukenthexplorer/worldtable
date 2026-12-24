@@ -53,6 +53,24 @@ interface EntradaVisao {
   tochas: FonteDeLuz[]
   revelado: string
   explorado: string
+  /** Quadrados que tapam a vista (paredes, portas fechadas): mapas em blocos. */
+  opaco?: Uint8Array
+}
+
+/** Dá para ver o quadrado (c, r) de onde estou? A linha não pode cruzar um quadrado opaco (o alvo pode ser parede). */
+function linhaLivre(g: Grade, opaco: Uint8Array, x0: number, y0: number, c: number, r: number) {
+  const c0 = Math.floor(x0 / g.q)
+  const r0 = Math.floor(y0 / g.q)
+  const passos = Math.max(Math.abs(c - c0), Math.abs(r - r0)) * 3
+  const x1 = (c + 0.5) * g.q
+  const y1 = (r + 0.5) * g.q
+  for (let k = 1; k < passos; k++) {
+    const cc = Math.floor((x0 + ((x1 - x0) * k) / passos) / g.q)
+    const rr = Math.floor((y0 + ((y1 - y0) * k) / passos) / g.q)
+    if ((cc === c && rr === r) || (cc === c0 && rr === r0)) continue
+    if (opaco[rr * g.cols + cc]) return false
+  }
+  return true
 }
 
 export function calcularVisao(e: EntradaVisao): { estados: Uint8Array; visto: string } {
@@ -76,6 +94,8 @@ export function calcularVisao(e: EntradaVisao): { estados: Uint8Array; visto: st
         else if (dt <= TOCHA_PENUMBRA && estado < 2 && (e.luz !== 'escuro' || d <= e.alcance)) estado = 2
       }
       if (e.luz !== 'claro' && d <= e.visaoNoEscuro && estado < 2) estado = 2
+      // Atrás de parede não se vê.
+      if (estado >= 2 && e.opaco && e.eu && !linhaLivre(g, e.opaco, e.eu.x, e.eu.y, c, r)) estado = 0
       if (e.revelado[i] === '1') estado = 3
       if (estado === 0 && e.explorado[i] === '1') estado = 1
       estados[i] = estado

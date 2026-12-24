@@ -1,4 +1,5 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
+import { LT, blocosVazios, type BlocosSalvos } from '../lib/blocos'
 import { mensagemDeErro } from '../lib/erros'
 import {
   MAPA_MAX_BYTES,
@@ -84,7 +85,7 @@ export function PainelMapas({ campanha, mapas, mapaVisto, onVer, onMudou }: Prop
     setErro(null)
     const { error } = await supabase.from('mapas').delete().eq('id', mapa.id)
     if (error) return setErro(mensagemDeErro(error))
-    await apagarImagemDeMapa(mapa.imagem_caminho)
+    if (mapa.imagem_caminho) await apagarImagemDeMapa(mapa.imagem_caminho)
     onMudou()
   }
 
@@ -134,8 +135,120 @@ export function PainelMapas({ campanha, mapas, mapaVisto, onVer, onMudou }: Prop
         </button>
         <small>PNG, JPG ou WEBP, até 10 MB e {MAPA_MAX_LADO} px de lado.</small>
       </form>
+      <NovoMapaEmBlocos campanha={campanha} onCriado={(id) => (onMudou(), onVer(id))} />
       {erro && <p className="erro">{erro}</p>}
     </section>
+  )
+}
+
+interface ModeloDeMapa {
+  id: string
+  nome: string
+  w: number
+  h: number
+  light: string
+  descricao: string
+}
+
+const LUZ_DO_MODELO: Record<string, Mapa['luz']> = { day: 'claro', dusk: 'penumbra', night: 'escuro', dark: 'escuro' }
+
+/** Mapa em blocos: começa de um dos modelos (do projeto do Gabriel) ou em branco. */
+function NovoMapaEmBlocos({ campanha, onCriado }: { campanha: Campanha; onCriado: (id: string) => void }) {
+  const [modelos, setModelos] = useState<ModeloDeMapa[]>([])
+  const [modelo, setModelo] = useState('town')
+  const [nome, setNome] = useState('')
+  const [largura, setLargura] = useState(24)
+  const [altura, setAltura] = useState(18)
+  const [criando, setCriando] = useState(false)
+  const [erro, setErro] = useState<string | null>(null)
+
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}mapas-modelo/lista.json`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then(setModelos)
+      .catch(() => setModelos([]))
+  }, [])
+
+  const escolhido = modelos.find((m) => m.id === modelo)
+
+  async function criar(evento: FormEvent) {
+    evento.preventDefault()
+    setErro(null)
+    setCriando(true)
+    try {
+      let blocos: BlocosSalvos
+      let luz: Mapa['luz'] = 'claro'
+      if (modelo === 'branco') {
+        blocos = blocosVazios(Math.max(4, Math.min(160, largura)), Math.max(4, Math.min(160, altura)))
+      } else {
+        const r = await fetch(`${import.meta.env.BASE_URL}mapas-modelo/${modelo}.json`)
+        if (!r.ok) throw new Error('Não consegui abrir o modelo.')
+        const m = await r.json()
+        blocos = { w: m.w, h: m.h, fp: m.fp, floor: m.floor, wp: m.wp, wall: m.wall, on: m.on ?? [], things: m.things ?? [], start: m.start }
+        luz = LUZ_DO_MODELO[m.light] ?? 'claro'
+      }
+      const { data, error } = await supabase
+        .from('mapas')
+        .insert({
+          campanha_id: campanha.id,
+          nome: nome.trim() || escolhido?.nome || 'Mapa novo',
+          blocos,
+          largura: blocos.w * LT,
+          altura: blocos.h * LT,
+          quadrado: LT,
+          luz,
+        })
+        .select('id')
+        .single()
+      if (error) throw error
+      if (!campanha.mapa_inicial_id) {
+        await supabase.rpc('definir_mapa_inicial', { p_campanha: campanha.id, p_mapa: data.id })
+      }
+      setNome('')
+      onCriado(data.id)
+    } catch (e) {
+      setErro(mensagemDeErro(e))
+    } finally {
+      setCriando(false)
+    }
+  }
+
+  return (
+    <form className="form-mapa" onSubmit={criar}>
+      <strong className="form-mapa-titulo">Ou monte um mapa em blocos</strong>
+      <select value={modelo} onChange={(e) => setModelo(e.target.value)} aria-label="Modelo do mapa">
+        {modelos.map((m) => (
+          <option key={m.id} value={m.id}>
+            {m.nome} ({m.w}×{m.h})
+          </option>
+        ))}
+        <option value="branco">Em branco</option>
+      </select>
+      {escolhido && <small>{escolhido.descricao}</small>}
+      {modelo === 'branco' && (
+        <div className="form-mapa-tamanho">
+          <label>
+            Largura
+            <input type="number" min={4} max={160} value={largura} onChange={(e) => setLargura(+e.target.value)} />
+          </label>
+          <label>
+            Altura
+            <input type="number" min={4} max={160} value={altura} onChange={(e) => setAltura(+e.target.value)} />
+          </label>
+        </div>
+      )}
+      <input
+        value={nome}
+        onChange={(e) => setNome(e.target.value)}
+        placeholder={escolhido?.nome ?? 'Nome do mapa'}
+        maxLength={80}
+        aria-label="Nome do mapa em blocos"
+      />
+      <button className="botao" type="submit" disabled={criando}>
+        {criando ? 'Criando…' : 'Criar mapa em blocos'}
+      </button>
+      {erro && <p className="erro">{erro}</p>}
+    </form>
   )
 }
 

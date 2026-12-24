@@ -12,7 +12,10 @@ import {
   type Graphics as PixiGraphics,
   type Sprite as PixiSprite,
 } from 'pixi.js'
+import type { Blocos } from '../lib/blocos'
 import { carregarBonecos, urlDaFolha, type Boneco } from '../lib/bonecos'
+import { useMapaDesenhado } from '../lib/useMapaDesenhado'
+import { Escuridao, ItemEmPe } from './BlocosPixi'
 import type { Grade } from '../lib/nevoa'
 
 extend({ Container, Graphics, Sprite, Text })
@@ -41,6 +44,8 @@ export interface TokenNoMapa {
   vez?: boolean
   /** Caiu (0 de vida). */
   caido?: boolean
+  /** Caminho a percorrer (em px) até x, y. Um caminho novo (outro array) faz o boneco andar por ele. */
+  rota?: { x: number; y: number }[]
 }
 
 export interface MarcadorDeLigacao {
@@ -55,7 +60,14 @@ export interface MarcadorDeLigacao {
 }
 
 interface Props {
-  imagemUrl: string
+  /** Imagem do mapa (mapas enviados). */
+  imagemUrl?: string | null
+  /** Mapa em blocos (no lugar da imagem). */
+  blocos?: Blocos | null
+  /** Luz do mapa: nos blocos, escurece e acende as lâmpadas. */
+  luz?: string
+  /** Clique no chão (sem token nem ligação embaixo): andar até lá, abrir uma porta… */
+  onCliqueNoChao?: (x: number, y: number) => void
   largura: number
   altura: number
   tokens: TokenNoMapa[]
@@ -184,6 +196,8 @@ function texturaDeRetrato(url: string): Promise<Texture> {
 export function MapaPixi(props: Props) {
   const { imagemUrl, largura, altura, tokens, onMover, grade, nevoa, nevoaDoMestre, mostrarGrade } = props
   const { ligacoes = [], onClique, onClicarLigacao, onClicarToken, pincel, onPintar, instrucao, raioToken } = props
+  const { blocos, luz = 'claro', onCliqueNoChao } = props
+  const { desenhado, erro: erroBlocos } = useMapaDesenhado(blocos)
   const caixaRef = useRef<HTMLDivElement>(null)
   const [texturaMapa, setTexturaMapa] = useState<Texture | null>(null)
   const [erroImagem, setErroImagem] = useState(false)
@@ -206,6 +220,7 @@ export function MapaPixi(props: Props) {
 
   // Imagem do mapa.
   useEffect(() => {
+    if (!imagemUrl) return
     let ativo = true
     carregarImagem(imagemUrl)
       .then((img) => {
@@ -369,6 +384,7 @@ export function MapaPixi(props: Props) {
         const ligacao = ligacoes.find((l) => Math.hypot(l.x - ini.x, l.y - ini.y) <= raio * 0.9)
         if (ligacao && onClicarLigacao) onClicarLigacao(ligacao.id)
         else if (tokenSob && onClicarToken) onClicarToken(tokenSob.id)
+        else onCliqueNoChao?.(ini.x, ini.y)
       }
     } else if (arrasteRef.current) {
       const a = arrasteRef.current
@@ -381,7 +397,7 @@ export function MapaPixi(props: Props) {
   return (
     <div
       ref={caixaRef}
-      className={`mapa-caixa${arraste ? ' arrastando' : ''}${pincel ? ' pincel' : ''}${onClique && !pincel ? ' mirando' : ''}`}
+      className={`mapa-caixa${blocos ? ' blocos' : ''}${arraste ? ' arrastando' : ''}${pincel ? ' pincel' : ''}${onClique && !pincel ? ' mirando' : ''}`}
       onPointerDown={aoApertar}
       onPointerMove={aoMover}
       onPointerUp={aoSoltar}
@@ -390,11 +406,18 @@ export function MapaPixi(props: Props) {
       <Application resizeTo={caixaRef} background={0x0b0907} antialias autoDensity resolution={window.devicePixelRatio || 1}>
         {camera && (
           <pixiContainer x={camera.x} y={camera.y} scale={camera.escala}>
-            {texturaMapa && <pixiSprite texture={texturaMapa} width={largura} height={altura} />}
+            {texturaMapa && !blocos && <pixiSprite texture={texturaMapa} width={largura} height={altura} />}
+            {blocos && desenhado && <pixiSprite texture={desenhado.chao} eventMode="none" />}
             {grade && mostrarGrade && <LinhasDaGrade grade={grade} largura={largura} altura={altura} />}
             {ligacoes.map((l) => (
               <LigacaoPixi key={l.id} ligacao={l} raio={raio * 0.75} />
             ))}
+            <pixiContainer sortableChildren>
+            {blocos &&
+              desenhado?.itens.map((item) => {
+                const folha = desenhado.folhas.get(item.peca.sheet)
+                return folha ? <ItemEmPe key={item.chave + item.peca.id} item={item} folha={folha} /> : null
+              })}
             {tokens.map((t) => {
               const emArraste = arraste?.id === t.id
               return (
@@ -410,7 +433,19 @@ export function MapaPixi(props: Props) {
                 />
               )
             })}
-            {grade && nevoa && <Nevoa grade={grade} estados={nevoa} doMestre={!!nevoaDoMestre} />}
+            </pixiContainer>
+            {blocos && desenhado && luz !== 'claro' && (
+              <Escuridao
+                largura={largura}
+                altura={altura}
+                luz={luz}
+                lampadas={[
+                  ...desenhado.lampadas,
+                  ...tokens.filter((t) => t.tocha).map((t) => ({ x: t.x, y: t.y, r: 160, fogo: true })),
+                ]}
+              />
+            )}
+            {grade && nevoa && <Nevoa grade={grade} estados={nevoa} doMestre={!!nevoaDoMestre} comLuz={!!blocos} />}
           </pixiContainer>
         )}
       </Application>
@@ -428,8 +463,8 @@ export function MapaPixi(props: Props) {
         </button>
       </div>
 
-      {!texturaMapa && !erroImagem && <p className="mapa-aviso">Carregando o mapa…</p>}
-      {erroImagem && <p className="mapa-aviso erro">Não consegui abrir a imagem do mapa.</p>}
+      {(blocos ? !desenhado && !erroBlocos : !texturaMapa && !erroImagem) && <p className="mapa-aviso">Carregando o mapa…</p>}
+      {(blocos ? erroBlocos : erroImagem) && <p className="mapa-aviso erro">Não consegui abrir o desenho do mapa.</p>}
     </div>
   )
 }
@@ -471,12 +506,20 @@ function TokenDeBoneco({ token, x, y, raio, boneco, destacado }: PropsToken & { 
   const sprite = useRef<PixiSprite>(null)
   const [inicio] = useState({ x, y })
   const pos = useRef({ x, y, dir: 0, tempo: 0, andando: false })
+  // Pontos do caminho que faltam (o último é o próprio x, y).
+  const fila = useRef<{ x: number; y: number }[]>([])
+  const rota = token.rota
+  useEffect(() => {
+    fila.current = rota ? [...rota] : []
+  }, [rota])
   useTick((ticker) => {
     const p = pos.current
-    const dx = x - p.x
-    const dy = y - p.y
+    while (fila.current.length && Math.hypot(fila.current[0].x - p.x, fila.current[0].y - p.y) <= 0.5) fila.current.shift()
+    const alvo = !destacado && fila.current.length ? fila.current[0] : { x, y }
+    const dx = alvo.x - p.x
+    const dy = alvo.y - p.y
     const dist = Math.hypot(dx, dy)
-    if (destacado || dist > raio * 40) {
+    if (destacado || (!fila.current.length && dist > raio * 40)) {
       // Arrastando (ou salto longo): segue a mão, mas vira e mexe as pernas.
       if (dist > 0.5) p.dir = Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? 1 : 2) : dy < 0 ? 3 : 0
       p.andando = dist > 0.5
@@ -495,6 +538,7 @@ function TokenDeBoneco({ token, x, y, raio, boneco, destacado }: PropsToken & { 
     if (caixa.current) {
       caixa.current.x = p.x
       caixa.current.y = p.y
+      caixa.current.zIndex = p.y + pe + (destacado ? 10000 : 0)
     }
     if (sprite.current) {
       const coluna = token.caido ? 7 : p.andando ? Math.floor(p.tempo / 120) % 4 : 0
@@ -521,7 +565,7 @@ function TokenDeBoneco({ token, x, y, raio, boneco, destacado }: PropsToken & { 
     [raio, pe, alturaCorpo, largChao, corAnel, destacado, token.tocha, token.vez, token.meu, token.npc],
   )
   return (
-    <pixiContainer ref={caixa} x={inicio.x} y={inicio.y} alpha={token.escondido ? 0.5 : 1}>
+    <pixiContainer ref={caixa} x={inicio.x} y={inicio.y} zIndex={inicio.y + pe} alpha={token.escondido ? 0.5 : 1}>
       <pixiGraphics draw={desenhar} />
       <pixiSprite
         ref={sprite}
@@ -580,6 +624,7 @@ function TokenRedondo({ token, x, y, raio, retrato, destacado }: PropsToken) {
       x={x}
       y={y}
       scale={destacado ? 1.08 : 1}
+      zIndex={y + raio + (destacado ? 10000 : 0)}
       alpha={token.escondido ? 0.5 : token.caido ? 0.65 : 1}
     >
       <pixiGraphics draw={desenhar} />
@@ -625,11 +670,14 @@ const ALFA_DO_ESTADO = [1, 0.72, 0.4, 0]
 const ALFA_DO_MESTRE = [0.35, 0.35, 0.2, 0]
 const desfoque = new BlurFilter({ strength: 10, quality: 3 })
 
-function Nevoa({ grade, estados, doMestre }: { grade: Grade; estados: Uint8Array; doMestre: boolean }) {
+// Nos blocos, a escuridão já pinta a penumbra: a névoa só esconde o que não se vê.
+const ALFA_COM_LUZ = [1, 0.72, 0.12, 0]
+
+function Nevoa({ grade, estados, doMestre, comLuz }: { grade: Grade; estados: Uint8Array; doMestre: boolean; comLuz: boolean }) {
   const desenhar = useCallback(
     (g: PixiGraphics) => {
       g.clear()
-      const alfas = doMestre ? ALFA_DO_MESTRE : ALFA_DO_ESTADO
+      const alfas = doMestre ? ALFA_DO_MESTRE : comLuz ? ALFA_COM_LUZ : ALFA_DO_ESTADO
       // Borda extra fora do mapa, para o desfoque não deixar vazar a imagem.
       const m = grade.q * 2
       if (!doMestre) {
@@ -654,7 +702,7 @@ function Nevoa({ grade, estados, doMestre }: { grade: Grade; estados: Uint8Array
         }
       }
     },
-    [grade, estados, doMestre],
+    [grade, estados, doMestre, comLuz],
   )
   return <pixiGraphics draw={desenhar} filters={doMestre ? [] : [desfoque]} eventMode="none" />
 }
