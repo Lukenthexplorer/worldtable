@@ -122,3 +122,17 @@ Creative Commons Attribution 4.0 International License	Licença Creative Commons
 Open {}	Abrir {}
 Bring {} here	Trazer {} para cá
 Setup and help	Preparação e ajuda
+Sessions	Sessões
+Happening now	Acontecendo agora
+Coming up	Próximas
+Already played	Já jogadas
+Being played	Sendo jogada
+Plan written	Plano escrito
+No plan yet	Sem plano ainda
+None yet.	Nenhuma ainda.
+Session {} of {} is open	A sessão {} de {} está aberta
+← All sessions	← Todas as sessões
+Edit in the campaign	Editar na campanha
+This session isn’t here.	Esta sessão não está aqui.
+See all sessions	Ver todas as sessões
+This group isn’t here.	Este grupo não está aqui.

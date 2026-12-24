@@ -95,3 +95,6 @@ body:has(#start:not(.gone)) :is(#map,#page){opacity:0}
 /* the master's home: hit points and Armor Class of each character, who is online, the setup box folded away */
 .heroes .stat{display:block;margin-top:6px;max-width:240px}.heroes .stat small.ac{margin-top:2px}.thome .secret textarea{min-height:220px}.heroes small.on{color:#8fd18f}
 .mprep{margin-top:22px;border-top:1px solid #dcb26333;padding-top:12px}.mprep>summary{cursor:pointer;font:600 16px var(--title);color:var(--pale)}
+/* the master's list of sessions: short rows, each opens that session's page */
+.shome section{margin-top:18px}.slist{list-style:none;margin:0;padding:0;display:grid;gap:4px}.slist a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 14px;border:1px solid #dcb26333;background:#00000040;color:var(--ink);text-decoration:none}.slist a:hover{background:#dcb2631f}
+.slist b{display:block;font:600 17px/1.25 var(--title);color:var(--pale)}.slist small{display:block;color:var(--mute);font-size:14px}.slist em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}.slist em.on{color:#8fd18f}.thome .back{margin:0 0 8px}.thome .back a{color:var(--mute)}

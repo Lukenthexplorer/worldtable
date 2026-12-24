@@ -29,14 +29,39 @@ const Table = (() => {
       <div class="tcols"><div>${g ? recap(g) : ''}</div><div>${me ? html`<section class="mine"><h3>My character</h3><a href="#c-${me.id}">${spr(me.sprite, 'lg')}</a><div>${life(me)}<p>Armor Class ${calcPC(me).ac}</p><a class="btnlike" href="#c-${me.id}">Open my sheet</a></div></section>` : ''}${g && (g.members || []).some(i => i != me?.id && get('chars', i)) ? html`<section><h3>Your companions</h3>${heroes({members: g.members.filter(i => i != me?.id)}, crowd(g))}<div class="row"><a class="btnlike" href="#people">Everyone I know</a></div></section>` : ''}</div></div></div>`;
     }
     const gs = all('groups').sort(byName), g = gs.length ? get('groups', p?.g || ui.pg) || lastGroup(gs) : null;
-    if (!g) return html`<div class="thome"><header><small>${W().name || ''}</small><h1>The table</h1><p>A campaign starts with a group of characters.</p></header><div class="next">${btn('playGroup', '', 'Make the first group', 'main big')}</div><div id="guide" data-for="master"></div></div>`;
-    const here = whereIs(g), who = crowd(g), some = (g.members || []).some(i => get('chars', i)), alone = !!S.folk && !S.folk.length; // no player accounts for this group yet
-    return html`<div class="thome"><header><small>The table</small><h1>${g.name || 'Unnamed group'}</h1><p>${here[0].toUpperCase() + here.slice(1)}</p></header>
-    ${gs.length > 1 && !p ? html`<div class="seg" role="group" aria-label="Campaign">${gs.map(x => html`<button type="button" data-act="playPick" data-arg="${x.id}" aria-pressed="${x == g}">${x.name}</button>`)}</div>` : ''}
-    <div class="next">${p ? p.on ? btn('playBack', '', `Go back to session ${p.n}`, 'main big') : html`<a class="btnlike main big" href="#play">Waiting room for session ${p.n}</a>` : some ? btn('playStart', g.id, `Start session ${nextN(g)}`, alone ? 'big' : 'main big') : btn('newPC', g.id, 'Add the first character', 'main big')}<p>${p ? p.on ? 'It is being played right now.' : 'Players are taking their seats.' : some ? alone ? 'No player can join yet. You can still start it to try things alone.' : `It opens in ${startMap(g)?.name || 'a new map'}. ${!S.me ? '' : who.length ? 'You can change that in the waiting room.' : 'You bring in your players in the waiting room.'}` : 'A session needs at least one character in the group.'}</p></div>
-    <div class="tcols"><div>${ui.safe ? recap(g) : html`<section class="secret"><h3>Your plan for next time</h3>${field(`groups/${g.id}/next`, 'Only you see this.', g.next, {area: 1, rows: 10, ph: 'Where does it open? What do they find? Who wants something from them?'})}</section>`}</div>
-    <div><section><h3>The party</h3>${heroes(g, who, true)}<div class="row">${btn('newPC', g.id, 'New character')}<a class="btnlike" href="#g-${g.id}">Whole campaign</a></div></section></div></div>
+    if (!g) return html`<div class="thome"><header><small>${W().name || ''}</small><h1>Sessions</h1><p>A campaign starts with a group of characters.</p></header><div class="next">${btn('playGroup', '', 'Make the first group', 'main big')}</div><div id="guide" data-for="master"></div></div>`;
+    // the master's home is a short list of sessions: the one being played, the next one of each group, and the ones already played. Each opens its own page
+    const past = all('sessions').filter(x => get('groups', x.group)).sort((x, y) => String(y.date || '').localeCompare(String(x.date || '')) || num(y.n) - num(x.n));
+    const item = (href, t, sub, tag, on) => html`<li><a href="${href}"><span><b>${t}</b><small>${sub}</small></span>${tag ? html`<em class="${on ? 'on' : ''}">${tag}</em>` : ''}</a></li>`;
+    return html`<div class="thome shome"><header><small>${W().name || ''}</small><h1>Sessions</h1></header>
+    <div class="next">${goBtn(g)}<p>${g.name || 'Unnamed group'}</p></div>
+    ${p ? html`<section><h3>Happening now</h3><ul class="slist">${item('#sn-' + p.g, `Session ${p.n}`, get('groups', p.g)?.name || 'Unnamed group', p.on ? 'Being played' : 'Waiting room', 1)}</ul></section>` : ''}
+    ${gs.some(x => x.id != p?.g) ? html`<section><h3>Coming up</h3><ul class="slist">${gs.filter(x => x.id != p?.g).map(x => item('#sn-' + x.id, `Session ${nextN(x)}`, x.name || 'Unnamed group', x.next ? 'Plan written' : 'No plan yet'))}</ul></section>` : ''}
+    <section><h3>Already played</h3>${past.length ? html`<ul class="slist">${past.map(x => item('#s-' + x.id, sesName(x), [get('groups', x.group)?.name, ago(x.date)].filter(Boolean).join(' · ')))}</ul>` : html`<p class="empty">None yet.</p>`}</section>
     <details class="mprep" data-open="mprep" ${prepLeft() || ui.open.has('mprep') ? new Safe('open') : ''}><summary>Setup and help</summary><div id="guide" data-for="master"></div></details></div>`;
+  }
+  const sesName = x => x.title ? `Session ${x.n}: ${x.title}` : `Session ${x.n}`;
+  // the big button for a group's next session: start it, or go back to it while it's open
+  function goBtn(g) {
+    const p = PL(), some = (g.members || []).some(i => get('chars', i)), alone = !!S.folk && !S.folk.length; // alone: no player accounts yet
+    if (p && p.g != g.id) return html`<a class="btnlike big" href="#sn-${p.g}">Session ${p.n} of ${get('groups', p.g)?.name || 'another group'} is open</a>`;
+    return p ? p.on ? btn('playBack', '', `Go back to session ${p.n}`, 'main big') : html`<a class="btnlike main big" href="#play">Waiting room for session ${p.n}</a>` : some ? btn('playStart', g.id, `Start session ${nextN(g)}`, alone ? 'big' : 'main big') : btn('newPC', g.id, 'Add the first character', 'main big');
+  }
+  // one session's own page. sn-<group>: the next one (or the one being played), with the plan and the party. s-<session>: one already played
+  function sessionView(r) {
+    const back = html`<p class="back"><a href="#home">← All sessions</a></p>`;
+    if (r.v == 's') {
+      const x = get('sessions', r.id), g = x && get('groups', x.group); if (!x) return html`<p class="empty">This session isn’t here. <a href="#home">See all sessions</a></p>`;
+      return html`<div class="thome">${back}<header><small>${[g?.name, ago(x.date)].filter(Boolean).join(' · ')}</small><h1>${sesName(x)}</h1>${x.when ? html`<p>${x.when}</p>` : ''}</header>
+      <div class="tcols"><div><section class="parch"><h2>What happened</h2><div class="prose">${x.summary ? paras(x.summary) : html`<p>Nothing written yet.</p>`}${x.ending ? html`<p class="ending">${x.ending}</p>` : ''}</div></section>${x.notes ? html`<section class="secret"><h3>Master’s notes</h3><div class="prose">${paras(x.notes)}</div></section>` : ''}</div>
+      <div>${g ? html`<section><h3>The party</h3>${heroes(g, crowd(g), true)}<div class="row"><a class="btnlike" href="#g-${g.id}">Edit in the campaign</a></div></section>` : ''}</div></div></div>`;
+    }
+    const g = get('groups', r.id), p = PL(); if (!g) return html`<p class="empty">This group isn’t here. <a href="#home">See all sessions</a></p>`;
+    const mine = p && p.g == g.id, here = whereIs(g), who = crowd(g), some = (g.members || []).some(i => get('chars', i)), alone = !!S.folk && !S.folk.length;
+    return html`<div class="thome">${back}<header><small>${g.name || 'Unnamed group'}</small><h1>Session ${mine ? p.n : nextN(g)}</h1><p>${here[0].toUpperCase() + here.slice(1)}</p></header>
+    <div class="next">${goBtn(g)}<p>${mine ? p.on ? 'It is being played right now.' : 'Players are taking their seats.' : p ? '' : some ? alone ? 'No player can join yet. You can still start it to try things alone.' : `It opens in ${startMap(g)?.name || 'a new map'}. ${!S.me ? '' : who.length ? 'You can change that in the waiting room.' : 'You bring in your players in the waiting room.'}` : 'A session needs at least one character in the group.'}</p></div>
+    <div class="tcols"><div><section class="secret"><h3>Your plan for next time</h3>${field(`groups/${g.id}/next`, 'Only you see this.', g.next, {area: 1, rows: 10, ph: 'Where does it open? What do they find? Who wants something from them?'})}</section>${recap(g)}</div>
+    <div><section><h3>The party</h3>${heroes(g, who, true)}<div class="row">${btn('newPC', g.id, 'New character')}<a class="btnlike" href="#g-${g.id}">Whole campaign</a></div></section></div></div></div>`;
   }
 
   /* ----- the master's words ----- */
@@ -332,5 +357,5 @@ const Table = (() => {
     askTell(l) { const a = PL()?.ask; if (a) tell(l, {ask: a.id, text: a.about}); },
     tell() { tell(); }, ask(a) { ask(...String(a || '').split('|')); }, askRoll: answer, askEnd() { change({ask: null}); render(); }, tellEnd() { change({say: null}); render(); }, tellAgain() { mind('heard', '-'); render(); },
     tellShut(id) { id == 'open' ? mind('opened', opening) : mind('heard', id); render(); }});
-  return {homeView, tell, ask, acted};
+  return {homeView, sessionView, tell, ask, acted};
 })();

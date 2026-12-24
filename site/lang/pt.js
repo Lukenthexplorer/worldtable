@@ -4153,6 +4153,19 @@ Lang.add({
   ". The SRD 5.2.1 is licensed under the": ". O SRD 5.2.1 é licenciado sob a",
   ". Condition texts are shortened.": ". Os textos das condições estão resumidos.",
   "Setup and help": "Preparação e ajuda",
+  "Sessions": "Sessões",
+  "Happening now": "Acontecendo agora",
+  "Coming up": "Próximas",
+  "Already played": "Já jogadas",
+  "Being played": "Sendo jogada",
+  "Plan written": "Plano escrito",
+  "No plan yet": "Sem plano ainda",
+  "None yet.": "Nenhuma ainda.",
+  "← All sessions": "← Todas as sessões",
+  "Edit in the campaign": "Editar na campanha",
+  "This session isn’t here.": "Esta sessão não está aqui.",
+  "See all sessions": "Ver todas as sessões",
+  "This group isn’t here.": "Este grupo não está aqui.",
   "Goblin": "Goblin",
   "Troll": "Troll",
   "Afro": "Afro",
@@ -5754,6 +5767,10 @@ Lang.add({
   [
    "Bring {} here",
    "Trazer {} para cá"
+  ],
+  [
+   "Session {} of {} is open",
+   "A sessão {} de {} está aberta"
   ]
  ],
  "ctx": {
