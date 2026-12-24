@@ -92,3 +92,6 @@ body:has(#start:not(.gone)) :is(#map,#page){opacity:0}
 #lbar button[aria-pressed=true]{color:var(--pale);background:#14100de6;border-color:var(--gold);text-shadow:none}#lbar button[aria-pressed=true]::before{content:"✓ ";color:var(--gold)}
 .athome #hint{display:none}
 @media(max-width:799px){.open nav a:is([href="#home"],[href="#lore"]),.open:not(.player) nav a[href="#map"]{display:none}}
+/* the master's home: hit points and Armor Class of each character, who is online, the setup box folded away */
+.heroes .stat{display:block;margin-top:6px;max-width:240px}.heroes .stat small.ac{margin-top:2px}.thome .secret textarea{min-height:220px}.heroes small.on{color:#8fd18f}
+.mprep{margin-top:22px;border-top:1px solid #dcb26333;padding-top:12px}.mprep>summary{cursor:pointer;font:600 16px var(--title);color:var(--pale)}

@@ -121,3 +121,4 @@ NPCs	NPCs
 Creative Commons Attribution 4.0 International License	Licença Creative Commons Atribuição 4.0 Internacional
 Open {}	Abrir {}
 Bring {} here	Trazer {} para cá
+Setup and help	Preparação e ajuda

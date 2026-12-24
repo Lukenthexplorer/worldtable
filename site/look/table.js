@@ -12,9 +12,13 @@ const Table = (() => {
   const before = g => sessionsOf(g.id).find(s => (s.ending || s.summary) && !(PL()?.g == g.id && num(s.n) == num(PL().n)));
   const recap = g => { const s = before(g); return s ? html`<section class="parch"><small>${[`Session ${s.n}`, ago(s.date)].filter(Boolean).join(' · ')}</small><h2>${s.title || 'Last time'}</h2><div class="prose">${paras(s.summary)}${s.ending ? html`<p class="ending">${s.ending}</p>` : ''}</div></section>` : html`<section class="parch"><h2>The story so far</h2><div class="prose">${g.about ? paras(g.about) : html`<p>The first page is still blank. It fills up as you play.</p>`}</div></section>`; };
   const line = c => { const k = c.card ? null : calcPC(c); return [k ? k.classText : c.cls, c.species].filter(Boolean).join(' · '); }, life = c => { const max = c.card ? c.max : calcPC(c).hp; return html`${hpBar(curHp(c, max), max)}<small>${curHp(c, max)} of ${max} hit points</small>`; };
-  function heroes(g, who) {
-    return html`<ul class="heroes">${(g.members || []).map(i => get('chars', i)).filter(Boolean).map(c => { const p = who.find(x => x.char == c.id); return html`<li><a href="#c-${c.id}">${spr(c.sprite, 'lg')}<span><b>${c.name || 'Unnamed'}</b><small>${line(c)}</small><small>${p ? `${p.name}, ${p.on ? 'here now' : 'not here'}` : c.player ? 'Played by ' + c.player : isPlayer() ? '' : 'No player yet'}</small></span></a></li>`; })}</ul>`;
+  // full: for the master's home, each one's hit points and Armor Class too
+  const ac = c => c.card ? c.ac : calcPC(c).ac;
+  function heroes(g, who, full) {
+    return html`<ul class="heroes">${(g.members || []).map(i => get('chars', i)).filter(Boolean).map(c => { const p = who.find(x => x.char == c.id); return html`<li><a href="#c-${c.id}">${spr(c.sprite, 'lg')}<span><b>${c.name || 'Unnamed'}</b><small>${line(c)}</small><small class="${p?.on ? 'on' : ''}">${p ? `${p.name}, ${p.on ? 'here now' : 'not here'}` : c.player ? 'Played by ' + c.player : isPlayer() ? '' : 'No player yet'}</small>${full ? html`<span class="stat">${life(c)}<small class="ac">Armor Class ${ac(c) ?? '?'}</small></span>` : ''}</span></a></li>`; })}</ul>`;
   }
+  // setup steps still to do (the guide's list), so that box only opens by itself while something is left
+  const prepLeft = () => { try { return Guide.steps().some(x => !x[0]); } catch { return false; } };
   function homeView() {
     if (S.state != 'ready' && !all('world').length) return null; const p = PL();
     if (isPlayer()) {
@@ -30,9 +34,9 @@ const Table = (() => {
     return html`<div class="thome"><header><small>The table</small><h1>${g.name || 'Unnamed group'}</h1><p>${here[0].toUpperCase() + here.slice(1)}</p></header>
     ${gs.length > 1 && !p ? html`<div class="seg" role="group" aria-label="Campaign">${gs.map(x => html`<button type="button" data-act="playPick" data-arg="${x.id}" aria-pressed="${x == g}">${x.name}</button>`)}</div>` : ''}
     <div class="next">${p ? p.on ? btn('playBack', '', `Go back to session ${p.n}`, 'main big') : html`<a class="btnlike main big" href="#play">Waiting room for session ${p.n}</a>` : some ? btn('playStart', g.id, `Start session ${nextN(g)}`, alone ? 'big' : 'main big') : btn('newPC', g.id, 'Add the first character', 'main big')}<p>${p ? p.on ? 'It is being played right now.' : 'Players are taking their seats.' : some ? alone ? 'No player can join yet. You can still start it to try things alone.' : `It opens in ${startMap(g)?.name || 'a new map'}. ${!S.me ? '' : who.length ? 'You can change that in the waiting room.' : 'You bring in your players in the waiting room.'}` : 'A session needs at least one character in the group.'}</p></div>
-    <div id="guide" data-for="master"></div>
-    <div class="tcols"><div>${recap(g)}${ui.safe ? '' : html`<section class="secret">${field(`groups/${g.id}/next`, 'Your plan for next time. Only you see this.', g.next, {area: 1, rows: 4, ph: 'Where does it open? What do they find? Who wants something from them?'})}</section>`}</div>
-    <div><section><h3>The party</h3>${heroes(g, who)}<div class="row">${btn('newPC', g.id, 'New character')}<a class="btnlike" href="#g-${g.id}">Whole campaign</a></div></section></div></div></div>`;
+    <div class="tcols"><div>${ui.safe ? recap(g) : html`<section class="secret"><h3>Your plan for next time</h3>${field(`groups/${g.id}/next`, 'Only you see this.', g.next, {area: 1, rows: 10, ph: 'Where does it open? What do they find? Who wants something from them?'})}</section>`}</div>
+    <div><section><h3>The party</h3>${heroes(g, who, true)}<div class="row">${btn('newPC', g.id, 'New character')}<a class="btnlike" href="#g-${g.id}">Whole campaign</a></div></section></div></div>
+    <details class="mprep" data-open="mprep" ${prepLeft() || ui.open.has('mprep') ? new Safe('open') : ''}><summary>Setup and help</summary><div id="guide" data-for="master"></div></details></div>`;
   }
 
   /* ----- the master's words ----- */

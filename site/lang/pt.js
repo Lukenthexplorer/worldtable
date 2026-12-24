@@ -4152,6 +4152,7 @@ Lang.add({
   "NPCs": "NPCs",
   ". The SRD 5.2.1 is licensed under the": ". O SRD 5.2.1 é licenciado sob a",
   ". Condition texts are shortened.": ". Os textos das condições estão resumidos.",
+  "Setup and help": "Preparação e ajuda",
   "Goblin": "Goblin",
   "Troll": "Troll",
   "Afro": "Afro",
