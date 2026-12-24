@@ -74,3 +74,5 @@ dialog{background:var(--pan);color:var(--ink);border:3px solid #0b171d;width:min
 #party{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;display:flex;gap:6px;max-width:calc(100% - 260px);overflow-x:auto}#party[hidden]{display:none}#party button{display:flex;gap:8px;align-items:center;text-align:left;padding:6px 10px;height:auto;flex:none;width:168px}#party button>span{flex:1;min-width:0}#party b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#party .sp{width:40px;height:45px;flex:none}#party .bar{height:9px}#party [aria-pressed=true] small{color:inherit}#party .away{opacity:.55}
 @media(max-width:799px){#party{left:104px;right:8px;transform:none;max-width:none}#party button{width:132px}#party .sp{width:30px;height:34px}body:has(#side:not([hidden])) #party{display:none}.seats li{width:140px}}
 @media(max-width:640px){nav{overflow-x:auto;scrollbar-width:none}nav a{flex:0 0 auto;padding:9px 8px}}
+/* no "Hide my notes" button: the master asked for it to go */
+#safe{display:none!important}

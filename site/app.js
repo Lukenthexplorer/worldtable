@@ -12,6 +12,8 @@ const ATT = ['Friendly', 'Indifferent', 'Hostile', 'Unknown'];
 const isPlayer = () => S.me?.role == 'player', isMine = id => isPlayer() && S.me.chars.includes(id), locked = c => ui.safe && !isMine(c.id);
 const ui = {route: {v: 'map'}, edit: new Set(), full: false, safe: false, tool: 'move', q: '', kind: 'all', grp: '', adv: 0, rolls: [], tray: false, amount: {}, put: null, open: new Set()};
 try { Object.assign(ui, JSON.parse(localStorage.getItem('rpg-ui') || '{}')); } catch { }
+// the "Hide my notes" button was taken away, so the master always starts with notes shown (players are still kept safe below)
+ui.safe = false;
 const remember = () => { try { localStorage.setItem('rpg-ui', JSON.stringify({safe: ui.safe, kind: ui.kind})); localStorage.setItem('rpg-cam', JSON.stringify([map.cx, map.cy, map.z])); } catch { } };
 
 /* ---------- sprites ---------- */
